@@ -9,7 +9,7 @@
  */
 
 /* ================================================================== */
-/* VIDEO — 9 projects                                                  */
+/* VIDEO — 7 projects                                                  */
 /* ================================================================== */
 
 export type VideoProject = {
@@ -46,7 +46,7 @@ export const VIDEOS: VideoProject[] = [
     year: "2025",
     tags: ["Cinematic", "Product campaign", "Luxury furniture"],
     description:
-      "A cinematic campaign built around a single furniture piece, carrying the product story from factory floor through to showroom setting in short-form.",
+      "A cinematic campaign built around a single furniture piece, carrying the product story from workshop through to showroom setting in short-form.",
     src: "/media/video/sultanah-co-moon-chair-cinematic-campaign.mp4",
     poster: "/media/posters/sultanah-co-moon-chair-cinematic-campaign-poster.webp",
     posterWidth: 1080,
@@ -74,19 +74,20 @@ export const VIDEOS: VideoProject[] = [
     order: 2,
   },
   {
-    slug: "bingxi-factory-video",
-    title: "Bingxi Factory-to-Showroom Film",
-    client: "Bingxi",
+    slug: "room-transformation-interior-walkthrough",
+    title: "Room Transformation Walkthrough",
+    client: null,
+    clientDescriptor: "Interior design studio",
     year: "2026",
-    tags: ["Cinematic", "Industrial", "Product story"],
+    tags: ["Interior", "Before and after", "Material study"],
     description:
-      "A visual campaign tracking production from the factory floor through to a luxury furniture showroom.",
-    src: "/media/video/bingxi-factory-video.mp4",
-    poster: "/media/posters/bingxi-factory-video-poster.webp",
-    posterWidth: 832,
-    posterHeight: 464,
-    uploadDate: "2026-08-12T02:28:37+05:30",
-    duration: "PT37S",
+      "A before-and-after room transformation reel and material study.",
+    src: "/media/video/room-transformation-interior-walkthrough.mp4",
+    poster: "/media/posters/room-transformation-interior-walkthrough-poster.webp",
+    posterWidth: 1080,
+    posterHeight: 1920,
+    uploadDate: "2026-07-16T11:52:36+05:30",
+    duration: "PT14S",
     featured: true,
     order: 3,
   },
@@ -145,24 +146,6 @@ export const VIDEOS: VideoProject[] = [
     order: 6,
   },
   {
-    slug: "room-transformation-interior-walkthrough",
-    title: "Room Transformation Walkthrough",
-    client: null,
-    clientDescriptor: "Interior design studio",
-    year: "2026",
-    tags: ["Interior", "Before and after", "Material study"],
-    description:
-      "A before-and-after room transformation reel and material study.",
-    src: "/media/video/room-transformation-interior-walkthrough.mp4",
-    poster: "/media/posters/room-transformation-interior-walkthrough-poster.webp",
-    posterWidth: 1080,
-    posterHeight: 1920,
-    uploadDate: "2026-07-16T11:52:36+05:30",
-    duration: "PT14S",
-    featured: false,
-    order: 7,
-  },
-  {
     slug: "great-design-holds-attention-walkthrough",
     title: "Spatial Rhythm Walkthrough",
     client: null,
@@ -178,7 +161,7 @@ export const VIDEOS: VideoProject[] = [
     uploadDate: "2026-08-12T02:28:37+05:30",
     duration: "PT34S",
     featured: false,
-    order: 8,
+    order: 7,
   },
 ];
 

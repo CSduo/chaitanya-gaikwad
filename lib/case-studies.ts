@@ -39,7 +39,7 @@ export const WORK_CATEGORIES: { slug: WorkCategory; label: string; blurb: string
   {
     slug: "video",
     label: "Video",
-    blurb: "Seven client films for furniture brands, showrooms, interior studios, hospitality venues and a Middle East developer, plus one internal visual study.",
+    blurb: "Six client films for furniture brands, interior studios, hospitality venues and a Middle East developer, plus one internal visual study.",
   },
   {
     slug: "automation",
@@ -256,17 +256,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     engagementType: "ongoing-support",
     scope: [
       "Cinematic product campaign direction",
-      "Factory-to-showroom sequence concepts",
+      "Workshop and production sequence concepts",
       "Visual sequencing and transitions",
       "Short-form social edit",
     ],
     summary:
-      "A cinematic campaign built around a single furniture piece, developed to carry a luxury product story from factory floor through to showroom setting in short-form.",
+      "A cinematic campaign built around a single furniture piece, developed to carry a luxury product story from workshop craftsmanship through to showroom setting in short-form.",
     challenge:
       "A single product needed to read as a considered object rather than a catalogue item, in a format short enough for social distribution but composed well enough to sit alongside the brand's showroom presentation.",
     process: [
       { step: "01", title: "Direction", body: "Product story, sequence order and the intended placement were established before production." },
-      { step: "02", title: "Sequence build", body: "Factory-to-showroom sequences were developed as discrete beats that could be recombined for different cuts." },
+      { step: "02", title: "Sequence build", body: "Craftsmanship and production sequences were developed as discrete beats that could be recombined for different cuts." },
       { step: "03", title: "Edit and pacing", body: "Transitions and pacing were resolved against the short-form format." },
       { step: "04", title: "Delivery", body: "Delivered in vertical short-form ratio for social and showroom screen use." },
     ],

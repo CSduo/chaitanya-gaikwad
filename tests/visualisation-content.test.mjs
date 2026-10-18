@@ -116,7 +116,7 @@ test("new pages can only show production renders: rendersByFile refuses concept 
 });
 
 test("every portfolio film has an MP4 and poster on disk, an ISO upload date and an ISO duration", () => {
-  assert.ok(VIDEOS.length >= 8);
+  assert.ok(VIDEOS.length >= 7);
   for (const film of VIDEOS) {
     assert.ok(existsSync(join(ROOT, "public", film.src)), `${film.src} missing`);
     assert.ok(existsSync(join(ROOT, "public", film.poster)), `${film.poster} missing`);

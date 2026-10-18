@@ -161,7 +161,7 @@ export const ALL_SERVICES: Service[] = [
         intro: "Formats engineered for digital marketing, brand prestige, and commercial conversions.",
         items: [
           "Product and campaign films built around a flagship piece",
-          "Factory-to-showroom production stories tracking craftsmanship",
+          "Craftsmanship and workshop production stories tracking process",
           "Showroom and point-of-view spatial walkthroughs",
           "Interior and architectural cinematic sequences",
           "Hospitality venue and luxury ambience edits",

@@ -409,7 +409,7 @@ export default async function ServicePage({
                 Cinematic AI Video &amp; Product Storytelling
               </h3>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
-                Commercial video campaigns combining live-action cinematography, CGI environments, and AI video workflows. From factory-to-showroom luxury furniture stories to architectural walkthroughs and product launches.
+                Commercial video campaigns combining live-action cinematography, CGI environments, and AI video workflows. From luxury furniture craftsmanship stories to architectural walkthroughs and product launches.
               </p>
               <div className="mt-6">
                 <Link

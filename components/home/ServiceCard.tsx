@@ -72,7 +72,7 @@ export function ServiceCard({ service, onInteract }: { service: Service; onInter
   return <article className={styles.card} data-service={service.slug} onClickCapture={onInteract} onPlayCapture={onInteract}>
     <div className={styles.artwork}>
       {isRender ? <Image src={render.src} alt={render.alt} fill sizes={imageSizes} className={styles.cover} /> : null}
-      {isFilm ? <Image src="/media/posters/bingxi-factory-video-poster.webp" alt="Bingxi furniture factory-to-showroom film" fill sizes={imageSizes} className={styles.cover} /> : null}
+      {isFilm ? <Image src="/media/posters/room-transformation-interior-walkthrough-poster.webp" alt="Room transformation interior walkthrough film" fill sizes={imageSizes} className={styles.cover} /> : null}
       {isWeb ? <Image src={alternate ? "/media/web/anvikshiki-mobile.webp" : "/media/web/anvikshiki-desktop.webp"} alt={alternate ? "Anvikshiki Journal mobile website presentation" : "Anvikshiki Journal website"} fill sizes={imageSizes} className={`${styles.cover} ${styles.websiteImage}`} /> : null}
       {isCad ? <Image src="/media/cad/sw-joinery-detail.png" alt="Produced architectural joinery drawing" fill sizes={imageSizes} className={`${styles.cover} ${styles.cadImage}`} /> : null}
       {service.slug === "b2b-lead-generation" ? <ResearchArtwork /> : null}
@@ -87,7 +87,7 @@ export function ServiceCard({ service, onInteract }: { service: Service; onInter
         <button type="button" aria-pressed={!alternate} onClick={() => setAlternate(false)}>{isRender ? "Interiors" : "Desktop"}</button>
         <button type="button" aria-pressed={alternate} onClick={() => setAlternate(true)}>{isRender ? "Artwork" : "Mobile"}</button>
       </div> : null}
-      {isFilm ? <button type="button" className={styles.playButton} onClick={playFilm} aria-label="Play Bingxi factory-to-showroom film"><span aria-hidden="true">▷</span> Play film</button> : null}
+      {isFilm ? <button type="button" className={styles.playButton} onClick={playFilm} aria-label="Play Room transformation walkthrough film"><span aria-hidden="true">▷</span> Play film</button> : null}
     </div> : null}
 
     <div className={styles.body} hidden={playing}>
@@ -99,9 +99,9 @@ export function ServiceCard({ service, onInteract }: { service: Service; onInter
     </div>
 
     {isFilm ? <>
-      <video ref={videoRef} hidden={!playing} controls playsInline preload="none" className={styles.video} poster="/media/posters/bingxi-factory-video-poster.webp" aria-label="Bingxi factory-to-showroom film" onEnded={() => setPlaying(false)}>
-        <source src="/media/video/bingxi-factory-video.mp4" type="video/mp4" />
-        <a href="/media/video/bingxi-factory-video.mp4">Open the film</a>
+      <video ref={videoRef} hidden={!playing} controls playsInline preload="none" className={styles.video} poster="/media/posters/room-transformation-interior-walkthrough-poster.webp" aria-label="Room transformation walkthrough film" onEnded={() => setPlaying(false)}>
+        <source src="/media/video/room-transformation-interior-walkthrough.mp4" type="video/mp4" />
+        <a href="/media/video/room-transformation-interior-walkthrough.mp4">Open the film</a>
       </video>
       {playing ? <button type="button" className={styles.closeFilm} onClick={closeFilm}>Close film ×</button> : null}
     </> : null}

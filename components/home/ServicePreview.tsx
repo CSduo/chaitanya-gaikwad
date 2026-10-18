@@ -33,11 +33,11 @@ function RenderPreview({ compact }: { compact: boolean }) {
 
 function FilmPreview({ compact }: { compact: boolean }) {
   return <div className={`${styles.preview} ${styles.film} ${compact ? styles.compact : ""}`}>
-    <PreviewBar title="Bingxi · factory-to-showroom" badge="Film" />
+    <PreviewBar title="Room transformation walkthrough" badge="Film" />
     <div className={styles.filmWell}>
-      <video controls playsInline preload="metadata" className={styles.video} poster="/media/posters/bingxi-factory-video-poster.webp" aria-label="Play Bingxi factory-to-showroom film">
-        <source src="/media/video/bingxi-factory-video.mp4" type="video/mp4" />
-        Your browser cannot play this film. <a href="/media/video/bingxi-factory-video.mp4">Open the video</a>.
+      <video controls playsInline preload="metadata" className={styles.video} poster="/media/posters/room-transformation-interior-walkthrough-poster.webp" aria-label="Play Room transformation walkthrough film">
+        <source src="/media/video/room-transformation-interior-walkthrough.mp4" type="video/mp4" />
+        Your browser cannot play this film. <a href="/media/video/room-transformation-interior-walkthrough.mp4">Open the video</a>.
       </video>
     </div>
   </div>;
