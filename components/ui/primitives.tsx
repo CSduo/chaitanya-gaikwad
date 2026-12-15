@@ -179,9 +179,7 @@ export function TextLink({
       <span className="underline decoration-rule-strong underline-offset-4 group-hover:decoration-accent">
         {children}
       </span>
-      <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-        &rarr;
-      </span>
+
     </>
   );
   if (external) {

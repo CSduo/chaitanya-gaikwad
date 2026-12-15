@@ -1,0 +1,3 @@
+# XIYÀTO website
+
+Keep the typed catalogue, publication checks, homepage art direction, enquiry storage, upload cleanup, consent and crawl automation in sync. The private execution brief, contact records and licensed research stay outside Git and the public build. Preserve existing buyer URLs. Use a review branch and test before release. Never publish unapproved work or client data. Label original demonstrations and check technical results independently. Website redesign starts at USD 250 and a full build at USD 500. Do not change DNS, credentials, permissions or payments. Verify the deployment target, controlled delivery and critical release gates before promotion. Record unresolved approvals privately.

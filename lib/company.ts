@@ -39,17 +39,10 @@ export const PEOPLE: Person[] = [
       "Website design & development",
     ],
     biography: [
-      "XIYÀTO was built around a practical observation. A design, fit-out, furniture or property business rarely needs one thing at a time: the same project usually wants drawings, research, imagery, film, a website and a sensible way of running the admin around all of it. Bought separately, much of the cost lands in the handovers rather than the work itself, in the re-explaining, the mismatched files and the version that never reached the person who needed it. Chaitanya Gaikwad founded the studio to hold those disciplines in one place, under one person answerable for how they fit together.",
-      "He works across all six of them rather than fronting them. Interior and fit-out documentation, market and buyer research, visualisation, short-form film, workflow systems and website builds are scoped, directed and reviewed by the same person, which is what allows a drawing package, the imagery that presents it and the site it eventually sits on to be planned as one piece of work rather than three unrelated ones. Specialists are engaged where an engagement calls for them, against a written brief and into the same review.",
-      "What holds the standard steady is procedural rather than stylistic. Each engagement opens by separating what is confirmed from what is assumed and what is still missing, and that separation is recorded before production starts. Scoring methods are documented alongside research data. A dimension taken from a render rather than a measurement is flagged as provisional. Delivered drawing files are reopened and checked before they are issued. Where a system is built, the rules behind it are written down in ordinary language so your own people can run and amend it without calling us.",
-      "Clients deal with him directly, from the first conversation through to handover. There is no account layer sitting between a brief and the person producing against it, which keeps the answer to \"where is this\" short and makes it unambiguous who is responsible when something needs correcting.",
+      "Chaitanya Gaikwad founded XIYÀTO to bring the drawings, imagery and websites for a project under one brief.",
+      "He agrees the scope, coordinates production and reviews the handover. Independent specialists join when a project calls for their skills.",
     ],
-    responsibilities: [
-      "Scoping every engagement and confirming what is fixed, assumed or missing before production begins",
-      "Production leadership across drawing packages, research systems and visual output",
-      "Quality assurance and the final check before any package is issued",
-      "Direct client communication throughout an engagement",
-    ],
+    responsibilities: ["Agree the brief and review dates", "Coordinate production", "Check final files and manage handover"],
     image: {
       // Supplied portrait, cropped to 4:5 with no retouching. A 1:1 derivative
       // sits alongside it at /media/people/founder-1x1.jpg for compact contexts.
@@ -132,7 +125,7 @@ export const LOCATIONS: Location[] = [
     type: null,
     addressLines: [],
     summary:
-      "Production runs from India, where drawing work, research and visual output are scheduled and delivered.",
+      "Production runs from India, where drawing work, data projects and visual output are scheduled and delivered.",
     phone: ["+91 70283 11226"],
     email: null,
     timezone: "IST",

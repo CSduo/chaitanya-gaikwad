@@ -9,6 +9,7 @@ import {
   DISCIPLINE_OPTIONS,
   type FieldErrors,
 } from "@/lib/enquiry";
+import {trackEvent} from "@/lib/analytics";
 import { DIRECT_CHANNELS } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -19,6 +20,7 @@ type SubmittedTalentData = {
   mailtoUrl: string;
   gmailUrl: string;
   leadReference?: string;
+  accepted?:boolean;
 };
 
 const EMPTY = {
@@ -104,24 +106,20 @@ export function TalentForm() {
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.ok) {
+        const accepted=data.stored===true||data.delivered===true;
+        if(accepted&&!data.duplicate)trackEvent("talent_form_success",{channel:"form",locale:"en-GB"});
         setSubmittedData({
           subject,
           body: emailBody,
           mailtoUrl,
           gmailUrl,
-          leadReference: data.leadReference,
+          leadReference: data.leadReference,accepted,
         });
         setStatus("success");
         setValues(EMPTY);
         setConsent(false);
         statusRef.current?.focus();
 
-        // Attempt automatic mailto trigger for immediate composition
-        try {
-          window.location.href = mailtoUrl;
-        } catch {
-          // Fallback safely to on-page buttons
-        }
         return;
       }
 
@@ -131,45 +129,8 @@ export function TalentForm() {
         return;
       }
 
-      // Even if server dispatch is unconfigured or unavailable, prepare email immediately for applicant
-      setSubmittedData({
-        subject,
-        body: emailBody,
-        mailtoUrl,
-        gmailUrl,
-        leadReference: data?.leadReference,
-      });
-      setStatus("success");
-      setValues(EMPTY);
-      setConsent(false);
-      statusRef.current?.focus();
-
-      try {
-        window.location.href = mailtoUrl;
-      } catch {
-        // Fallback safely to on-page buttons
-      }
-      return;
-    } catch {
-      // Network failure: ensure applicant can still send via their email client without data loss
-      setSubmittedData({
-        subject,
-        body: emailBody,
-        mailtoUrl,
-        gmailUrl,
-      });
-      setStatus("success");
-      setValues(EMPTY);
-      setConsent(false);
-      statusRef.current?.focus();
-
-      try {
-        window.location.href = mailtoUrl;
-      } catch {
-        // Fallback safely to on-page buttons
-      }
-      return;
-    }
+      setStatus("error");setFailure("We could not confirm receipt. Please try again.");
+    }catch{setStatus("error");setFailure("Connection lost. Your details are still here. Please try again.")}
   }
 
   if (status === "success" && submittedData) {
@@ -195,12 +156,12 @@ export function TalentForm() {
             </svg>
           </span>
           <p className="label text-success text-xs uppercase tracking-wider font-mono">
-            Application structured &amp; recorded
+            Independent talent network
           </p>
         </div>
 
         <h3 className="display mt-3 text-2xl sm:text-3xl">
-          Your candidate brief is prepared and ready to send.
+          {submittedData.accepted?"Thank you. We received your profile.":"Your profile is ready to send."}
         </h3>
 
         {submittedData.leadReference ? (
@@ -211,7 +172,7 @@ export function TalentForm() {
         ) : null}
 
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-soft">
-          We have formatted your profile details into a direct application. Your email client or Gmail should have opened with this prefilled message to <strong className="text-ink font-mono font-medium">hello@xiyato.uk</strong>. If not, click below to open and dispatch:
+          {submittedData.accepted?"This is an expression of interest for future collaborations.":"Use your email app below to send the draft to the studio. No copy has been delivered."}
         </p>
 
         {/* Action Buttons to Open Email */}
@@ -294,7 +255,7 @@ export function TalentForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-8 border border-rule bg-paper p-7 lg:p-8">
+    <form id="talent-enquiry" onSubmit={onSubmit} noValidate className="space-y-8 border border-rule bg-paper p-7 lg:p-8">
       {status === "error" ? (
         <div ref={statusRef} tabIndex={-1} role="alert" className="border border-error/40 bg-accent-wash p-5">
           <p className="text-sm font-semibold text-error">Your submission was not sent</p>

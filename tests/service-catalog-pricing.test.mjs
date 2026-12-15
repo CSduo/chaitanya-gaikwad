@@ -23,22 +23,23 @@ const primarySlugs = [
   "automation-workflow-systems",
 ];
 
-test("primary catalog and navigation preserve the commissioned six-service order", () => {
-  assert.deepEqual(SERVICES.map((service) => service.slug), primarySlugs);
-  assert.deepEqual(SERVICES.map((service) => service.order), [1, 2, 3, 4, 5, 6]);
+test("existing six services keep their order within the expanded catalogue", () => {
+  assert.deepEqual(SERVICES.slice(0,6).map((service) => service.slug), primarySlugs);
+  assert.deepEqual(SERVICES.slice(0,6).map((service) => service.order), [1, 2, 3, 4, 5, 6]);
   const serviceLinks = PRIMARY_NAV.find((item) => item.href === "/services").children;
   assert.deepEqual(serviceLinks.slice(1, 7).map((item) => item.href), primarySlugs.map((slug) => `/services/${slug}`));
   // "Work" opens the /work portfolio hub (it pointed at a homepage fragment before the hub existed).
   assert.equal(PRIMARY_NAV[0].href, "/work");
 });
 
-test("specialist research remains a canonical, discoverable service", () => {
-  assert.deepEqual(SECONDARY_SERVICES.map((service) => service.slug), ["market-intelligence-research"]);
-  assert.equal(ALL_SERVICES.length, 7);
-  assert.equal(new Set(ALL_SERVICES.map((service) => service.slug)).size, 7);
-  assert.equal(getService("market-intelligence-research").slug, "market-intelligence-research");
-  const serviceLinks = PRIMARY_NAV.find((item) => item.href === "/services").children;
-  assert.ok(serviceLinks.some((item) => item.href === "/services/market-intelligence-research"));
+test("two divisions replace general research and retain B2B list building", () => {
+ assert.equal(SECONDARY_SERVICES.length,0);
+ assert.equal(ALL_SERVICES.length,15);
+ assert.equal(new Set(ALL_SERVICES.map(s=>s.slug)).size,15);
+ assert.equal(ALL_SERVICES.filter(s=>s.division==="data").length,8);
+ assert.equal(getService("market-intelligence-research"),undefined);
+ assert.ok(getService("b2b-lead-generation"));
+ for(const s of SERVICES) assert.ok(PRIMARY_NAV.some(i=>i.children?.some(l=>l.href==="/services/"+s.slug)));
 });
 
 test("every service keeps its canonical sitemap entry and distinct metadata", () => {
@@ -71,7 +72,7 @@ test("automation is independent and legacy aliases still resolve", async () => {
   for (const [source, destination] of [
     ["/services/growth-marketing-b2b", "/services/b2b-lead-generation"],
     ["/services/video-ai-film-editing", "/services/ai-video-production"],
-    ["/projects/b2b-research", "/services/market-intelligence-research"],
+    ["/projects/b2b-research", "/services/b2b-lead-generation"],["/services/market-intelligence-research","/services/b2b-lead-generation"],
     ["/work/automation", "/services/automation-workflow-systems"],
     // Legacy portfolio hubs land on the /work hub, which replaced the /work -> /#capabilities redirect.
     ["/projects", "/work"],
@@ -85,7 +86,8 @@ test("published starting prices and units match the commercial brief", () => {
   assert.deepEqual(PRICING_TIERS.map(({ id, amount, unit }) => [id, amount, unit]), [
     ["render", 10, "image"],
     ["reel", 25, "reel"],
-    ["website", 250, "project"],
+    ["web-redesign", 250, "project"],
+    ["web-build", 500, "project"],
     ["lead-file", 20, "lead file"],
     ["marketing", 50, null],
     ["automation", 50, null],
@@ -129,9 +131,10 @@ test("visualization collection leads with kitchens and artwork while retaining t
 });
 
 
-test("service carousel rotates two complete groups without skipping or repeating services", () => {
+test("service carousel rotates complete groups without skipping or repeating services", () => {
   const groups = groupServices(SERVICES);
-  assert.deepEqual(groups.map(group => group.map(service => service.slug)), [primarySlugs.slice(0, 3), primarySlugs.slice(3)]);
+  assert.equal(groups.length,5);
+  assert.deepEqual(groups.flat(),SERVICES);
   assert.equal(CAROUSEL_INTERVAL_MS, 5000);
   assert.deepEqual(groupServices([]), []);
   assert.deepEqual(groupServices([1,2,3,4]), [[1,2,3],[4]]);

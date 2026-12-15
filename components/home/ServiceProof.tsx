@@ -40,7 +40,7 @@ function CadProof() {
 
   return (
     <div id="drawings" className="scroll-mt-16 space-y-6">
-      {/* Filter Tabs by Red Chandelier Project */}
+      {/* Filter published project sheets */}
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -157,7 +157,7 @@ function CadProof() {
       </ul>
 
       {/* Full-Screen CAD Pan/Zoom Inspection Lightbox Modal */}
-      <CadInspectionModal
+      <CadInspectionModal key={activeModalIndex ?? "closed"}
         drawings={filteredDrawings}
         initialIndex={activeModalIndex ?? 0}
         isOpen={activeModalIndex !== null}
@@ -267,7 +267,7 @@ function AutomationProof() {
       <div id="research" className="scroll-mt-16 rounded-lg border border-rule p-6">
         <h3 className="display text-2xl text-ink">Start with a well-structured input.</h3>
         <p className="mb-3 mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">The workflow above illustrates a possible enquiry process. Your tools, permissions and review rules define the actual build. If you also need target-market data, our research service can help prepare the inputs.</p>
-        <Link href="/services/market-intelligence-research#research" className="inline-flex min-h-[44px] items-center text-sm underline decoration-rule-strong underline-offset-4 hover:text-accent">Explore market research →</Link>
+        <Link href="/work#research" className="inline-flex min-h-[44px] items-center text-sm underline decoration-rule-strong underline-offset-4 hover:text-accent">Explore market research →</Link>
       </div>
     </div>
   );

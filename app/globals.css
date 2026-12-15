@@ -35,7 +35,7 @@
   /* ---- Ground and surfaces: achromatic by construction ---- */
   --color-paper: #ffffff;        /* page ground */
   --color-surface: #ffffff;      /* cards, panels, form fields */
-  --color-paper-deep: #f7f7f7;   /* alternating sections, media wells, footer */
+  --color-paper-deep: #ffffff;   /* alternating sections, media wells, footer */
   --color-surface-muted: #f1f1f1;/* deeper wells */
 
   /* ---- Type: near-black through neutral grey ---- */

@@ -10,7 +10,8 @@ import { WHATSAPP } from "@/lib/site";
 const FEATURED_SERVICES = [
   { slug: "visualisation-image-production", label: "3D renders" },
   { slug: "ai-video-production", label: "AI films" },
-  { slug: "website-design-development", label: "Websites" },
+  { slug: "website-design-development", label: "Redesign" },
+  { slug: "website-design-development", label: "New website" },
 ] as const;
 
 export function CreativeHero() {
@@ -29,18 +30,18 @@ export function CreativeHero() {
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base">{HOME_COPY.standfirst}</p>
             <div className="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
               <a href="#capabilities" className="inline-flex min-h-12 items-center justify-center gap-3 bg-white px-4 text-xs font-semibold text-black transition-colors hover:bg-zinc-200 sm:px-6 sm:text-sm">
-                Explore six services <span aria-hidden="true">↓</span>
+                Explore services
               </a>
               <a href={WHATSAPP.uk.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-3 border border-white/35 bg-black/30 px-4 text-xs text-white transition-colors hover:border-white hover:bg-white/10 sm:px-6 sm:text-sm">
-                Discuss your project <span aria-hidden="true">↗</span>
+                Discuss your project
               </a>
             </div>
             <p className="mt-4 text-[11px] text-zinc-400">UK & India · Projects and ongoing production support</p>
           </div>
 
           <figure className="creative-hero-art min-w-0 border border-white/25 bg-black/65 p-2 shadow-[0_24px_70px_#0006] sm:p-3">
-            <Link href="/services/visualisation-image-production" className="group relative block aspect-[16/10] overflow-hidden lg:aspect-[5/4]" aria-label="Explore the kitchen visualization collection">
-              <Image src={VISUALS[0].src} alt={VISUALS[0].alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1280px) 480px, (min-width: 1024px) 44vw, 90vw" className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.025]" />
+            <Link href="/services/visualisation-image-production" className="group relative block aspect-[16/10] overflow-hidden lg:aspect-[5/4]">
+              <Image src={VISUALS[0].src} alt={VISUALS[0].alt} fill loading="eager" fetchPriority="high" unoptimized className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.025]" />
               <span className="absolute left-3 top-3 border border-white/40 bg-black/50 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-white">01 / Visualisation</span>
             </Link>
             <figcaption className="flex min-w-0 items-center gap-4 pt-3">
@@ -56,16 +57,16 @@ export function CreativeHero() {
           </figure>
         </div>
 
-        <div className="mt-7 grid grid-cols-3 gap-4 border-t border-white/20 pt-5 sm:mt-9 lg:grid-cols-[1fr_1fr_1fr_1.35fr]">
+        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4 border-t border-white/20 pt-5 sm:mt-9 lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]">
           {FEATURED_SERVICES.map(({ slug, label }) => {
-            const price = getServicePricing(slug)[0];
-            return <a key={slug} href={price.href} target="_blank" rel="noopener noreferrer" className="group min-w-0" aria-label={label + ": " + price.label + ". Enquire on WhatsApp."}>
-              <span className="block text-[11px] text-zinc-300">{label} <span aria-hidden="true">↗</span></span>
-              <span className="mt-1 block text-[9px] text-zinc-400">Starting at</span>
-              <span className="font-mono text-xl text-white sm:text-2xl">${price.amount}<span className="ml-1 text-[10px] text-zinc-400">/ {price.unit}</span></span>
+            const price = getServicePricing(slug)[label === "New website" ? 1 : 0];
+            return <a key={label} href={price.href} target="_blank" rel="noopener noreferrer" className="group min-w-0" data-service={slug}>
+              <span className="block text-[11px] text-zinc-300">{label} </span>
+              <span className="mt-1 block text-[9px] text-zinc-400">From USD</span>
+              <span className="font-mono text-xl text-white sm:text-2xl">${price.amount}<span className="ml-1 text-[10px] text-zinc-400">/ {price.unit}</span></span><span className="sr-only"> Enquire on WhatsApp</span>
             </a>;
           })}
-          <p className="hidden self-center border-l border-white/20 pl-6 text-xs leading-relaxed text-zinc-300 lg:block">A defined brief. A clear quote.<br /><span className="text-white">Work delivered ready to use.</span><span className="mt-1 block text-[10px] text-zinc-500">USD · Final scope agreed before production.</span></p>
+          <p className="hidden self-center border-l border-white/20 pl-6 text-xs leading-relaxed text-zinc-300 lg:block">A defined brief. A clear quote.<br /><span className="text-white">Work delivered ready to use.</span><span className="mt-1 block text-[10px] text-zinc-400">USD · Final scope agreed before production.</span></p>
         </div>
       </Container>
     </section>

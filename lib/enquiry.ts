@@ -15,6 +15,9 @@ export type EnquiryPayload = {
   service?: string;
   brief: string;
   consent: boolean;
+  projectType?: string;
+  project?: string;
+  budget?: string;
   // Optional
   company?: string;
   role?: string;
@@ -92,7 +95,10 @@ export function validateEnquiry(input: Partial<EnquiryPayload>): FieldErrors {
     errors.brief = "That is longer than the form accepts. Please summarise.";
   }
 
-  if (!input.consent) {
+  if(input.projectType && !["web-redesign","web-build","UI design","Migration","Maintenance","lead-file","render","reel","marketing","automation"].includes(input.projectType))errors.projectType="Choose a project type.";
+  if(input.project && !/^[a-z0-9-]{1,82}$/.test(input.project))errors.project="Choose an existing project.";
+  if(input.budget && input.budget.length>80)errors.budget="Use a short range.";
+  if (input.consent !== true) {
     errors.consent = "Please confirm you have read how we handle your information.";
   }
 
@@ -117,6 +123,7 @@ export function formatEnquiry(payload: EnquiryPayload): string {
           ["Country", payload.country],
           ["Sector", payload.sector],
           ["Service", payload.service],
+          ["Scope",payload.projectType],["Example",payload.project],["Budget",payload.budget],
           ["Timeline", payload.timeline],
           ["Attachment", payload.attachmentName ? `${payload.attachmentName} (${payload.attachmentSize ?? "size unknown"})` : undefined],
           ["File Vault ID", payload.fileId ? `${payload.fileId} (30-day retention window)` : undefined],

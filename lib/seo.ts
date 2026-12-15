@@ -1,3 +1,5 @@
+import { languageLinks } from "./localization";
+import { getServicePricing } from "./pricing";
 import type { Metadata } from "next";
 import { SITE } from "./site";
 import { ALL_SERVICES } from "./services";
@@ -56,7 +58,7 @@ export function pageMetadata({
   return {
     title: carriesBrand ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: noIndex ? undefined : languageLinks(SITE.url, path) },
     robots: noIndex
       ? { index: false, follow: true }
       : { index: true, follow: true, "max-image-preview": "large" },
@@ -152,7 +154,7 @@ function organizationNode() {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: SITE.name,
-    alternateName: [SITE.nameAscii, "Xiyato", "Xiyato Studio"],
+    alternateName: [SITE.nameAscii, "Xiyato"],
     url: SITE.url,
     logo: {
       "@type": "ImageObject",
@@ -212,8 +214,8 @@ function organizationNode() {
       "Website design and development",
       "CAD drafting and interior technical documentation",
       "B2B marketing and lead generation",
-      "Market research",
-      "AI and workflow automation",
+      "Ecommerce storefront design",
+      ...ALL_SERVICES.filter((s) => s.division === "data").map((s) => s.name),
     ],
   };
 }
@@ -223,7 +225,7 @@ function webSiteNode() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     name: SITE.name,
-    alternateName: [SITE.nameAscii, "Xiyato", "Xiyato Studio"],
+    alternateName: [SITE.nameAscii, "Xiyato"],
     url: SITE.url,
     inLanguage: SITE.language,
     publisher: { "@id": ORGANIZATION_ID },
@@ -282,7 +284,25 @@ export function serviceSchema(input: {
   /** Defaults to every country the studio states it serves. */
   areaServed?: readonly CountryCode[];
 }) {
+  const service = ALL_SERVICES.find((s) => input.path === "/services/" + s.slug);
+  const prices = service ? getServicePricing(service.slug) : [];
   return {
+    ...(prices.length
+      ? {
+          offers: prices.map((p) => ({
+            "@type": "Offer",
+            name: p.name,
+            description: p.note,
+            url: absoluteUrl(input.path + "#pricing"),
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: p.amount,
+              priceCurrency: p.currency,
+              description: p.label,
+            },
+          })),
+        }
+      : {}),
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": serviceId(input.path),
@@ -293,7 +313,12 @@ export function serviceSchema(input: {
     provider: organizationRef(),
     audience: {
       "@type": "Audience",
-      audienceType: "Architectural practices, interior studios, developers, luxury brands",
+      audienceType:
+        service?.division === "data"
+          ? "Operations, finance, reporting and software teams"
+          : service?.slug === "website-design-development"
+            ? "Studios, publishers and businesses commissioning websites"
+            : "Architectural practices, interior studios, developers, luxury brands",
     },
     areaServed: countries(input.areaServed),
   };
@@ -385,7 +410,6 @@ export function articleSchema(input: {
   };
 }
 
-
 export function breadcrumbSchema(trail: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -431,12 +455,7 @@ export function collectionPageSchema(input: {
   };
 }
 
-export function caseStudySchema(input: {
-  name: string;
-  description: string;
-  path: string;
-  image?: string;
-}) {
+export function caseStudySchema(input: { name: string; description: string; path: string; image?: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",

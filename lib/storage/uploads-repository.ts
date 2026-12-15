@@ -31,7 +31,7 @@ export interface CreateUploadRecordInput {
 
 const memoryUploads = new Map<string, UploadRecord>();
 
-function mapRowToUpload(row: any): UploadRecord {
+function mapRowToUpload(row: import("pg").QueryResultRow): UploadRecord {
   return {
     id: row.id,
     storageKey: row.storage_key,
@@ -84,9 +84,10 @@ export async function createUploadRecord(input: CreateUploadRecordInput): Promis
     memoryUploads.set(record.id, record);
     return record;
   } catch (err) {
+    if (process.env.NODE_ENV === "production") throw err;
     logger.info("Database not connected; saving upload metadata to local memory registry", {
       uploadId: generatedId,
-      error: err instanceof Error ? err.message : String(err),
+      error: err instanceof Error ? err.name : "unavailable",
     });
     const fallbackRecord: UploadRecord = {
       id: generatedId,

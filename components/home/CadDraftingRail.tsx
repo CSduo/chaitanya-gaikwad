@@ -42,7 +42,7 @@ export function CadDraftingRail() {
             className={`inline-flex items-center gap-1 font-mono text-xs text-zinc-200 hover:text-white ${TACTILE_CLASSES.buttonSubtle}`}
           >
             <span>Zoom</span>
-            <span>↗</span>
+
           </button>
         </div>
       </div>
@@ -115,12 +115,12 @@ export function CadDraftingRail() {
           href="/services/cad-technical-production#drawings"
           className="group inline-flex items-center gap-2 text-xs font-medium text-zinc-200 transition-colors hover:text-white font-mono"
         >
-          <span>View complete {CAD_DRAWINGS.length}-sheet package</span>
-          <span aria-hidden="true">&rarr;</span>
+          <span>Browse {CAD_DRAWINGS.filter(d=>d.role==="output").length} finished drawings</span>
+
         </Link>
 
-        <span className="font-mono text-[0.625rem] text-zinc-500">
-          Available in Native .DWG & Print .PDF
+        <span className="font-mono text-[0.625rem] text-zinc-400">
+          PDF samples · DWG by agreement
         </span>
       </div>
 

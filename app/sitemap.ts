@@ -1,4 +1,8 @@
+import {flows,flowPath} from "@/lib/automations";
+import { languageLinks } from "@/lib/localization";
 import type { MetadataRoute } from "next";
+import { studies, studyUrl } from "@/lib/studies";
+import { webProjects, webPath } from "@/lib/web-work";
 import { SITE } from "@/lib/site";
 import { ALL_SERVICES } from "@/lib/services";
 import { SPECIALISMS } from "@/lib/specialisms";
@@ -18,7 +22,8 @@ type ContentGroup = keyof typeof contentDates.groups;
  * gets no lastmod rather than a fabricated build timestamp.
  */
 function lastModified(group: ContentGroup | string): Date | undefined {
-  const value = (contentDates.groups as Record<string, { lastModified: string } | undefined>)[group]?.lastModified;
+  const value = (contentDates.groups as Record<string, { lastModified: string } | undefined>)[group]
+    ?.lastModified;
   if (!value) return undefined;
   const date = new Date(value);
   return Number.isFinite(date.getTime()) ? date : undefined;
@@ -43,6 +48,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const core: MetadataRoute.Sitemap = [
     { url: url("/"), lastModified: lastModified("/") },
+    { url: url("/data-technology"), lastModified: lastModified("/data-technology") },
+    { url: url("/work/data-technology"), lastModified: lastModified("/work/data-technology") },
+    ...studies.map((s) => ({ url: url(studyUrl(s.slug)), lastModified: lastModified("/work/data-technology") })),
+    ...flows.map((s) => ({ url: url(flowPath(s.slug)), lastModified: lastModified("/work/automation") })),
+    ...webProjects.map((s) => ({ url: url(webPath(s.slug)), lastModified: lastModified("/work/websites") })),
     { url: url("/work"), lastModified: lastModified("/work") },
     { url: url("/services"), lastModified: lastModified("/services") },
     { url: url(HIRE_PATH), lastModified: lastModified(HIRE_PATH) },
@@ -99,5 +109,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: lastModified("/legal/[slug]"),
   }));
 
-  return [...core, ...services, ...subServices, ...work, ...films, ...legal];
+  return [...core, ...services, ...subServices, ...work, ...films, ...legal].map((entry) => {
+    const languages = languageLinks(SITE.url, new URL(entry.url).pathname);
+    return languages ? { ...entry, alternates: { languages } } : entry;
+  });
 }

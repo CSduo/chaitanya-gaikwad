@@ -24,7 +24,7 @@ test("trackEvent forwards conversions to gtag only when gtag exists", async () =
   try {
     globalThis.window = { gtag: (...args) => calls.push(args), location: { pathname: "/" } };
     trackEvent("inbound_whatsapp_click", { country_target: "uk", page_path: "/" }, { page: "/" });
-    assert.deepEqual(calls, [["event", "inbound_whatsapp_click", { country_target: "uk", page_path: "/" }]]);
+    assert.deepEqual(calls, [["event", "inbound_whatsapp_click", { country_target: "uk", page_path: "/", locale: "en-GB" }]]);
     globalThis.window = { location: { pathname: "/" } };
     assert.doesNotThrow(() => trackEvent("inbound_enquiry", { form_id: "x" }));
   } finally {

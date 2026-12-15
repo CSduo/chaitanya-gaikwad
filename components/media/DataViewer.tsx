@@ -195,7 +195,7 @@ export function DataViewer({
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" role="region" aria-label="Sample table, scroll for more columns" tabIndex={0}>
         <table className="w-full min-w-[44rem] border-collapse text-left">
           <caption className="sr-only">
             {title} — sheet {sheet?.name}. Contact details are redacted in this published copy.

@@ -28,11 +28,14 @@ export function Dialog({
   onNext?: () => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const returnTo = useRef<HTMLElement | null>(null);
 
   // Remember what had focus so it can be restored on close.
   useEffect(() => {
-    if (open) returnTo.current = document.activeElement as HTMLElement | null;
+    if (!open) return;
+    const origin = document.activeElement;
+    panelRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    // Some viewers unmount the entire dialog on close.
+    return () => { if (origin instanceof HTMLElement && origin.isConnected) origin.focus(); };
   }, [open]);
 
   useEffect(() => {
@@ -49,7 +52,6 @@ export function Dialog({
     const panel = panelRef.current;
     if (!panel) return;
 
-    panel.querySelector<HTMLElement>(FOCUSABLE)?.focus();
 
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -87,13 +89,6 @@ export function Dialog({
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, onClose, onPrev, onNext]);
-
-  // Restore focus after the dialog unmounts.
-  useEffect(() => {
-    if (open) return;
-    const el = returnTo.current;
-    if (el && document.contains(el)) el.focus();
-  }, [open]);
 
   if (!open) return null;
 

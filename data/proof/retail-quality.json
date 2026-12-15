@@ -1,0 +1,32 @@
+{
+  "metric": 1067371,
+  "unit": "transaction lines",
+  "groups": [
+    [
+      "Sale",
+      779425
+    ],
+    [
+      "No customer ID",
+      231044
+    ],
+    [
+      "Repeat candidate",
+      34335
+    ],
+    [
+      "Cancellation",
+      19104
+    ],
+    [
+      "Other return",
+      3393
+    ],
+    [
+      "Value check",
+      70
+    ]
+  ],
+  "source": "UCI Online Retail II \u00b7 mutually exclusive review groups",
+  "check": "Every line is accounted for. Signed value of \u00a319,287,250.57 reconciles across all groups, including flagged lines."
+}

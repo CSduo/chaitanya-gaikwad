@@ -25,13 +25,14 @@ export function CadInspectionModal({
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Sync index when initialIndex changes
-  useEffect(() => {
-    setCurrentIndex(initialIndex);
-    setZoomScale(1);
-    setPanPosition({ x: 0, y: 0 });
-  }, [initialIndex, isOpen]);
-
+  const modal=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{
+    const el=modal.current;
+    if(!isOpen||!el)return;
+    const previous=document.activeElement as HTMLElement | null;
+    el.showModal();
+    return ()=>{el.close();previous?.focus()};
+  },[isOpen]);
   const current = drawings[currentIndex] || drawings[0];
 
   const resetTransform = useCallback(() => {
@@ -136,11 +137,11 @@ export function CadInspectionModal({
   if (!isOpen || !current) return null;
 
   return (
-    <div
+    <dialog ref={modal} onCancel={e=>{e.preventDefault();onClose()}}
       role="dialog"
       aria-modal="true"
       aria-label={`CAD Drawing Inspector: ${current.title}`}
-      className="fixed inset-0 z-[120] flex flex-col bg-neutral-950/98 text-white select-none backdrop-blur-md"
+      className="fixed m-0 w-screen h-dvh max-w-none max-h-none inset-0 z-[120] flex flex-col bg-neutral-950/98 text-white select-none backdrop-blur-md"
     >
       {/* Top Header Bar */}
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 px-4 sm:px-6">
@@ -349,6 +350,6 @@ export function CadInspectionModal({
           </div>
         </div>
       </footer>
-    </div>
+    </dialog>
   );
 }

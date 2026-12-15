@@ -100,7 +100,7 @@ gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user
 gtag('set','ads_data_redaction',true);
 gtag('consent','update',{analytics_storage:'granted'});
 gtag('js',new Date());
-gtag('config','${id}');`}
+gtag('config','${id}',{page_location:location.origin+location.pathname,page_referrer:document.referrer?new URL(document.referrer).origin:'',allow_google_signals:false,allow_ad_personalization_signals:false});`}
       </Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" />
     </>

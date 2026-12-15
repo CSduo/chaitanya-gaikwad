@@ -1,5 +1,6 @@
 "use client";
 
+import {usePathname} from "next/navigation";
 import { useEffect } from "react";
 import { trackEvent, type AnalyticsEventName, type AnalyticsParams } from "@/lib/analytics";
 
@@ -12,6 +13,11 @@ import { trackEvent, type AnalyticsEventName, type AnalyticsParams } from "@/lib
  * See lib/analytics.ts and the privacy policy.
  */
 export function TrackingScripts() {
+  const path=usePathname();
+  useEffect(()=>{
+    const [,area,id]=path.split("/");
+    if(id && (area==="services"||area==="work"))trackEvent(area==="services"?"service_view":"case_view",{locale:"en-GB",page_path:path,[area==="services"?"service_id":"case_id"]:path.split("/").pop()},{page:path});
+  },[path]);
   useEffect(() => {
     // Sanitisation helper for URL parameters and referrers to prevent PII leakage and injection
     const sanitizeParam = (val: string | null, maxLen = 100): string | null => {
@@ -32,7 +38,7 @@ export function TrackingScripts() {
       try {
         const parsed = new URL(ref);
         // Retain only origin and clean pathname, strip all query parameters and hash
-        return parsed.origin + parsed.pathname.slice(0, 80);
+        return parsed.origin===location.origin?"internal":/google|bing/.test(parsed.hostname)?"search":/perplexity|chatgpt/.test(parsed.hostname)?"ai":"external";
       } catch {
         return "external";
       }
@@ -106,9 +112,9 @@ export function TrackingScripts() {
       if (href.includes("wa.me") || href.includes("whatsapp.com")) {
         const isIndia = href.includes("917028311226");
         const country = isIndia ? "india" : "uk";
-        const serviceMatch = href.match(/discuss%20an?%20([^.]+)/i);
-        const serviceContext = serviceMatch ? decodeURIComponent(serviceMatch[1]) : "general";
-
+        const serviceContext=target.closest("[data-service]")?.getAttribute("data-service")||location.pathname.split("/services/")[1]||"general";
+        if(location.pathname==="/careers")return;
+        dispatchEvent("whatsapp_click",{channel:"whatsapp",service_id:serviceContext,locale:"en-GB"},country);
         dispatchEvent("inbound_whatsapp_click", {
           country_target: country,
           service_context: serviceContext,
@@ -171,6 +177,7 @@ export function TrackingScripts() {
         target.getAttribute("data-track") === "service_cta"
       ) {
         const ctaLabel = (target.textContent?.trim() || "contact_cta").slice(0, 100);
+        dispatchEvent("project_cta_click",{channel:"form",service_id:target.closest("[data-service]")?.getAttribute("data-service")||"general",locale:"en-GB"});
         dispatchEvent("service_cta_click", {
           cta_label: ctaLabel,
           page_path: window.location.pathname,
@@ -182,35 +189,22 @@ export function TrackingScripts() {
     const handleFormFocus = (event: FocusEvent) => {
       const target = event.target as HTMLElement;
       const form = target?.closest("form");
-      if (form && !form.getAttribute("data-started")) {
+      if (form?.id==="project-enquiry" && !form.getAttribute("data-started")) {
         form.setAttribute("data-started", "true");
         dispatchEvent("project_form_start", {
-          form_id: form.id || "project_contact_form",
+          service_id:form.getAttribute("data-service")||"general",channel:"form",locale:"en-GB",form_id:form.id,
           page_path: window.location.pathname,
         }, form.id || "project_contact_form");
       }
     };
 
-    const handleFormSubmit = (event: SubmitEvent) => {
-      const form = event.target as HTMLFormElement;
-      if (form) {
-        // Dispatched as an initial inbound enquiry; downstream CRM qualifies the lead
-        dispatchEvent("inbound_enquiry", {
-          form_id: form.id || "project_contact_form",
-          enquiry_stage: "new_enquiry",
-          page_path: window.location.pathname,
-        }, form.id || "project_contact_form");
-      }
-    };
-
+    // "inbound_enquiry" is sent by EnquiryForm after server acceptance.
     document.addEventListener("click", handleGlobalClick, { passive: true });
     document.addEventListener("focusin", handleFormFocus, { passive: true });
-    document.addEventListener("submit", handleFormSubmit, { passive: true });
 
     return () => {
       document.removeEventListener("click", handleGlobalClick);
       document.removeEventListener("focusin", handleFormFocus);
-      document.removeEventListener("submit", handleFormSubmit);
     };
   }, []);
 

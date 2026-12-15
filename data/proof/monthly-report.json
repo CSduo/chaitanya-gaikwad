@@ -1,0 +1,32 @@
+{
+  "metric": 6,
+  "unit": "monthly extracts",
+  "groups": [
+    [
+      "Period 1",
+      631404.05
+    ],
+    [
+      "Period 2",
+      941582.27
+    ],
+    [
+      "Period 3",
+      633414.59
+    ],
+    [
+      "Period 4",
+      930253.34
+    ],
+    [
+      "Period 5",
+      629491.72
+    ],
+    [
+      "Period 6",
+      943483.99
+    ]
+  ],
+  "source": "Synthetic orders \u00b7 receipts in USD",
+  "check": "Two refreshes produced identical results. The next run stopped when its source period was missing."
+}

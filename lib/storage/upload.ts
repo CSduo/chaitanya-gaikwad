@@ -151,6 +151,12 @@ export async function storePrivateUpload(
     extension: ext,
     sizeBytes: buffer.length,
     expiresAt: expires,
+  }).catch(async (error) => {
+    // A file without a retention record cannot be accepted.
+    await storageProvider.deleteObject(storageKey).catch(() => {
+      logger.error("Orphaned upload needs storage review", {uploadId:fileId});
+    });
+    throw error;
   });
 
   return {

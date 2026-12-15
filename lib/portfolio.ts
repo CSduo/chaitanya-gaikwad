@@ -129,13 +129,13 @@ export const VIDEOS: VideoProject[] = [
   },
   {
     slug: "bahrain-client-commercial-ad",
-    title: "Bahrain Commercial Ad",
+    title: "Interior Design Studio Film",
     client: null,
-    clientDescriptor: "Middle East developer",
+    clientDescriptor: "Interior design",
     year: "2026",
-    tags: ["Commercial", "Real estate", "Walkthrough"],
+    tags: ["Commercial", "Interiors", "Walkthrough"],
     description:
-      "A cinematic visual advertisement and walkthrough campaign for a premium real estate developer in Bahrain.",
+      "An interior design film pairing a voiceover with residential, hotel and commercial spaces.",
     src: "/media/video/bahrain-client-commercial-ad.mp4",
     poster: "/media/posters/bahrain-client-commercial-ad-poster.webp",
     posterWidth: 1080,
@@ -193,8 +193,8 @@ export const WORKBOOKS: Workbook[] = [
       "A cleaned and ranked shortlist of premium fabric importers across three Indian cities, with an auditable log of every excluded record.",
     region: "India",
     tags: ["Buyer discovery", "Segmentation", "Export support"],
-    sheetCount: 4,
-    sheetNames: ["Top 30 Strategic Targets", "Mumbai", "Pune", "Bangalore"],
+    sheetCount: 5,
+    sheetNames: ["Executive Summary", "Top 30 Strategic Targets", "Mumbai", "Pune", "Bangalore"],
     dataUrl: "/media/data/cleaned-premium-fabric-import-buyer-shortlist.json",
     downloadUrl: "/media/downloads/cleaned-premium-fabric-import-buyer-shortlist-redacted.xlsx",
     featured: true,
@@ -335,7 +335,7 @@ export const CAD_PROJECTS: {
     summary:
       "Coordinated coffered ceiling plan (RCP), bespoke seating arrangement, and detailed herringbone parquet flooring setting-out.",
     pdfDownload: "/media/cad/downloads/cigar-lounge-set.pdf",
-    dwgDownload: "/media/cad/downloads/cigar-lounge-set.dwg",
+
   },
   {
     id: "master-bedroom",
@@ -376,26 +376,6 @@ export const CAD_PROJECTS: {
 
 export const CAD_DRAWINGS: CadDrawing[] = [
   // ---- 1. Master bathroom ----
-  {
-    src: "/media/cad/mb-render-input.jpg",
-    title: "Client reference — 3D concept visual",
-    category: "Client input",
-    alt: "Client-supplied 3D visual render of the luxury master bathroom",
-    width: 986,
-    height: 1448,
-    role: "input",
-    project: "master-bathroom",
-  },
-  {
-    src: "/media/cad/mb-sketch-input.jpg",
-    title: "Client reference — measured site sketch",
-    category: "Client input",
-    alt: "Client-supplied measured hand sketch with on-site dimensions and CAD notes",
-    width: 247,
-    height: 532,
-    role: "input",
-    project: "master-bathroom",
-  },
   {
     src: "/media/cad/mb-plan.png",
     title: "General arrangement floor plan",
@@ -456,26 +436,6 @@ export const CAD_DRAWINGS: CadDrawing[] = [
 
   // ---- 2. Cigar lounge ----
   {
-    src: "/media/cad/cl-render-tv-input.jpg",
-    title: "Client reference — TV wall 3D visual",
-    category: "Client input",
-    alt: "Client-supplied 3D visual render of the cigar lounge media wall",
-    width: 675,
-    height: 452,
-    role: "input",
-    project: "cigar-lounge",
-  },
-  {
-    src: "/media/cad/cl-render-bar-input.jpg",
-    title: "Client reference — bar counter 3D visual",
-    category: "Client input",
-    alt: "Client-supplied 3D visual render of the lounge bar and joinery",
-    width: 600,
-    height: 547,
-    role: "input",
-    project: "cigar-lounge",
-  },
-  {
     src: "/media/cad/cl-layout.png",
     title: "General furniture layout & seating plan",
     category: "Floor Plan",
@@ -486,7 +446,7 @@ export const CAD_DRAWINGS: CadDrawing[] = [
     project: "cigar-lounge",
     downloads: {
       pdf: "/media/cad/downloads/cigar-lounge-set.pdf",
-      dwg: "/media/cad/downloads/cigar-lounge-set.dwg",
+
     },
   },
   {
@@ -513,26 +473,6 @@ export const CAD_DRAWINGS: CadDrawing[] = [
   },
 
   // ---- 3. Master Bedroom ----
-  {
-    src: "/media/cad/mbr-render-window.jpg",
-    title: "Client reference — bedroom window visual",
-    category: "Client input",
-    alt: "Client-supplied 3D visual render of arched window feature and vanity",
-    width: 1409,
-    height: 1116,
-    role: "input",
-    project: "master-bedroom",
-  },
-  {
-    src: "/media/cad/mbr-render-bed.jpg",
-    title: "Client reference — bed headboard & joinery visual",
-    category: "Client input",
-    alt: "Client-supplied 3D visual render of custom bed headboard wall and study desk",
-    width: 1600,
-    height: 971,
-    role: "input",
-    project: "master-bedroom",
-  },
   {
     src: "/media/cad/mbr-plan.png",
     title: "Master bedroom general arrangement plan",
@@ -616,16 +556,6 @@ export const CAD_DRAWINGS: CadDrawing[] = [
   },
 
   // ---- 5. Stair Wall Detail ----
-  {
-    src: "/media/cad/sw-client-markup.jpg",
-    title: "Client reference — marked-up design sketch",
-    category: "Client input",
-    alt: "Client-supplied design intent sketch with on-site height dimensions and material specifications",
-    width: 1235,
-    height: 1536,
-    role: "input",
-    project: "stair-wall",
-  },
   {
     src: "/media/cad/sw-joinery-detail.png",
     title: "Stair feature wall — architectural joinery detail",
@@ -713,7 +643,7 @@ export const WEBSITES: WebsiteProject[] = [
     slug: "export-brand-website",
     title: "Export Brand Website",
     client: null,
-    clientDescriptor: "International bedding and hotel-linen exporter",
+    clientDescriptor: "International exporter",
     role: "Front-end development and digital presentation",
     description:
       "A complete responsive brand website built to give cross-border export outreach a credible destination and a route for enquiries.",

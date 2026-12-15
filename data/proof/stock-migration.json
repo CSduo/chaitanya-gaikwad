@@ -1,0 +1,28 @@
+{
+  "metric": 1069,
+  "unit": "stock rows",
+  "groups": [
+    [
+      "Subassembly",
+      95477
+    ],
+    [
+      "Miscellaneous Storage",
+      83173
+    ],
+    [
+      "Tool Crib",
+      72899
+    ],
+    [
+      "Final Assembly",
+      20419
+    ],
+    [
+      "Metal Storage",
+      20295
+    ]
+  ],
+  "source": "AdventureWorks \u00b7 units at the five largest locations",
+  "check": "504 products and 14 locations. Both loads preserved all 335,974 units. An invalid key rolled back."
+}

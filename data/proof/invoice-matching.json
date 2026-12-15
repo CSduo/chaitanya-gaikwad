@@ -1,0 +1,32 @@
+{
+  "metric": 400,
+  "unit": "invoices",
+  "groups": [
+    [
+      "Matched",
+      350
+    ],
+    [
+      "Overpaid",
+      10
+    ],
+    [
+      "Partial",
+      10
+    ],
+    [
+      "Missing",
+      10
+    ],
+    [
+      "Currency",
+      10
+    ],
+    [
+      "Duplicate",
+      10
+    ]
+  ],
+  "source": "Synthetic ledger \u00b7 matching decisions",
+  "check": "All 400 decisions matched the expected fixture. 50 invoices need human review. No payment was initiated."
+}

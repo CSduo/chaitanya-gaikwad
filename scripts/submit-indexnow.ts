@@ -148,12 +148,23 @@ export async function submitBatch(
 /**
  * Main execution handler.
  */
+export function reviewedTargets(input: string[], dryRun: boolean): string[] {
+  const urls = new Set(discoverCanonicalUrls());
+  if (!input.length && dryRun) return [...urls];
+  if (!input.length) throw new Error("Supply reviewed, changed canonical URLs for this deployment.");
+  if (input.some(url => !urls.has(url))) throw new Error("Expected a canonical URL in the production sitemap.");
+  return [...new Set(input)];
+}
+
 export async function main() {
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");
-  const specificUrls = args.filter((a) => !a.startsWith("--"));
+  const specificUrls = args.filter((a) => a !== "--dry-run");
+  if (!specificUrls.length && process.env.INDEXNOW_CHANGED_URLS) {
+    specificUrls.push(...process.env.INDEXNOW_CHANGED_URLS.trim().split(/\s+/));
+  }
 
-  const targetUrls = specificUrls.length > 0 ? specificUrls : discoverCanonicalUrls();
+  const targetUrls = reviewedTargets(specificUrls, dryRun);
   const batches = chunkUrls(targetUrls, MAX_URLS_PER_BATCH);
 
   console.log("================================================================");
@@ -185,16 +196,22 @@ export async function main() {
 
     results.push(result);
 
-    if (result.ok) {
+    if (dryRun) {
+      console.log("  Local simulation only. No provider contacted.");
+    } else if (result.ok) {
       console.log(`  ✔ Batch ${batchNumber} accepted (Status: ${result.status}, Time: ${result.durationMs}ms)`);
     } else {
       console.error(`  ✖ Batch ${batchNumber} failed (Status: ${result.status}, Error: ${result.error})`);
       failureCount++;
+      if (result.status === 429) {
+        console.error("Rate limited. Stop here, respect Retry-After and review outstanding batches before resuming.");
+        break;
+      }
     }
   }
 
   console.log("\n================================================================");
-  console.log(`DISPATCH SUMMARY: ${batches.length - failureCount}/${batches.length} BATCHES SUCCESSFUL`);
+  console.log(`DISPATCH SUMMARY: ${results.length - failureCount}/${batches.length} BATCHES SUCCESSFUL`);
   console.log("================================================================");
 
   if (failureCount > 0) {

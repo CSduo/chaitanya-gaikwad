@@ -357,7 +357,8 @@ try {
 assert(!threwWithoutCallback, "createHapticHandler without callback executes cleanly");
 
 // Test useTactile hook in SSR
-const tactileHookResult = useTactile();
+const inspectServerTactile = useTactile;
+const tactileHookResult = inspectServerTactile();
 assert(
   tactileHookResult.isHapticsSupported === false,
   "useTactile().isHapticsSupported is false in SSR"

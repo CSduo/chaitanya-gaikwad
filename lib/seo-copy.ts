@@ -1,3 +1,4 @@
+import {offerDetails} from "./offers";
 /**
  * Per-route search metadata.
  *
@@ -18,14 +19,14 @@ export type RouteSeo = {
 export const SERVICE_SEO: Record<string, RouteSeo> = {
   "cad-technical-production": {
     metaTitle: "CAD Drafting Services for Architecture & Interiors | XIYÀTO",
-    metaDescription: "Outsourced CAD drafting for architects, interior designers and fit-out contractors. Send marked-up PDFs or sketches; get coordinated, editable DWG sets.",
+    metaDescription: "CAD drafting for architects and fit-out teams. Send marked PDFs or sketches and receive editable DWG files and plotted sheets for approval.",
     searchIntent: "Can I hire an outsourced CAD drafting partner to turn our sketches and marked-up PDFs into coordinated, editable AutoCAD DWG drawing sets our team can issue?",
     primaryKeywords: ["CAD drafting services", "outsourced CAD drafting", "interior CAD drafting", "AutoCAD drafting services", "architectural drafting services", "CAD drafting company"],
     secondaryKeywords: ["interior technical drawings", "joinery shop drawings", "reflected ceiling plans", "millwork drafting services", "floor plan drafting", "editable DWG drawings", "PDF to CAD conversion", "fit-out drawing packages"],
   },
   "b2b-lead-generation": {
     metaTitle: "B2B Marketing & Lead Generation Agency | XIYÀTO",
-    metaDescription: "B2B marketing and lead generation agency: verified lead files from $20, marketing support from $50, plus buyer research and outreach planning.",
+    metaDescription: "Scope a buyer list by sector and market. Review a redacted sample first. Lead files start at USD $20 and marketing support at USD $50.",
     searchIntent: "Who can build a verified B2B prospect list with direct decision-maker contact details for our commercial sales team?",
     primaryKeywords: ["B2B lead generation services", "B2B lead generation agency", "outbound lead generation services", "B2B prospecting services", "prospect research services", "lead list building services"],
     secondaryKeywords: ["decision maker research", "ICP research services", "verified B2B leads", "target account research", "sales qualified lead generation", "commercial lead research", "B2B contact research", "account based prospecting"],
@@ -38,8 +39,8 @@ export const SERVICE_SEO: Record<string, RouteSeo> = {
     secondaryKeywords: ["buyer research services", "distributor identification services", "industry intelligence services", "trade intelligence services", "Middle East market intelligence", "territory research services", "competitor landscape analysis", "wholesale market mapping"],
   },
   "visualisation-image-production": {
-    metaTitle: "3D Rendering & Architectural Visualization Agency | XIYÀTO",
-    metaDescription: "3D rendering and visualization agency for interiors, architecture, furniture and products. Photoreal renders from $10 per image, for clients worldwide.",
+    metaTitle: "3D Visualisation for Interiors & Furniture | XIYÀTO",
+    metaDescription: "See interior renders, furniture CGI and original studies. Share plans and finishes for a quote. Simple 3D views start at USD $10 per image.",
     searchIntent: "Who can turn my architectural plans, interior layouts, or furniture specifications into photorealistic 3D rendering and CGI for client presentations and marketing?",
     primaryKeywords: ["3D rendering services", "architectural visualization services", "3D visualisation services", "interior rendering services", "photorealistic 3D rendering", "product visualization services"],
     secondaryKeywords: ["furniture rendering services", "property CGI services", "interior design rendering", "luxury interior rendering", "exterior visualization services", "architectural CGI studio", "3D architectural rendering", "commercial interior rendering", "graphic design for brochures and presentations"],
@@ -47,15 +48,15 @@ export const SERVICE_SEO: Record<string, RouteSeo> = {
   "ai-video-production": {
     // "ai video production agency" is the site's top search impression; the
     // page never said "agency" before.
-    metaTitle: "AI Video Production Agency for Brands & Products | XIYÀTO",
-    metaDescription: "AI video production agency for brands worldwide: cinematic product films, campaigns and social reels from $25 a reel. Founder-led. Message us on WhatsApp.",
+    metaTitle: "AI Video Production for Furniture & Interiors | XIYÀTO",
+    metaDescription: "Watch seven product films and interior walkthroughs. Send stills and a brief for an edited reel from USD $25. Confirm the length and aspect ratio first.",
     searchIntent: "Who can produce and edit cinematic commercial AI video for our brand, product launch, showroom, or architectural campaign across social and web formats?",
     primaryKeywords: ["AI video production services", "AI video production agency", "commercial video production", "generative AI video production", "AI product video production", "cinematic video production"],
     secondaryKeywords: ["AI video editing services", "brand film production", "showroom walkthrough video", "AI commercial video production", "social media video production", "short form video production", "AI campaign video production", "product launch video"],
   },
   "website-design-development": {
-    metaTitle: "Web Design & Development Agency for Brands & B2B | XIYÀTO",
-    metaDescription: "Web design and development agency for design practices, brands and B2B companies worldwide. Bespoke, fast, search-ready websites from $250 a project.",
+    metaTitle: "Website Redesign & Development for Studios | XIYÀTO",
+    metaDescription: "Responsive websites for studios, brands and B2B companies. Redesigns from USD $250 and full design and development from USD $500. See our work.",
     searchIntent: "Who can design and build a bespoke, responsive Next.js portfolio or business website for our architecture studio, interior practice, or B2B brand?",
     primaryKeywords: ["website design and development services", "B2B website design", "custom website development", "website design for architects", "portfolio website design", "responsive website development"],
     secondaryKeywords: ["architecture firm website design", "interior design website development", "technical SEO website development", "Next.js website development", "high converting website development", "website development company", "design studio website", "performance optimized website"],
@@ -64,7 +65,7 @@ export const SERVICE_SEO: Record<string, RouteSeo> = {
   // Backward compatibility mappings for legacy routes and components
   "growth-marketing-b2b": {
     metaTitle: "B2B Marketing & Lead Generation Agency | XIYÀTO",
-    metaDescription: "B2B marketing and lead generation agency: verified lead files from $20, marketing support from $50, plus buyer research and outreach planning.",
+    metaDescription: "Scope a buyer list by sector and market. Review a redacted sample first. Lead files start at USD $20 and marketing support at USD $50.",
     searchIntent: "Who can build a verified B2B prospect list with direct decision-maker contact details for our commercial sales team?",
     primaryKeywords: ["B2B lead generation services", "B2B lead generation agency", "outbound lead generation services"],
     secondaryKeywords: ["decision maker research", "ICP research services", "verified B2B leads"],
@@ -72,8 +73,8 @@ export const SERVICE_SEO: Record<string, RouteSeo> = {
   "video-ai-film-editing": {
     // "ai video production agency" is the site's top search impression; the
     // page never said "agency" before.
-    metaTitle: "AI Video Production Agency for Brands & Products | XIYÀTO",
-    metaDescription: "AI video production agency for brands worldwide: cinematic product films, campaigns and social reels from $25 a reel. Founder-led. Message us on WhatsApp.",
+    metaTitle: "AI Video Production for Furniture & Interiors | XIYÀTO",
+    metaDescription: "Watch seven product films and interior walkthroughs. Send stills and a brief for an edited reel from USD $25. Confirm the length and aspect ratio first.",
     searchIntent: "Who can produce and edit cinematic commercial AI video for our brand, product launch, showroom, or architectural campaign across social and web formats?",
     primaryKeywords: ["AI video production services", "AI video production agency", "commercial video production"],
     secondaryKeywords: ["AI video editing services", "brand film production", "showroom walkthrough video"],
@@ -87,6 +88,9 @@ export const SERVICE_SEO: Record<string, RouteSeo> = {
   },
 };
 
+for(const [slug,d] of Object.entries(offerDetails)){
+ if(!SERVICE_SEO[slug] || slug==="automation-workflow-systems") SERVICE_SEO[slug]={metaTitle:d.title+" | XIYÀTO",metaDescription:d.summary,searchIntent:d.question,primaryKeywords:[d.title],secondaryKeywords:[]};
+}
 export const ROUTE_SEO = {
   home: {
     // Leads with the core discipline and carries the plain spelling: people
@@ -96,16 +100,16 @@ export const ROUTE_SEO = {
     metaDescription: "Xiyato (XIYÀTO) is a founder-led 3D visualisation and film studio for interior designers, architects and furniture brands. UK-facing, production in India.",
   },
   work: {
-    metaTitle: "3D Visualisation, Film & CAD Portfolio",
-    metaDescription: "XIYÀTO portfolio: 3D interior and furniture visualisation, product films, CAD drawing packages and website builds, with case studies and selected work.",
+    metaTitle: "Website, CAD, Film & Data Portfolio",
+    metaDescription: "Explore website builds, store prototypes, CAD drawings, 3D interiors, films and data studies. Inspect the work and request a quote for a similar project.",
   },
   services: {
-    metaTitle: "3D Visualisation, Film, Web & CAD Services",
-    metaDescription: "3D visualisation and film first, with websites, CAD drafting, B2B research and automation. Clear starting prices and a defined scope for every brief.",
+    metaTitle: "Creative, Engineering & Data Services",
+    metaDescription: "Choose a website, CAD set, render, film or technical data project. Compare deliverables, starting prices and independent demonstrations.",
   },
   company: {
-    metaTitle: "One Partner Across Six Disciplines",
-    metaDescription: "One partner for 3D renders, AI video, websites, CAD drafting, marketing and B2B research, and automation. Founder-led, operating across the UK and India.",
+    metaTitle: "Independent Design & Data Studio",
+    metaDescription: "Meet the founder of XIYÀTO. Remote design, technical drawing and data projects with a UK contact line and production in India.",
   },
   people: {
     metaTitle: "Founder, Chaitanya Gaikwad",
@@ -113,10 +117,10 @@ export const ROUTE_SEO = {
   },
   careers: {
     metaTitle: "Careers & Talent Network",
-    metaDescription: "XIYÀTO engages independent specialists across drafting, research, visualisation, film, and web work. Open talent network applications reviewed weekly.",
+    metaDescription: "There are no current staff vacancies at XIYÀTO. Independent specialists can share their portfolio for future project collaborations.",
   },
   contact: {
     metaTitle: "Contact & Project Enquiries",
-    metaDescription: "Send a brief and whatever material exists. XIYÀTO will confirm what is workable, what is still needed, and propose a defined commercial scope.",
+    metaDescription: "Describe your project, deadline and deliverables for a quote. Use the form, email or WhatsApp. Agree secure access before sharing sensitive material.",
   },
 } as const;

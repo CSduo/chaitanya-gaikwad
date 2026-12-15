@@ -57,7 +57,7 @@ function WebsitePreview({ compact }: { compact: boolean }) {
 function CadPreview({ compact }: { compact: boolean }) {
   const [details, setDetails] = useState(false);
   return <div className={`${styles.preview} ${styles.cad} ${compact ? styles.compact : ""}`}>
-    <PreviewBar title="Joinery / production drawing" badge="DWG → PDF" />
+    <PreviewBar title="Joinery / production drawing" badge="DWG / PDF" />
     <button type="button" className={`${styles.blueprint} ${details ? styles.blueprintActive : ""}`} aria-pressed={details} aria-label={details ? "Hide CAD drawing detail overlay" : "Inspect CAD drawing detail overlay"} onClick={() => setDetails((value) => !value)}>
       <Image src="/media/cad/sw-joinery-detail.png" alt="Produced joinery detail drawing with elevation, setting-out dimensions and construction sections" fill sizes="(min-width: 1024px) 700px, 90vw" className={styles.blueprintImage} />
       <svg className={styles.blueprintOverlay} viewBox="0 0 640 330" fill="none" aria-hidden="true"><path d="M70 48H565M70 40v16M565 40v16M65 74v198M57 74h16M57 272h16" stroke="currentColor" strokeWidth="1" /><rect x="165" y="94" width="232" height="170" stroke="currentColor" strokeDasharray="5 5" /><circle cx="397" cy="94" r="8" stroke="currentColor" /><path d="M405 86l48-35h80" stroke="currentColor" /></svg>
@@ -91,20 +91,20 @@ const WORKFLOW_STAGES = [
   { label: "Capture", type: "Trigger", icon: "↙", title: "A new enquiry arrives.", description: "Collect a website form, inbox message or approved data source in one place." },
   { label: "Qualify", type: "Condition", icon: "◇", title: "Give every enquiry a clear next step.", description: "Check the brief against your rules, flag missing information and remove duplicate entries." },
   { label: "Route", type: "Action", icon: "⇄", title: "Put the brief in the right hands.", description: "Create a CRM record and assign the right owner with the context they need." },
-  { label: "Follow up", type: "Action", icon: "↗", title: "Keep the next action moving.", description: "Schedule the agreed follow-up or create a reminder for your team to review." },
+  { label: "Follow up", type: "Action", icon: "04", title: "Keep the next action moving.", description: "Schedule the agreed follow-up or create a reminder for your team to review." },
 ];
 
 function AutomationPreview({ compact }: { compact: boolean }) {
   const [selected, setSelected] = useState(0);
   const active = WORKFLOW_STAGES[selected];
   return <div className={`${styles.preview} ${styles.automation} ${compact ? styles.compact : ""}`}>
-    <PreviewBar title="Enquiry → opportunity" badge="Workflow demo" />
+    <PreviewBar title="From enquiry to follow-up" badge="Workflow demo" />
     <div className={styles.workflowCanvas}>
       <div className={styles.workflowHeading}><span className={styles.eyebrow}>Less busywork. More momentum.</span><span className={styles.workflowStatus}><i /> Step 0{selected + 1} / 04</span></div>
       <div className={styles.nodes} aria-label="Explore workflow steps">{WORKFLOW_STAGES.map((stage, index) => <button type="button" key={stage.label} onClick={() => setSelected(index)} aria-pressed={selected === index} className={`${styles.node} ${selected === index ? styles.activeNode : ""} ${index < selected ? styles.completeNode : ""}`}><span className={styles.nodeIcon} aria-hidden="true">{index < selected ? "✓" : stage.icon}</span><strong>{stage.label}</strong><span>{stage.type}</span></button>)}</div>
       <div className={styles.workflowDetail} aria-live="polite"><span className={styles.stepNumber}>0{selected + 1}</span><div><h4>{active.title}</h4><p>{active.description}</p></div></div>
     </div>
-    <div className={styles.toolbar}><span>Illustrative flow · select a step</span><button type="button" className={styles.runDemo} onClick={() => setSelected((value) => (value + 1) % WORKFLOW_STAGES.length)}>{selected === WORKFLOW_STAGES.length - 1 ? "Restart demo ↻" : "Next step →"}</button></div>
+    <div className={styles.toolbar}><span>Illustrative flow · select a step</span><button type="button" className={styles.runDemo} onClick={() => setSelected((value) => (value + 1) % WORKFLOW_STAGES.length)}>{selected === WORKFLOW_STAGES.length - 1 ? "Restart demo" : "Next step"}</button></div>
   </div>;
 }
 

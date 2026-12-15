@@ -38,13 +38,14 @@ function ChapterHeader({
   chapterLabel?: string;
 }) {
   const isDark = tone === "dark" || tone === "slate" || tone === "terminal" || tone === "cyber";
-  const price = getServicePricing(service.slug)[0];
+  const prices = getServicePricing(service.slug);
+  const price = prices[0];
 
   return (
     <div className="min-w-0 lg:col-span-4">
       <p
         className={`font-mono text-[0.6875rem] uppercase tracking-[0.18em] ${
-          isDark ? "text-paper/45" : "text-ink-faint"
+          isDark ? "text-paper/65" : "text-ink-faint"
         }`}
       >
         {chapterLabel ?? `Service 0${service.order}`}
@@ -73,12 +74,12 @@ function ChapterHeader({
             isDark ? "bg-paper text-ink hover:bg-paper/85" : "bg-ink text-paper hover:bg-accent"
           }`}
         >
-          Explore {service.shortName} <span aria-hidden="true">→</span>
+          Explore {service.shortName}
         </Link>
-        {price ? (
+        {prices.length > 1 ? <Link className="inline-flex items-center min-h-11 font-mono text-xs" href="/services/website-design-development#pricing">Redesign from ${price.amount} · Build from ${prices[1].amount} USD</Link> : price ? (
           <a href={price.href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-[44px] flex-wrap items-center gap-x-3 gap-y-1 rounded-xs border px-3 py-2 text-xs transition-colors ${isDark ? "border-paper/25 text-paper hover:bg-paper/10" : "border-rule-strong text-ink hover:border-accent hover:text-accent"}`}>
             <span className="font-mono">{price.label} <span className="text-[0.5625rem] opacity-70">USD</span></span>
-            <span className="font-semibold">Start on WhatsApp <span aria-hidden="true">↗</span></span>
+            <span className="font-semibold">Start on WhatsApp </span>
           </a>
         ) : null}
       </div>
@@ -171,11 +172,11 @@ export function MarketIntelligenceSection({ service }: { service: Service }) {
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-rule/70 pt-4">
         <Link
-          href="/services/market-intelligence-research#research"
+          href="/work#research"
           className="group inline-flex items-center gap-2 text-xs font-mono font-medium text-ink transition-colors hover:text-accent"
         >
           <span>Explore research methodologies</span>
-          <span aria-hidden="true">&rarr;</span>
+
         </Link>
         <p className="font-mono text-[0.625rem] text-ink-faint">
           All client copies sanitized according to NDA terms.
@@ -255,7 +256,7 @@ export function VisualisationSection({ service }: { service: Service }) {
         <span className="underline decoration-rule-strong underline-offset-4">
           View all {VISUALS.length} images
         </span>
-        <span aria-hidden="true">&rarr;</span>
+
       </Link>
     </Chapter>
   );
@@ -275,7 +276,7 @@ export function VideoSection({ service }: { service: Service }) {
         {videos.length} films · select a poster to play
       </p>
 
-      <div className="[&_.label]:text-paper/45 [&_.meta]:text-paper/50">
+      <div className="[&_.label]:text-paper/65 [&_.meta]:text-paper/70 [&_.line-clamp-2]:text-paper/75 [&_.display]:text-paper [&_button:hover_.display]:underline">
         <VideoGallery videos={shown} columns={3} rail />
       </div>
 
@@ -286,7 +287,7 @@ export function VideoSection({ service }: { service: Service }) {
         <span className="underline decoration-paper/40 underline-offset-4">
           View all {videos.length} films
         </span>
-        <span aria-hidden="true">&rarr;</span>
+
       </Link>
     </Chapter>
   );
@@ -305,7 +306,7 @@ export function WebsiteSection({ service }: { service: Service }) {
     <Chapter service={service} tone="light">
       <div className="min-w-0 overflow-hidden rounded-sm border border-rule bg-paper-deep p-2 sm:p-3">
         {featured ? (
-          <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" className="group relative grid min-h-[210px] min-w-0 overflow-hidden bg-[#151515] sm:min-h-[270px]" aria-label="Visit Anvikshiki Journal">
+          <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" className="group relative grid min-h-[210px] min-w-0 overflow-hidden bg-[#151515] sm:min-h-[270px]">
             <div className="absolute inset-y-0 right-0 w-[65%] overflow-hidden border-l border-white/20">
               <Image src="/media/web/anvikshiki-desktop.webp" alt="Anvikshiki Journal homepage and publication platform" fill sizes="(min-width: 1024px) 460px, 65vw" className="object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-[1.025]" />
             </div>
@@ -316,17 +317,17 @@ export function WebsiteSection({ service }: { service: Service }) {
                 <h4 className="display text-2xl sm:text-3xl">Anvikshiki<br />Journal.</h4>
                 <p className="mt-2 max-w-48 text-xs leading-relaxed text-zinc-300">An editorial journal platform, from author submission to published article.</p>
               </div>
-              <span className="mt-4 inline-flex items-center gap-4 text-xs">Explore the live website <span aria-hidden="true">↗</span></span>
+              <span className="mt-4 inline-flex items-center gap-4 text-xs">Explore the live website </span>
             </div>
           </a>
         ) : null}
         <div className="grid grid-cols-2 gap-2 pt-2">
           {otherSites.map((site) => (
-            <a key={site.slug} href={site.liveUrl} target="_blank" rel="noopener noreferrer" className="group flex min-w-0 flex-col border border-rule bg-white p-3 transition-colors hover:border-ink/40 sm:p-4" aria-label={"Visit " + site.title}>
+            <a key={site.slug} href={site.liveUrl} target="_blank" rel="noopener noreferrer" className="group flex min-w-0 flex-col border border-rule bg-white p-3 transition-colors hover:border-ink/40 sm:p-4">
               <p className="font-mono text-[9px] text-ink-muted">{site.year} / Live website</p>
               <h4 className="display mt-2 text-lg sm:text-xl">{site.title}</h4>
               <p className="mt-2 hidden text-xs leading-relaxed text-ink-muted sm:line-clamp-2">{site.description}</p>
-              <span className="mt-3 flex min-h-8 items-center justify-between gap-2 text-[11px] font-medium text-ink">View project <span aria-hidden="true">↗</span></span>
+              <span className="mt-3 flex min-h-8 items-center justify-between gap-2 text-[11px] font-medium text-ink">View project </span>
             </a>
           ))}
         </div>
@@ -389,7 +390,7 @@ export function AutomationSection({ service }: { service: Service }) {
           href={getServicePricing(service.slug)[0]?.href ?? "/contact?service=automation-workflow-systems"}
           className="inline-flex min-h-[38px] items-center rounded-xs bg-white px-4 text-xs font-semibold text-black transition-colors hover:bg-zinc-200"
         >
-          Scope your workflow &rarr;
+          Scope your workflow
         </a>
       </div>
     </Chapter>

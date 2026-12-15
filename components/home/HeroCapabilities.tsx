@@ -306,7 +306,7 @@ export function HeroCapabilities() {
             >
               <span
                 className={`block font-mono text-[0.5625rem] uppercase tracking-[0.12em] ${
-                  on ? "text-white font-semibold" : "text-zinc-500"
+                  on ? "text-white font-semibold" : "text-zinc-400"
                 }`}
               >
                 {c.n} · {c.motif}

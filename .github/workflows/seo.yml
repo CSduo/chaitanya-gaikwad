@@ -29,7 +29,9 @@ jobs:
       - run: npm ci
       - name: Check sitemap lastmod dates match Git history
         run: npm run content:dates:check
-      - run: npm run test:seo
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
       - run: npm run build
 
   production-discovery:
@@ -72,6 +74,11 @@ jobs:
           GOOGLE_SEARCH_CONSOLE_CREDENTIALS: ${{ secrets.GOOGLE_SEARCH_CONSOLE_CREDENTIALS }}
           GOOGLE_SEARCH_CONSOLE_PROPERTY: ${{ vars.GOOGLE_SEARCH_CONSOLE_PROPERTY }}
         run: npm run submit:google
-      - name: Notify IndexNow search engines
-        if: steps.revision.outputs.current == 'true' && github.event_name != 'schedule'
+      - name: Notify IndexNow about reviewed changes for this production revision
+        if: >-
+          steps.revision.outputs.current == 'true' && github.event_name != 'schedule' &&
+          vars.INDEXNOW_REVIEWED_SHA == (github.event.deployment.sha || github.sha) &&
+          vars.INDEXNOW_CHANGED_URLS != ''
+        env:
+          INDEXNOW_CHANGED_URLS: ${{ vars.INDEXNOW_CHANGED_URLS }}
         run: npm run submit:indexnow

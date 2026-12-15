@@ -12,14 +12,14 @@ import { useRouter } from "next/navigation";
  *
  * Destinations must be canonical URLs (never a path that next.config.ts
  * redirects again) and mirror the server-side rules for the same legacy paths,
- * e.g. /projects/b2b-research -> /services/market-intelligence-research.
+ * e.g. /projects/b2b-research -> /services/b2b-lead-generation.
  */
 const EXACT: Record<string, string> = {
   "#/cad-automation": "/services/cad-technical-production",
   "#cad-automation": "/services/cad-technical-production",
   "#/projects/videos": "/services/ai-video-production",
   "#/projects/visualisations": "/services/visualisation-image-production",
-  "#/projects/b2b-research": "/services/market-intelligence-research",
+  "#/projects/b2b-research": "/services/b2b-lead-generation",
   "#/projects/websites": "/services/website-design-development",
   "#/projects": "/work",
   "#/startup": "/work",
@@ -46,7 +46,7 @@ export function LegacyHashRedirect() {
 
     // Deep workbook links: #/projects/b2b-research/<slug>
     if (!destination && normalised.startsWith("#/projects/b2b-research/")) {
-      destination = "/services/market-intelligence-research";
+      destination = "/services/b2b-lead-generation";
     }
 
     if (!destination) return;

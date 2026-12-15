@@ -21,6 +21,8 @@ export type EmailDeliveryStatus =
   | "NOT_CONFIGURED";
 
 export interface LeadRecord {
+  transient?: boolean;
+  duplicate?: boolean;
   id: string;
   leadReference: string;
   createdAt: string;
@@ -76,7 +78,7 @@ export interface LeadFilterOptions {
   offset?: number;
 }
 
-function mapRowToLead(row: any): LeadRecord {
+function mapRowToLead(row: import("pg").QueryResultRow): LeadRecord {
   return {
     id: row.id,
     leadReference: row.lead_reference,
@@ -107,6 +109,9 @@ function mapRowToLead(row: any): LeadRecord {
 
 export async function createLead(input: CreateLeadInput): Promise<LeadRecord> {
   const currentYear = new Date().getFullYear();
+  for (const [id,lead] of memoryLeads) {
+    if (Date.now()-Date.parse(lead.createdAt)>15*60_000) memoryLeads.delete(id);
+  }
 
   // If idempotency key provided, check for existing lead first
   if (input.idempotencyKey) {
@@ -119,7 +124,7 @@ export async function createLead(input: CreateLeadInput): Promise<LeadRecord> {
         logger.info("Idempotent enquiry match returned", {
           leadReference: existing.rows[0].lead_reference,
         });
-        return mapRowToLead(existing.rows[0]);
+        return {...mapRowToLead(existing.rows[0]),duplicate:true};
       }
     } catch {
       for (const lead of memoryLeads.values()) {
@@ -127,7 +132,7 @@ export async function createLead(input: CreateLeadInput): Promise<LeadRecord> {
           logger.info("Idempotent enquiry memory match returned", {
             leadReference: lead.leadReference,
           });
-          return lead;
+          return {...lead,duplicate:true};
         }
       }
     }
@@ -142,7 +147,7 @@ export async function createLead(input: CreateLeadInput): Promise<LeadRecord> {
       leadRef = `XIY-${currentYear}-${String(seq).padStart(3, "0")}`;
     } catch {
       // Fallback if sequence not yet created
-      const rnd = Math.floor(100 + Math.random() * 900);
+      const rnd = crypto.randomBytes(6).toString("hex");
       leadRef = `XIY-${currentYear}-${rnd}`;
     }
   }
@@ -209,9 +214,10 @@ export async function createLead(input: CreateLeadInput): Promise<LeadRecord> {
   } catch (err) {
     logger.info("Database not connected; saving lead to local memory registry", {
       leadReference: leadRef,
-      error: err instanceof Error ? err.message : String(err),
+      reason: err instanceof Error ? err.name : "database unavailable",
     });
     const fallbackLead: LeadRecord = {
+      transient: true,
       id: crypto.randomUUID(),
       leadReference: leadRef,
       createdAt: new Date().toISOString(),
@@ -297,7 +303,7 @@ export async function listLeads(options: LeadFilterOptions = {}): Promise<{ lead
   const offset = options.offset || 0;
 
   let whereClause = "";
-  const params: any[] = [];
+  const params: unknown[] = [];
 
   if (options.status) {
     params.push(options.status);

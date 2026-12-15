@@ -39,7 +39,7 @@ export const WORK_CATEGORIES: { slug: WorkCategory; label: string; blurb: string
   {
     slug: "video",
     label: "Video",
-    blurb: "Six client films for furniture brands, interior studios, hospitality venues and a Middle East developer, plus one internal visual study.",
+    blurb: "Seven short films across furniture, interiors and hospitality, including a studio concept.",
   },
   {
     slug: "automation",

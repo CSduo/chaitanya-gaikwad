@@ -1,619 +1,360 @@
 "use client";
-
-import { Suspense, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Suspense, useEffect, useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import {
-  TextField,
-  TextArea,
-  SelectField,
-  CheckboxField,
-  Honeypot,
-} from "./fields";
+import Link from "next/link";
+import { TextField, TextArea, CheckboxField, SelectField, Honeypot } from "./fields";
 import {
   validateEnquiry,
+  formatEnquiry,
   hasErrors,
   SERVICE_OPTIONS,
   TIMELINE_OPTIONS,
   type FieldErrors,
+  type EnquiryPayload,
 } from "@/lib/enquiry";
-import { DIRECT_CHANNELS, WHATSAPP } from "@/lib/site";
+import { WHATSAPP } from "@/lib/site";
+import { offerDetails, type OfferSlug } from "@/lib/offers";
+import { getServicePricing } from "@/lib/pricing";
+import { trackEvent } from "@/lib/analytics";
 
-type Status = "idle" | "submitting" | "success" | "error";
-
-type SubmittedLeadData = {
-  subject: string;
-  body: string;
-  mailtoUrl: string;
-  gmailUrl: string;
-  whatsappUrl: string;
-  /** True only when the server emailed the brief to the studio. */
-  delivered?: boolean;
-  leadReference?: string;
+const extra = ["UI design", "Migration", "Maintenance"];
+const web = "website-design-development";
+const options = (slug: string) => [
+  ...getServicePricing(slug).map((p) => ({ value: p.id, label: p.name + " · from USD $" + p.amount })),
+  ...(slug === web ? extra.map((value) => ({ value, label: value })) : []),
+];
+const aliases: Record<string, string> = {
+  "growth-marketing-b2b": "b2b-lead-generation",
+  "market-intelligence-research": "b2b-lead-generation",
+  "video-ai-film-editing": "ai-video-production",
 };
-
-const EMPTY = {
-  name: "",
-  email: "",
-  company: "",
-  role: "",
-  phone: "",
-  country: "",
-  sector: "",
-  service: "",
-  timeline: "",
-  brief: "",
-  website: "",
+const services = SERVICE_OPTIONS.filter((s) => !(s.value in aliases));
+type Outcome = {
+  sent: boolean;
+  stored: boolean;
+  reference?: string;
+  copy: string;
+  mail: string;
+  gmail: string;
+  wa: string;
 };
-
-function EnquiryFormInner() {
-  const searchParams = useSearchParams();
-  const serviceParam = searchParams.get("service");
-
-  const [values, setValues] = useState(EMPTY);
-
+function Form() {
+  const q = useSearchParams();
+  const param = q.get("service") || "";
+  const slug = aliases[param] || param;
+  const example = q.get("project") || "";
+  const [data, update] = useState(() => ({
+    name: "",
+    email: "",
+    company: "",
+    country: "",
+    sector: "",
+    phone: "",
+    role: "",
+    budget: "",
+    timeline: "",
+    brief: "",
+    website: "",
+    service: services.some((o) => o.value === slug) ? slug : "",
+    projectType: options(slug).find((o) => o.value === q.get("type"))?.value || "",
+    project: /^[a-z0-9-]{1,82}$/.test(example) ? example : "",
+  }));
+  const [consent, agree] = useState(false);
+  const [errors, validate] = useState<FieldErrors>({});
+  const [file, attach] = useState<File>();
+  const [busy, pending] = useState(false);
+  const [failure, fail] = useState("");
+  const [result, finish] = useState<Outcome>();
+  const [copied, copy] = useState(false);
+  const feedback = useRef<HTMLDivElement>(null);
+  const uploaded = useRef<{ file: File; id: string } | undefined>(undefined);
+  const offer = offerDetails[data.service as OfferSlug];
+  const restricted = offer && "study" in offer;
+  const types = options(data.service);
   useEffect(() => {
-    if (serviceParam && SERVICE_OPTIONS.some((s) => s.value === serviceParam)) {
-      setValues((v) => (v.service === serviceParam ? v : { ...v, service: serviceParam }));
-    }
-  }, [serviceParam]);
-  const [consent, setConsent] = useState(false);
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState<Status>("idle");
-  const [failure, setFailure] = useState<string | null>(null);
-  const [attachment, setAttachment] = useState<{ name: string; size: string } | null>(null);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [attachmentError, setAttachmentError] = useState<string | null>(null);
-  const [submittedData, setSubmittedData] = useState<SubmittedLeadData | null>(null);
-  const [copied, setCopied] = useState(false);
-  const statusRef = useRef<HTMLDivElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setAttachmentError(null);
-    const MAX_SIZE = 50 * 1024 * 1024; // 50MB
-    if (file.size > MAX_SIZE) {
-      setAttachmentError("File exceeds 50MB limit. For large CAD archives or 3D models, please share a cloud link in the brief.");
-      if (fileInputRef.current) fileInputRef.current.value = "";
-      return;
-    }
-
-    const formattedSize =
-      file.size > 1024 * 1024
-        ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
-        : `${Math.round(file.size / 1024)} KB`;
-
-    setSelectedFile(file);
-    setAttachment({
-      name: file.name,
-      size: formattedSize,
-    });
-  }
-
-  function removeAttachment() {
-    setAttachment(null);
-    setSelectedFile(null);
-    setAttachmentError(null);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  }
-
-  function set(field: keyof typeof EMPTY) {
-    return (value: string) => {
-      setValues((v) => ({ ...v, [field]: value }));
-      setErrors((e) => ({ ...e, [field]: undefined }));
-    };
-  }
-
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    let uploadedFileId: string | undefined;
-
-    // If a drawing or specification file is attached, upload it first to the secure private vault
-    if (selectedFile) {
-      try {
-        const uploadForm = new FormData();
-        uploadForm.append("file", selectedFile);
-        const upRes = await fetch("/api/upload", {
-          method: "POST",
-          body: uploadForm,
-        });
-        if (upRes.ok) {
-          const upData = await upRes.json();
-          uploadedFileId = upData.fileId;
-          setAttachmentError(null);
-        } else {
-          const errData = await upRes.json().catch(() => ({}));
-          // Reject explicitly if invalid file type (.exe) or oversized (>50MB)
-          if (upRes.status === 400 || upRes.status === 413) {
-            setAttachmentError(errData.error || "File format or size rejected by security policy.");
-            return;
-          }
-          // For any transient server-side issue, do not block the enquiry:
-          // The attachment filename and size will be included in the structured email body.
-          setAttachmentError(null);
+    if (failure || result) feedback.current?.focus();
+  }, [failure, result]);
+  function field(name: keyof typeof data) {
+    return {
+      name,
+      value: data[name],
+      error: errors[name],
+      onChange: (value: string) => {
+        if (name === "service") {
+          attach(undefined);
+          uploaded.current = undefined;
         }
-      } catch {
-        // Network catch: do not block enquiry submission
-        setAttachmentError(null);
-      }
-    }
-
-    const payload = {
-      ...values,
-      consent,
-      kind: "project" as const,
-      attachmentName: attachment?.name,
-      attachmentSize: attachment?.size,
-      fileId: uploadedFileId,
+        update((d) => ({ ...d, [name]: value, ...(name === "service" ? { projectType: "", project: "" } : {}) }));
+        validate((e) => ({ ...e, [name]: undefined }));
+      },
     };
-    const found = validateEnquiry(payload);
-
-    if (hasErrors(found)) {
-      setErrors(found);
-      setStatus("idle");
-      // Move focus to the first invalid control.
-      const firstKey = Object.keys(found)[0];
-      const el = document.querySelector<HTMLElement>(`[name="${firstKey}"]`);
-      el?.focus();
+  }
+  function invalid(issues: FieldErrors) {
+    validate(issues);
+    const first = Object.keys(issues)[0];
+    document.getElementsByName(first)[0]?.focus();
+    trackEvent("project_form_error", { reason: "validation", service_id: data.service });
+  }
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (busy) return;
+    fail("");
+    const payload: EnquiryPayload = { ...data, consent, kind: "project" };
+    const issues = validateEnquiry(payload);
+    if (hasErrors(issues)) {
+      invalid(issues);
       return;
     }
-
-    const serviceOption = SERVICE_OPTIONS.find((s) => s.value === payload.service);
-    const serviceName = serviceOption?.label || payload.service || "General enquiry";
-    const subject = `Project enquiry — ${payload.name}${payload.company ? ` (${payload.company})` : ""} [${serviceName}]`;
-
-    const emailBody = [
-      "XIYÀTO PROJECT ENQUIRY BRIEF",
-      "==================================================",
-      `Name: ${payload.name}`,
-      `Email: ${payload.email}`,
-      payload.company ? `Company: ${payload.company}` : null,
-      payload.role ? `Role: ${payload.role}` : null,
-      payload.phone ? `Phone: ${payload.phone}` : null,
-      payload.country ? `Country: ${payload.country}` : null,
-      payload.sector ? `Sector: ${payload.sector}` : null,
-      `Service: ${serviceName}`,
-      payload.timeline ? `Timeline: ${payload.timeline}` : null,
-      attachment ? `Attached Drawing/Spec: ${attachment.name} (${attachment.size})` : null,
-      uploadedFileId ? `Private Vault Reference: ${uploadedFileId}` : null,
-      "",
-      "==================================================",
-      "PROJECT BRIEF & SCOPE:",
-      "==================================================",
-      payload.brief,
-      "==================================================",
-    ]
-      .filter((line) => line !== null)
-      .join("\n");
-
-    const toEmail = "hello@xiyato.uk";
-    const mailtoUrl = `mailto:${toEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${toEmail}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-    // WhatsApp handoff: the most reliable way for a brief to reach the founder.
-    const whatsappText = [
-      `Hello XIYÀTO, I would like to discuss: ${serviceName}.`,
-      `Name: ${payload.name}${payload.company ? ` (${payload.company})` : ""}`,
-      `Email: ${payload.email}`,
-      payload.timeline ? `Timeline: ${payload.timeline}` : null,
-      "",
-      payload.brief.length > 1200 ? `${payload.brief.slice(0, 1200)}…` : payload.brief,
-    ]
-      .filter((line) => line !== null)
-      .join(String.fromCharCode(10));
-    const whatsappUrl = `${WHATSAPP.uk.plain}?text=${encodeURIComponent(whatsappText)}`;
-
-    setErrors({});
-    setStatus("submitting");
-    setFailure(null);
-
+    pending(true);
+    let stage = "upload";
+    const info = { service_id: data.service, channel: "form", locale: "en-GB", project_type: data.projectType };
     try {
+      if (file && !restricted) {
+        if (file.size > 50 * 1024 * 1024 || !/[.](pdf|dwg|dxf|zip|jpe?g|png)$/i.test(file.name))
+          throw Error("file");
+        if (uploaded.current?.file !== file) {
+          const fileData = new FormData();
+          fileData.append("file", file);
+          const response = await fetch("/api/upload", { method: "POST", body: fileData });
+          if (response.status===503) {stage="unavailable";throw Error("unavailable");}
+          const record = await response.json();
+          if (!response.ok || !record.fileId) throw Error("file");
+          uploaded.current = { file, id: record.fileId };
+        }
+        payload.fileId = uploaded.current.id;
+        payload.attachmentName = file.name;
+        payload.attachmentSize = Math.ceil(file.size / 1024) + " KB";
+      }
+      stage = "send";
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json().catch(() => ({}));
-
-      if (res.ok && data.ok) {
-        setSubmittedData({
-          subject,
-          body: emailBody,
-          mailtoUrl,
-          gmailUrl,
-          whatsappUrl,
-          delivered: data.delivered === true,
-          leadReference: data.leadReference,
-        });
-        setStatus("success");
-        setValues(EMPTY);
-        setConsent(false);
-        setAttachment(null);
-        setSelectedFile(null);
-        statusRef.current?.focus();
+      const reply = await res.json();
+      if (res.status === 422 && reply.errors) {
+        invalid(reply.errors);
         return;
       }
-
-      if (res.status === 422 && data.errors) {
-        setErrors(data.errors as FieldErrors);
-        setStatus("idle");
-        return;
+      if (!res.ok || !reply.ok) {
+        stage = res.status === 429 ? "busy" : "send";
+        throw Error("send");
       }
-
-      // Even if server dispatch is unconfigured or unavailable, prepare email immediately for user
-      setSubmittedData({
-        subject,
-        body: emailBody,
-        mailtoUrl,
-        gmailUrl,
-        whatsappUrl,
-        delivered: false,
-        leadReference: data?.leadReference,
+      const stored = reply.stored === true,
+        sent = reply.delivered === true;
+      if (!reply.duplicate && (stored || sent)) {
+        trackEvent(
+          "project_form_success",
+          { ...info, outcome: sent ? "provider" : "stored" },
+          { service: data.service },
+        );
+        trackEvent("inbound_enquiry", info, { service: data.service });
+      } else if (!reply.duplicate) trackEvent("project_form_error", { ...info, reason: "handoff" });
+      const body = formatEnquiry(payload);
+      const subject = encodeURIComponent("Project enquiry — " + (offer?.title || "Multiple services"));
+      const message = encodeURIComponent(body);
+      finish({
+        sent,
+        stored,
+        reference: reply.leadReference,
+        copy: body,
+        mail: "mailto:hello@xiyato.uk?subject=" + subject + "&body=" + message,
+        gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=hello@xiyato.uk&su=" + subject + "&body=" + message,
+        wa:
+          WHATSAPP.uk.plain +
+          "?text=" +
+          encodeURIComponent(
+            "Hello XIYÀTO, please quote for " +
+              (offer?.title || "a project") +
+              ". " +
+              data.projectType +
+              " " +
+              data.brief.slice(0, 1100),
+          ),
       });
-      setStatus("success");
-      setValues(EMPTY);
-      setConsent(false);
-      setAttachment(null);
-      setSelectedFile(null);
-      statusRef.current?.focus();
-      return;
     } catch {
-      // Network failure: ensure client can still send via their email client without loss
-      setSubmittedData({
-        subject,
-        body: emailBody,
-        mailtoUrl,
-        gmailUrl,
-        whatsappUrl,
-        delivered: false,
-      });
-      setStatus("success");
-      setValues(EMPTY);
-      setConsent(false);
-      setAttachment(null);
-      setSelectedFile(null);
-      statusRef.current?.focus();
-      return;
+      trackEvent("project_form_error", { ...info, reason: stage });
+      fail(
+        stage === "unavailable" ? "Attachments are unavailable. Remove the file and send a description instead." : stage === "upload"
+          ? "We could not attach the file. Check its format and size, then retry or remove it."
+          : stage === "busy"
+            ? "Please wait a minute before trying again. Your brief is still here."
+            : "We could not confirm receipt. Your brief is still here. Please retry or contact us directly.",
+      );
+    } finally {
+      pending(false);
     }
   }
-
-  if (status === "success" && submittedData) {
+  if (result)
     return (
-      <div
-        ref={statusRef}
-        tabIndex={-1}
-        role="status"
-        className="rounded-lg border border-rule-strong bg-surface p-6 sm:p-8 lg:p-10 shadow-xs"
-      >
-        <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-paper">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 text-white">
-              <path d="M3.5 8.5l3 3 6-6" />
-            </svg>
-          </span>
-          <p className="label text-success text-xs uppercase tracking-wider font-mono">{submittedData.delivered ? "Enquiry sent" : "Brief prepared"}</p>
-        </div>
-
-        <h3 className="display mt-3 text-2xl sm:text-3xl">
-          {submittedData.delivered ? "Thank you. Your brief is with the studio." : "One last step: send your brief."}
-        </h3>
-
-        {submittedData.leadReference ? (
-          <div className="mt-3 inline-flex items-center gap-2 rounded-xs border border-rule bg-paper px-3 py-1 font-mono text-xs text-ink-muted">
-            <span>Reference:</span>
-            <span className="font-semibold text-ink">{submittedData.leadReference}</span>
-          </div>
-        ) : null}
-
-        <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-soft">
-          {submittedData.delivered
-            ? "A copy is below. For the fastest reply, you can also send it on WhatsApp."
-            : "Tap WhatsApp to send it straight to the founder, or send it by email. Everything you entered is already filled in."}
+      <div role="status" tabIndex={-1} ref={feedback} className="border border-rule p-6">
+        <p className="label">{result.sent ? "Enquiry sent" : result.stored ? "Brief recorded" : "Draft only"}</p>
+        <h2 className="mt-4">
+          {result.sent
+            ? "Thank you for your brief."
+            : result.stored
+              ? "Your brief is saved."
+              : "One last step to send your brief."}
+        </h2>
+        {result.reference && <p className="font-mono mb-4">{result.reference}</p>}
+        <p>
+          {result.sent
+            ? "The email service accepted your enquiry."
+            : result.stored
+              ? "Email delivery is unconfirmed. You can also contact the studio directly."
+              : "No delivery was confirmed. Open WhatsApp or email and send your message there."}
         </p>
-
-        {/* Action Buttons to Open Email */}
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            href={submittedData.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xs bg-[#1f7a4d] px-6 text-sm font-semibold tracking-tight text-white transition-colors hover:bg-[#17603c]"
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.43c-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.78 2.78 0 0 0-.87 2.07 4.83 4.83 0 0 0 1 2.56 11.05 11.05 0 0 0 4.24 3.74c1.58.68 2.2.74 2.99.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z" />
-            </svg>
-            <span>Send on WhatsApp</span>
+        <div className="filter-list" data-service={data.service}>
+          <a href={result.wa} target="_blank" rel="noreferrer">
+            WhatsApp ↗
           </a>
-          <a
-            href={submittedData.gmailUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xs bg-ink px-5 text-xs sm:text-sm font-semibold tracking-tight text-paper transition-colors hover:bg-accent"
-          >
-            <span>Open in Gmail (Web)</span>
-            <span aria-hidden="true">&#8599;</span>
+          <a href={result.mail}>Email</a>
+          <a href={result.gmail} target="_blank" rel="noreferrer">
+            Gmail ↗
           </a>
-
-          <a
-            href={submittedData.mailtoUrl}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xs border border-rule-strong bg-paper px-5 text-xs sm:text-sm font-semibold tracking-tight text-ink transition-colors hover:border-ink hover:bg-paper-deep"
-          >
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ink-muted">
-              <rect width="20" height="16" x="2" y="4" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            <span>Open in Mail App</span>
-          </a>
-
           <button
-            type="button"
-            onClick={() => {
-              navigator.clipboard.writeText(submittedData.body);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 3000);
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(result.copy);
+                copy(true);
+              } catch {
+                copy(false);
+              }
             }}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xs border border-rule bg-paper px-4 text-xs font-medium text-ink-soft transition-colors hover:border-ink hover:text-ink"
           >
-            {copied ? (
-              <span className="text-success font-medium">✓ Copied to clipboard</span>
-            ) : (
-              <span>Copy brief text</span>
-            )}
+            {copied ? "Copied" : "Copy brief"}
           </button>
         </div>
-
-        {/* Structured Email Preview Box */}
-        <div className="mt-8 rounded-xs border border-rule bg-paper p-4 sm:p-5">
-          <div className="border-b border-rule pb-3 text-xs text-ink-muted space-y-1 font-mono">
-            <p><span className="font-semibold text-ink">To:</span> hello@xiyato.uk</p>
-            <p><span className="font-semibold text-ink">Subject:</span> {submittedData.subject}</p>
-          </div>
-          <pre className="mt-3 max-h-72 overflow-y-auto font-mono text-[0.75rem] leading-relaxed text-ink-soft whitespace-pre-wrap select-all">
-            {submittedData.body}
-          </pre>
-        </div>
-
+        <pre className="mt-6 text-xs whitespace-pre-wrap break-words">{result.copy}</pre>
         <button
-          type="button"
+          className="studio-link"
           onClick={() => {
-            setStatus("idle");
-            setSubmittedData(null);
+            finish(undefined);
+            copy(false);
           }}
-          className="mt-8 min-h-[44px] text-xs font-medium text-ink underline decoration-rule-strong underline-offset-4 hover:text-accent"
         >
-          &larr; Send another enquiry
+          Return to brief
         </button>
       </div>
     );
-  }
-
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-10">
-      {status === "error" ? (
-        <div
-          ref={statusRef}
-          tabIndex={-1}
-          role="alert"
-          className="border border-error/40 bg-accent-wash p-6"
-        >
-          <p className="text-sm font-semibold text-error">Your message was not sent</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{failure}</p>
-          {DIRECT_CHANNELS.length > 0 ? (
-            <div className="mt-4">
-              <p className="text-sm text-ink-soft">
-                In the meantime you can reach the studio directly:
-              </p>
-              <ul className="mt-2 space-y-1">
-                {DIRECT_CHANNELS.map((c) => (
-                  <li key={c.id}>
-                    <a
-                      href={c.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-ink underline decoration-rule-strong underline-offset-4 hover:text-accent"
-                    >
-                      {c.label} — {c.value}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+    <form id="project-enquiry" onSubmit={submit} noValidate className="space-y-6" data-service={data.service}>
+      {failure && (
+        <div ref={feedback} tabIndex={-1} role="alert" className="border-l-4 border-accent p-4 bg-accent-wash">
+          {failure}
         </div>
-      ) : null}
-
-      {/* --- About you --- */}
-      <fieldset className="space-y-6">
-        <legend className="label mb-2">About you</legend>
-        <div className="grid gap-6 sm:grid-cols-2">
-          <TextField
-            label="Name"
-            name="name"
-            required
-            autoComplete="name"
-            value={values.name}
-            onChange={set("name")}
-            error={errors.name}
-          />
-          <TextField
-            label="Email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            value={values.email}
-            onChange={set("email")}
-            error={errors.email}
-          />
-          <TextField
-            label="Company"
-            name="company"
-            autoComplete="organization"
-            value={values.company}
-            onChange={set("company")}
-          />
-          <TextField
-            label="Your role"
-            name="role"
-            autoComplete="organization-title"
-            value={values.role}
-            onChange={set("role")}
-          />
-          <TextField
-            label="Phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            value={values.phone}
-            onChange={set("phone")}
-          />
-          <TextField
-            label="Country"
-            name="country"
-            autoComplete="country-name"
-            value={values.country}
-            onChange={set("country")}
-          />
-        </div>
-      </fieldset>
-
-      {/* --- The project --- */}
-      <fieldset className="space-y-6">
-        <legend className="label mb-2">The project</legend>
-        <div className="grid gap-6 sm:grid-cols-2">
-          <SelectField
-            label="Service"
-            name="service"
-            required
-            value={values.service}
-            onChange={set("service")}
-            options={SERVICE_OPTIONS}
-            error={errors.service}
-            placeholder="Select the closest fit"
-          />
-          <SelectField
-            label="Timeline"
-            name="timeline"
-            value={values.timeline}
-            onChange={set("timeline")}
-            options={TIMELINE_OPTIONS}
-            placeholder="Select a timeframe"
-          />
-        </div>
-
-        <TextField
-          label="Sector"
-          name="sector"
-          hint="For example: interior design, fit-out, furniture, hospitality."
-          value={values.sector}
-          onChange={set("sector")}
+      )}
+      <SelectField
+        label="Service"
+        {...field("service")}
+        options={services}
+        placeholder="What do you need?"
+        required
+      />
+      {types.length > 1 && (
+        <SelectField
+          label="Project type"
+          {...field("projectType")}
+          options={types}
+          placeholder="Choose a scope"
         />
-
-        <TextArea
-          label="Project brief"
-          name="brief"
-          required
-          rows={8}
-          hint="What needs producing, what material already exists, and what is fixed. It does not need to be complete — establishing that is the first step."
-          value={values.brief}
-          onChange={set("brief")}
-          error={errors.brief}
-        />
-
-        {/* Project Drawings & Specifications Attachment */}
-        <div className="rounded-lg border border-rule bg-surface p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="project-attachment" className="label text-[0.6875rem] text-ink">
-              Project drawings or specification (Optional)
-            </label>
-            <span className="text-[0.625rem] text-ink-muted">PDF, DWG, DXF, ZIP, JPG (Max 50MB)</span>
-          </div>
-
-          <div className="mt-3">
-            {!attachment ? (
-              <div>
-                <input
-                  ref={fileInputRef}
-                  id="project-attachment"
-                  type="file"
-                  accept=".pdf,.dwg,.dxf,.zip,.jpg,.jpeg,.png,.rar,.7z"
-                  onChange={handleFileChange}
-                  className="block w-full text-xs text-ink file:mr-4 file:rounded-xs file:border file:border-rule file:bg-paper file:px-4 file:py-2 file:text-xs file:font-medium file:text-ink hover:file:border-ink hover:file:bg-surface cursor-pointer"
-                />
-              </div>
-            ) : (
-              <div className="flex items-center justify-between rounded-xs border border-rule bg-paper px-4 py-2.5">
-                <div className="flex items-center gap-2 truncate">
-                  <span className="font-mono text-xs text-ink truncate">{attachment.name}</span>
-                  <span className="text-[0.625rem] text-ink-muted shrink-0">({attachment.size})</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={removeAttachment}
-                  className="ml-3 text-xs text-accent hover:underline shrink-0"
-                >
-                  Remove
-                </button>
-              </div>
-            )}
-
-            {attachmentError ? (
-              <p className="mt-2 text-xs text-accent">{attachmentError}</p>
-            ) : null}
-
-            <p className="mt-3 text-[0.6875rem] leading-relaxed text-ink-muted">
-              Files are encrypted in transit, retained solely for technical review, and deleted after 30 days. For confidential packages or archives &gt;50MB, share a private link in the brief or reply to our email.
-            </p>
-          </div>
+      )}
+      {data.project && (
+        <p className="text-sm">
+          Reference · {data.project.replaceAll("-", " ")}{" "}
+          <button type="button" className="underline" onClick={() => field("project").onChange("")}>
+            Remove
+          </button>
+        </p>
+      )}
+      <div className="grid gap-5 sm:grid-cols-2">
+        <TextField label="Name" {...field("name")} autoComplete="name" required />
+        <TextField label="Email" type="email" {...field("email")} autoComplete="email" required />
+        <TextField label="Company" {...field("company")} autoComplete="organization" />
+        <TextField label="Country" {...field("country")} autoComplete="country-name" />
+      </div>
+      <TextArea
+        label="Project brief"
+        {...field("brief")}
+        rows={5}
+        required
+        hint={
+          (offer?.prompt || "What should we make? Include your target date.") +
+          (restricted
+            ? " Describe the source, volume, sensitivity and desired output. Do not send personal or confidential records."
+            : "")
+        }
+      />
+      <details>
+        <summary>Timing, budget and other details</summary>
+        <div className="grid gap-5 sm:grid-cols-2 mt-5">
+          <SelectField label="Timeline" {...field("timeline")} options={TIMELINE_OPTIONS} />
+          <TextField label="Budget range" {...field("budget")} />
+          <TextField label="Sector" {...field("sector")} />
+          <TextField label="Role" {...field("role")} />
+          <TextField label="Phone" {...field("phone")} type="tel" autoComplete="tel" />
         </div>
-      </fieldset>
-
-      <Honeypot value={values.website} onChange={set("website")} />
-
+      </details>
+      {!restricted && (
+        <div className="text-sm">
+          <label htmlFor="project-attachment">Supporting file (optional, up to 50 MB)</label>
+          <input
+            id="project-attachment"
+            type="file"
+            className="block py-3 w-full file:border file:border-rule file:p-2 file:mr-2"
+            accept=".pdf,.dwg,.dxf,.zip,.jpg,.jpeg,.png"
+            onChange={(e) => attach(e.target.files?.[0])}
+          />
+          {file && (
+            <button
+              type="button"
+              className="underline"
+              onClick={() => {
+                attach(undefined);
+                (document.getElementById("project-attachment") as HTMLInputElement).value = "";
+              }}
+            >
+              Remove file
+            </button>
+          )}
+          <p>PDF, DWG, DXF, JPG, PNG or ZIP. Only send approved, non-sensitive files.</p>
+        </div>
+      )}
+      <Honeypot value={data.website} onChange={field("website").onChange} />
       <CheckboxField
         name="consent"
         checked={consent}
         onChange={(v) => {
-          setConsent(v);
-          setErrors((e) => ({ ...e, consent: undefined }));
+          agree(v);
+          validate((e) => ({ ...e, consent: undefined }));
         }}
         error={errors.consent}
         label={
           <>
-            I have read how XIYÀTO handles the information submitted through this form, set
-            out in the{" "}
-            <Link
-              href="/legal/privacy"
-              className="text-ink underline decoration-rule-strong underline-offset-4 hover:text-accent"
-            >
-              privacy policy
-            </Link>
-            .
+            I’ve read the{" "}
+            <Link className="underline" href="/legal/privacy">
+              privacy notice
+            </Link>{" "}
+            and agree to be contacted about this project.
           </>
         }
       />
-
-      <div className="flex flex-wrap items-center gap-4">
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-xs bg-ink px-8 text-sm font-medium tracking-tight text-paper transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {status === "submitting" ? "Sending…" : "Send enquiry"}
-        </button>
-        <p className="text-xs text-ink-muted">Fields marked * are required.</p>
-      </div>
+      <button type="submit" className="studio-button" disabled={busy}>
+        {busy ? "Sending…" : "Send enquiry"}
+      </button>
     </form>
   );
 }
-
 export function EnquiryForm() {
   return (
-    <Suspense fallback={<div className="min-h-[400px] animate-pulse rounded-lg bg-surface/50" />}>
-      <EnquiryFormInner />
+    <Suspense
+      fallback={
+        <p>
+          To send a brief without the form, email <a href="mailto:hello@xiyato.uk">hello@xiyato.uk</a>.
+        </p>
+      }
+    >
+      <Form />
     </Suspense>
   );
 }

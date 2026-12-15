@@ -103,9 +103,7 @@ export function LocationsPanel({
                         <span className="sm:hidden">WhatsApp</span><span className="hidden sm:inline">{wa.number}</span>
                       </span>
                     </div>
-                    <span className="text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink">
-                      &#8599;
-                    </span>
+
                   </a>
                 </div>
               </div>

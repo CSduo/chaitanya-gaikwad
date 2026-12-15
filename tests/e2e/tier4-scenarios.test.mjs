@@ -15,7 +15,7 @@ import {
   HomepageAssemblyModel,
 } from "./harness/component-models.mjs";
 import { globalHaptics, globalMotion, globalViewport, globalCLS } from "./harness/dom-simulator.mjs";
-import { SERVICES } from "../../lib/services.ts";
+import { HOME_CHAPTERS as SERVICES } from "../../lib/services.ts";
 import { CAD_DRAWINGS, CAD_PROJECTS, WORKBOOKS } from "../../lib/portfolio.ts";
 
 describe("Tier 4: Real-World Application User Scenarios", () => {

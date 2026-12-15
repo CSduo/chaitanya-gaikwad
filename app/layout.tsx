@@ -1,5 +1,6 @@
+import {direction} from "@/lib/localization";
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/site/Header";
 import { MobileActionBar } from "@/components/site/MobileActionBar";
 import { Footer } from "@/components/site/Footer";
@@ -10,25 +11,30 @@ import { SITE } from "@/lib/site";
 import { TrackingScripts } from "@/components/analytics/TrackingScripts";
 import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import "./globals.css";
+import "./studio.css";
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// The same Latin WOFF2s as the studio's Google Fonts build. OFL files are in app/fonts.
+const plexSans = localFont({
+  src: "./fonts/ibmplexsans.woff2",
+  weight: "400 600",
   variable: "--font-plex-sans",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/ibmplexmono-400.woff2", weight: "400" },
+    { path: "./fonts/ibmplexmono-500.woff2", weight: "500" },
+  ],
   variable: "--font-plex-mono",
   display: "swap",
 });
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["300", "400"],
+const newsreader = localFont({
+  src: "./fonts/newsreader.woff2",
+  weight: "300 400",
   variable: "--font-newsreader",
+  adjustFontFallback: "Times New Roman",
   display: "swap",
 });
 
@@ -117,7 +123,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang={SITE.language}
+      lang={SITE.language} dir={direction(SITE.language)}
       className={`${plexSans.variable} ${plexMono.variable} ${newsreader.variable}`}
     >
       <body className="flex min-h-screen flex-col">

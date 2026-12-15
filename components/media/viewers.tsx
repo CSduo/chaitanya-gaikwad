@@ -100,7 +100,7 @@ export function Lightbox({
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
-                sizes="95vw"
+                unoptimized
                 className={
                   zoomed
                     ? "max-w-none"
@@ -115,7 +115,7 @@ export function Lightbox({
               alt={item.alt}
               width={item.width}
               height={item.height}
-              sizes="95vw"
+              unoptimized
               className="max-h-[calc(100dvh-13rem)] w-auto object-contain"
             />
           )}
@@ -127,7 +127,7 @@ export function Lightbox({
         total={items.length}
         onPrev={() => step(-1)}
         onNext={() => step(1)}
-        caption={zoomable ? "Select the drawing to zoom" : undefined}
+        caption={zoomable ? "Select the image to zoom" : undefined}
       />
     </Dialog>
   );
@@ -142,7 +142,7 @@ export function ImageGrid({
   fit = "cover",
 }: {
   items: LightboxItem[];
-  columns?: 2 | 3 | 4;
+  columns?: 1 | 2 | 3 | 4;
   aspect?: string;
   zoomable?: boolean;
   /**
@@ -162,7 +162,7 @@ export function ImageGrid({
 
   return (
     <>
-      <ul className={`grid grid-cols-2 gap-3 sm:gap-4 ${cols}`}>
+      <ul className={`grid gap-3 sm:gap-4 ${columns===1?"grid-cols-1":"grid-cols-2 "+cols}`}>
         {items.map((item, i) => (
           <li key={item.src}>
             <button
@@ -179,7 +179,9 @@ export function ImageGrid({
                   alt={item.alt}
                   fill
                   loading="lazy"
-                  sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 48vw"
+                  unoptimized={item.src.startsWith("/media/visual/collection-") || item.src.startsWith("/media/cad/")}
+                  quality={90}
+                  sizes={columns===1?"(min-width: 1024px) 1080px, 94vw":columns===2?"(min-width: 1024px) 760px, 62vw":"(min-width: 1024px) 512px, (min-width: 640px) 56vw, 55vw"}
                   className={`media-clean ${fit === "contain" ? "object-contain p-2" : "object-cover"}`}
                 />
               </span>
@@ -232,7 +234,7 @@ export function VideoGallery({
   rail = false,
 }: {
   videos: VideoItem[];
-  columns?: 2 | 3 | 4;
+  columns?: 1 | 2 | 3 | 4;
   /**
    * Present as a horizontal rail below `sm`. A 9:16 poster is roughly 640px
    * tall on a 360px screen, so three stacked portrait posters consume most of
@@ -356,7 +358,7 @@ export function VideoGallery({
               preload="metadata"
               aria-label={current.title}
               className="max-h-full max-w-full"
-            />
+            ><track kind="captions" src={current.src.replace(/\.mp4$/, ".en.vtt")} srcLang="en" label="English"/></video>
           </div>
 
           <DialogNav

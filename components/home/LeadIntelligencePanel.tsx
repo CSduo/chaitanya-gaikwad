@@ -49,7 +49,7 @@ const WORKBOOK_PREVIEWS: Record<string, { headers: string[]; rows: string[][] }>
   kept live but noindexed; they stay reachable from the market-intelligence and
   B2B service pages. The home page links the service instead.
 */
-const RESEARCH_SERVICE_HREF = "/services/market-intelligence-research#research";
+const RESEARCH_SERVICE_HREF = "/work#research";
 
 export function LeadIntelligencePanel() {
   const [activeTab, setActiveTab] = useState<string>("all");

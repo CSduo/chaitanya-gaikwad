@@ -2,7 +2,7 @@ import type { ServiceSlug } from "./services";
 import { WHATSAPP } from "./site";
 
 export type ServicePrice = {
-  id: "render" | "reel" | "website" | "lead-file" | "marketing" | "automation";
+  id: "render" | "reel" | "web-redesign" | "web-build" | "lead-file" | "marketing" | "automation";
   serviceSlug: ServiceSlug;
   name: string;
   amount: number;
@@ -46,13 +46,22 @@ const offers: Omit<ServicePrice, "currency" | "label" | "href">[] = [
     note: "Start with a brand or product idea. Duration, formats and production needs are agreed with your brief.",
   },
   {
-    id: "website",
+    id: "web-redesign",
     serviceSlug: "website-design-development",
-    name: "Website Development",
+    name: "Website redesign",
     amount: 250,
     unit: "project",
-    cta: "Start a $250 Website",
-    note: "Tell us the pages and features you need. Hosting, domains and third-party subscriptions are scoped separately.",
+    cta: "Discuss a redesign",
+    note: "Refresh the layout and mobile experience of an existing site. Send the URL and pages you want to change.",
+  },
+  {
+    id: "web-build",
+    serviceSlug: "website-design-development",
+    name: "Website design & development",
+    amount: 500,
+    unit: "project",
+    cta: "Discuss a new build",
+    note: "Plan, design, build and test a responsive site. Includes handover. Hosting, domains and subscriptions are separate.",
   },
   {
     id: "lead-file",
@@ -75,7 +84,7 @@ const offers: Omit<ServicePrice, "currency" | "label" | "href">[] = [
   {
     id: "automation",
     serviceSlug: "automation-workflow-systems",
-    name: "Automation Campaigns",
+    name: "Single workflow setup",
     amount: 50,
     unit: null,
     cta: "Plan a $50 Automation",

@@ -1,0 +1,36 @@
+{
+  "metric": 1941,
+  "unit": "fault records",
+  "groups": [
+    [
+      "Other",
+      673
+    ],
+    [
+      "Bumps",
+      402
+    ],
+    [
+      "K scratches",
+      391
+    ],
+    [
+      "Z scratches",
+      190
+    ],
+    [
+      "Pastry",
+      158
+    ],
+    [
+      "Stains",
+      72
+    ],
+    [
+      "Dirtiness",
+      55
+    ]
+  ],
+  "source": "UCI steel plates \u00b7 recorded classes",
+  "check": "Each row had one class across seven flags. These are counts of recorded faults, not a factory defect rate."
+}

@@ -42,6 +42,7 @@ export type AnalyticsEventName =
   | "external_portfolio_click"
   | "service_cta_click"
   | "project_form_start"
+  | "project_form_error" | "project_form_success" | "talent_form_success" | "service_view" | "case_view" | "project_cta_click" | "whatsapp_click"
   | "inbound_enquiry";
 
 /**
@@ -57,7 +58,10 @@ export function trackEvent(name: AnalyticsEventName, params: AnalyticsParams, ve
     // Analytics must never break the page.
   }
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("event", name, params);
+    try {
+      const page=window.location?.pathname;
+      window.gtag("event", name, page ? {page_path:page,locale:"en-GB",...params}:params);
+    } catch { /* Analytics errors must not interrupt the user journey. */ }
   }
 }
 
@@ -66,11 +70,11 @@ export function redactUrl(url: string): string {
   try {
     const parsed = new URL(url);
     for (const key of [...parsed.searchParams.keys()]) {
-      if (!key.startsWith("utm_")) parsed.searchParams.delete(key);
+      if (!/^utm_(source|medium|campaign|term|content)$/.test(key) || !/^[a-zA-Z0-9_.-]{1,80}$/.test(parsed.searchParams.get(key)||"") || /\d{7}/.test(parsed.searchParams.get(key)||"")) parsed.searchParams.delete(key);
     }
     parsed.hash = "";
     return parsed.toString();
   } catch {
-    return url;
+    return "";
   }
 }

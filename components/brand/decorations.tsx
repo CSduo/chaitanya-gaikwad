@@ -521,7 +521,7 @@ export function ArchitecturalHeroBackground({ className = "" }: { className?: st
           <polygon points="80,816 73,838 80,833 87,838" fill="white" stroke="none" />
           <text x="80" y="812" textAnchor="middle" stroke="none" fontWeight="bold" fontSize="10">N</text>
           <text x="110" y="828" stroke="none" fontSize="8" letterSpacing="0.18em">GRID NORTH · 0.00°</text>
-          <text x="110" y="842" stroke="none" fontSize="8" fillOpacity="0.7">COORD: 51°30'26"N 0°07'39"W</text>
+          <text x="110" y="842" stroke="none" fontSize="8" fillOpacity="0.7">COORD: 51°30′26″N 0°07′39″W</text>
 
           {/* Scale Bar on Bottom Left */}
           <g transform="translate(320, 825)">
@@ -542,11 +542,11 @@ export function ArchitecturalHeroBackground({ className = "" }: { className?: st
             <line x1="0" y1="24" x2="370" y2="24" strokeWidth="1" />
             <line x1="0" y1="48" x2="370" y2="48" strokeWidth="1" />
             <line x1="220" y1="24" x2="220" y2="74" strokeWidth="1" />
-            
+
             <text x="14" y="16" stroke="none" fontWeight="bold" fontSize="10">XIYÀTO · TECHNICAL ARCHITECTURE &amp; PRODUCTION</text>
             <text x="14" y="38" stroke="none" fontSize="8" fillOpacity="0.9">PROJECT: INTERNATIONAL EXECUTIVE SPECIFICATION</text>
             <text x="14" y="62" stroke="none" fontSize="8" fillOpacity="0.9">DISCIPLINE: CAD · BIM · JOINERY · 3D · SYSTEMS</text>
-            
+
             <text x="230" y="38" stroke="none" fontSize="8">DWG NO: XI-A101</text>
             <text x="230" y="62" stroke="none" fontSize="8">STATUS: STAGE 4 QA</text>
           </g>
@@ -555,4 +555,3 @@ export function ArchitecturalHeroBackground({ className = "" }: { className?: st
     </div>
   );
 }
-

@@ -44,7 +44,7 @@ export function PrivacyContent() {
 
       <h2>How it is transmitted and stored</h2>
       <p>
-        All communications are encrypted in transit using standard Transport Layer Security (HTTPS). Form submissions are processed through secure server-side pipelines and delivered directly to the studio's operational inboxes.
+        All communications are encrypted in transit using standard Transport Layer Security (HTTPS). Form submissions are processed through secure server-side pipelines and delivered directly to the studio’s operational inboxes when email delivery is configured.
       </p>
       <p>
         Project specification files uploaded through the contact form are retained solely for technical assessment during the scoping period and are permanently deleted after 30 days unless an active commercial engagement is commissioned under separate contract.

@@ -69,7 +69,7 @@ function NavDropdown({
     };
   }, [open]);
 
-  const menuId = `nav-menu-${label.toLowerCase()}`;
+  const menuId = `nav-menu-${label.toLowerCase().replace(/[^a-z]+/g,"-")}`;
 
   return (
     <div
@@ -99,10 +99,7 @@ function NavDropdown({
         >
           <span
             aria-hidden="true"
-            className={`block h-1.5 w-1.5 rotate-45 border-b border-r border-current transition-transform duration-150 ${
-              open ? "-translate-y-px rotate-[-135deg]" : "-translate-y-0.5"
-            }`}
-          />
+            className="font-mono text-sm leading-none">{open ? "−" : "+"}</span>
         </button>
       </div>
 
@@ -113,7 +110,7 @@ function NavDropdown({
            * Two columns once there are more than four entries, so the full
            * service range stays visible instead of becoming a tall list.
            */
-          className={`absolute left-0 top-full z-50 border border-rule bg-surface shadow-[0_16px_40px_-24px_rgb(0_0_0/0.28)] ${
+          className={`absolute left-1/2 -translate-x-1/2 top-full z-50 border border-rule bg-surface shadow-[0_16px_40px_-24px_rgb(0_0_0/0.28)] ${
             items.length > 4 ? "w-[34rem]" : "w-72"
           }`}
         >
@@ -152,7 +149,7 @@ export function Header() {
         <Wordmark />
 
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-4 xl:gap-8">
             {PRIMARY_NAV.map((item) =>
               item.children?.length ? (
                 <li key={item.label}>
@@ -212,9 +209,7 @@ export function Header() {
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xs bg-ink px-5 text-sm font-medium tracking-tight text-paper transition-colors hover:bg-accent"
           >
             {PRIMARY_CTA.label}
-            <span aria-hidden="true" className="text-xs">
-              &#8599;
-            </span>
+
           </a>
         </div>
 

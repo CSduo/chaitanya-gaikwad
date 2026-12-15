@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   // Rate limit: 10 uploads per 10 minutes per IP
   const rate = await checkRateLimit(`upload:${clientIp}`, 10, 600);
   if (!rate.allowed) {
-    logger.warn("Upload rate limit exceeded", { correlationId, clientIp });
+    logger.warn("Upload rate limit exceeded", { correlationId });
     return NextResponse.json(
       { ok: false, error: "Upload quota exceeded. Please try again later." },
       {
@@ -49,8 +49,7 @@ export async function POST(request: Request) {
     if (!validation.valid) {
       logger.warn("Upload rejected by security policy", {
         correlationId,
-        filename,
-        reason: validation.error,
+        reason: "validation",
       });
       return NextResponse.json(
         { ok: false, error: validation.error },
@@ -58,6 +57,12 @@ export async function POST(request: Request) {
       );
     }
 
+    // Only local development may use temporary storage. Public uploads
+    // require both durable metadata and private object storage.
+    if (process.env.NODE_ENV === "production" && !(process.env.DATABASE_URL &&
+        process.env.STORAGE_BUCKET && process.env.STORAGE_ACCESS_KEY_ID && process.env.STORAGE_SECRET_ACCESS_KEY)) {
+      return NextResponse.json({ok:false,error:"Attachments are unavailable. Remove the file and send a description."},{status:503});
+    }
     const metadata = await storePrivateUpload(
       buffer,
       filename,
@@ -85,7 +90,7 @@ export async function POST(request: Request) {
   } catch (error) {
     logger.error("File upload exception", {
       correlationId,
-      error: error instanceof Error ? error.message : String(error),
+      error: error instanceof Error ? error.name : "upload",
     });
     return NextResponse.json(
       { ok: false, error: "Internal server error processing file upload." },

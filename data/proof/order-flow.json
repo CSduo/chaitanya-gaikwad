@@ -1,0 +1,20 @@
+{
+  "metric": 12000,
+  "unit": "orders",
+  "groups": [
+    [
+      "On time",
+      8710
+    ],
+    [
+      "Late",
+      2473
+    ],
+    [
+      "Missing dates",
+      817
+    ]
+  ],
+  "source": "Synthetic orders \u00b7 delivery status",
+  "check": "Python and SQL agree on nine sellers and six cohorts. 817 orders lack a date and stay out of the on-time rate."
+}

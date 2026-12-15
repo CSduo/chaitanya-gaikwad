@@ -83,6 +83,7 @@ export function FilmPlayer({
           className="h-full w-full object-contain"
         >
           <source src={film.src} type="video/mp4" />
+          <track kind="captions" src={film.src.replace(/\.mp4$/, ".en.vtt")} srcLang="en" label="English" />
           <a href={film.src}>Open the film: {title} (MP4)</a>
         </video>
       </div>
@@ -96,7 +97,7 @@ export function FilmPlayer({
               href={watchHref}
               className="mt-2 inline-flex min-h-[32px] items-center gap-1 text-xs font-medium text-ink underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent"
             >
-              Watch the film <span aria-hidden="true">&rarr;</span>
+              Watch the film
             </Link>
           ) : null}
         </figcaption>

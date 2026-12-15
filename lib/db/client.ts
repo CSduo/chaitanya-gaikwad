@@ -10,9 +10,7 @@ export function getDbPool(): Pool {
 
   if (!connectionString) {
     logger.warn("DATABASE_URL is not set. Database persistence will fail closed.");
-    // Create a dummy pool that throws on connect if called
-    pool = new Pool({ connectionString: "" });
-    return pool;
+    throw new Error("Database unavailable");
   }
 
   const isLocal = connectionString.includes("localhost") || connectionString.includes("127.0.0.1");

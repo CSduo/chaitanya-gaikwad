@@ -8,6 +8,7 @@ export function MobileActionBar() {
   const [territory, setTerritory] = useState<"uk" | "india">("uk");
   const pathname = usePathname();
 
+  if(pathname==="/careers"||pathname==="/contact"||pathname.startsWith("/work/websites/"))return null;
   // Extract service slug if currently viewing a service page
   let serviceSlug: string | undefined;
   if (pathname.startsWith("/services/")) {
@@ -48,7 +49,7 @@ export function MobileActionBar() {
                 ? "bg-ink text-paper font-semibold"
                 : "text-ink-muted hover:text-ink")
             }
-            aria-label="Switch to UK contact line"
+            aria-label="UK (+44) contact line" aria-pressed={isUk}
           >
             UK (+44)
           </button>
@@ -64,7 +65,7 @@ export function MobileActionBar() {
                 ? "bg-ink text-paper font-semibold"
                 : "text-ink-muted hover:text-ink")
             }
-            aria-label="Switch to India contact line"
+            aria-label="IN (+91) contact line" aria-pressed={!isUk}
           >
             IN (+91)
           </button>
@@ -76,7 +77,7 @@ export function MobileActionBar() {
         <a
           href={currentTel}
           className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xs border border-rule-strong bg-surface px-3 text-xs font-semibold tracking-tight text-ink transition-colors active:bg-paper-deep"
-          aria-label={`Call XIYÀTO ${isUk ? "UK" : "India"} directly at ${currentDisplayNumber}`}
+          aria-label={`Call ${isUk ? "UK" : "India"} directly at ${currentDisplayNumber}`}
         >
           <svg
             viewBox="0 0 24 24"
@@ -99,7 +100,7 @@ export function MobileActionBar() {
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xs bg-ink px-3 text-xs font-semibold tracking-tight text-paper transition-colors active:bg-accent"
-          aria-label={`Message XIYÀTO on WhatsApp (${isUk ? "UK" : "India"})`}
+          aria-label={`WhatsApp XIYÀTO (${isUk ? "UK" : "India"})`}
         >
           <svg
             viewBox="0 0 24 24"

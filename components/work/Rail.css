@@ -1,0 +1,198 @@
+.folio-rail {
+  min-width: 0;
+  position: relative;
+  container-type: inline-size;
+}
+.rail-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 12px;
+  min-height: 42px;
+}
+.rail-nav > span:first-child {
+  font: 500 0.75rem/1.2 var(--font-mono);
+  white-space: nowrap;
+}
+.rail-line {
+  height: 1px;
+  flex: 1;
+  background: #d2d2ce;
+  margin: 0 14px;
+}
+.rail-line i {
+  height: 2px;
+  display: block;
+  background: #111;
+  transition: width 0.32s;
+}
+.rail-nav button {
+  min-height: 42px;
+  min-width: 54px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  color: #151515;
+  background: #fff;
+  border: 1px solid #c6c6c6;
+}
+.rail-nav button:hover,
+.rail-nav button:focus-visible,
+.rail-nav button:last-child {
+  color: white;
+  background: #111;
+  border-color: #111;
+}
+.rail-nav button[data-rotate] {
+  border-color: transparent;
+}
+.folio-rail .rail-items {
+  --gap: 24px;
+  position: relative;
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  gap: var(--gap);
+  align-items: start;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #777 #eee;
+  margin: 0;
+  padding: 0 0 12px;
+}
+.rail-items > * {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.rail-items > *:focus-visible,
+.rail-items :focus-visible {
+  outline-offset: -3px;
+}
+.folio-rail.single .rail-items {
+  grid-auto-columns: 100%;
+  scrollbar-width: none;
+}
+.folio-rail.single .rail-items figure {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.rail-items.contact-print figure > a {
+  background: #f6f6f5;
+}
+.rail-items.contact-print figure img {
+  height: clamp(310px, 62svh, 760px);
+  object-fit: contain;
+  width: 100%;
+}
+.rail-items.contact-print figcaption {
+  margin-top: 9px;
+}
+.rail-items.data-picks,
+.rail-items.concept-grid {
+  grid-auto-columns: calc((100% - var(--gap)) / 2);
+}
+.work-index .rail-items .reading-picture,
+.work-index .rail-items .own-card span:first-child {
+  aspect-ratio: 1.4;
+}
+.work-index .film-strip .reading-picture {
+  aspect-ratio: 4/5;
+}
+.work-index .rail-items .plate-art {
+  aspect-ratio: 1.6;
+}
+.rail-items.room-strip {
+  grid-auto-columns: calc((100% - var(--gap)) / 2);
+}
+.work-index .room-strip .plate-info {
+  display: block;
+}
+.room-strip .plate-picks {
+  margin-top: 12px;
+}
+.rail-items .reading-card h3 {
+  font-size: clamp(1.6rem, 2.25vw, 2rem);
+}
+@container (max-width:920px) {
+  .folio-rail .rail-items:not(.contact-print) {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+}
+@container (max-width:650px) {
+  .folio-rail .rail-items:not(.contact-print) {
+    grid-auto-columns: 92%;
+    --gap: 14px;
+  }
+  .folio-rail .rail-items.room-strip,
+  .folio-rail .rail-items.data-picks {
+    grid-auto-columns: 100%;
+  }
+  .rail-nav button {
+    padding: 7px 9px;
+    min-width: 43px;
+    font-size: 13px;
+  }
+  .rail-line {
+    margin: 0 4px;
+  }
+  .rail-nav {
+    gap: 4px;
+  }
+  .rail-items.contact-print figure img {
+    height: clamp(285px, 49svh, 540px);
+  }
+  .rail-items.contact-print figcaption {
+    gap: 8px;
+    font-size: 0.84rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-line i {
+    transition: none;
+  }
+}
+@media print {
+  .folio-rail .rail-items {
+    display: block;
+    overflow: visible;
+  }
+  .rail-nav {
+    display: none;
+  }
+}
+
+.folio-rail .rail-items.directory,
+.folio-rail .rail-items.related-credits {
+  grid-auto-columns: calc((100% - var(--gap)) / 2);
+}
+.folio-rail .rail-items.directory {
+  margin-top: 20px;
+}
+.folio-rail .rail-items.related-credits {
+  margin-top: 12px;
+}
+@container (max-width:650px) {
+  .folio-rail .rail-items.directory,
+  .folio-rail .rail-items.related-credits {
+    grid-auto-columns: 92%;
+  }
+}
+.video-plates {
+  margin-top: 24px;
+}
+.video-plates video {
+  background: #111;
+  width: 100%;
+  height: auto;
+  max-height: 57svh;
+}
+.video-plates h2 {
+  margin-bottom: 16px;
+}
+.video-plates figcaption {
+  margin: 10px 0;
+  font-size: 0.9rem;
+}

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const securityHeaders = [
+  ...(process.env.VERCEL_ENV === "preview" ? [{key:"X-Robots-Tag",value:"noindex, nofollow"}] : []),
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -41,6 +42,7 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
     deviceSizes: [360, 430, 640, 768, 1024, 1280, 1536, 1920],
     imageSizes: [64, 96, 128, 200, 256, 384, 512],
   },
@@ -80,8 +82,9 @@ const nextConfig: NextConfig = {
       { source: "/cad-automation", destination: "/services/cad-technical-production", permanent: true },
       { source: "/projects/videos", destination: "/services/ai-video-production", permanent: true },
       { source: "/projects/visualisations", destination: "/services/visualisation-image-production", permanent: true },
-      { source: "/projects/b2b-research", destination: "/services/market-intelligence-research", permanent: true },
-      { source: "/projects/b2b-research/:slug", destination: "/services/market-intelligence-research", permanent: true },
+      { source: "/services/market-intelligence-research", destination: "/services/b2b-lead-generation", permanent: true },
+      { source: "/projects/b2b-research", destination: "/services/b2b-lead-generation", permanent: true },
+      { source: "/projects/b2b-research/:slug", destination: "/services/b2b-lead-generation", permanent: true },
       { source: "/projects/websites", destination: "/services/website-design-development", permanent: true },
       // Legacy portfolio hubs now land on the /work portfolio hub.
       { source: "/projects", destination: "/work", permanent: true },
@@ -111,7 +114,7 @@ const nextConfig: NextConfig = {
       { source: "/work/visualisation", destination: "/services/visualisation-image-production", permanent: true },
       { source: "/work/websites", destination: "/services/website-design-development", permanent: true },
       { source: "/work/research", destination: "/work", permanent: true },
-      { source: "/work/saudi-market-entry-lead-intelligence", destination: "/services/market-intelligence-research", permanent: true },
+      { source: "/work/saudi-market-entry-lead-intelligence", destination: "/services/b2b-lead-generation", permanent: true },
       { source: "/work/hotel-linen-export-market-programme", destination: "/services/b2b-lead-generation", permanent: true },
       { source: "/work/automotive-showroom-target-mapping", destination: "/work/research/automotive-showroom-lead-intelligence", permanent: true },
 

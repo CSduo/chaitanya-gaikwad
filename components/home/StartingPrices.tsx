@@ -15,10 +15,10 @@ export function StartingPrices() {
           <p className="mt-3 text-xs text-ink-muted">Starting at</p>
           <p className="mt-1 font-mono text-2xl sm:text-3xl tracking-tight text-ink">${price.amount}{price.unit ? <span className="ml-2 text-xs tracking-normal text-ink-muted">/ {price.unit}</span> : null}</p>
           <p className="mb-4 mt-3 hidden text-sm sm:block leading-relaxed text-ink-muted">{price.note}</p>
-          <a href={price.href} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center justify-between gap-3 border-t border-rule pt-2 text-xs font-semibold text-ink transition-colors hover:text-accent"><span>{price.cta}</span><span aria-hidden="true">↗</span></a>
+          <a href={price.href} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center justify-between gap-3 border-t border-rule pt-2 text-xs font-semibold text-ink transition-colors hover:text-accent"><span>{price.cta}</span></a>
         </article>)}
       </div>
-      <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row"><p className="max-w-2xl text-xs leading-relaxed text-ink-muted">{PRICING_NOTE}</p><Link href="/services/cad-technical-production" className="shrink-0 text-xs text-ink underline underline-offset-4">CAD packages: request a scoped quote →</Link></div>
+      <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row"><p className="max-w-2xl text-xs leading-relaxed text-ink-muted">{PRICING_NOTE}</p><Link href="/services/cad-technical-production" className="shrink-0 text-xs text-ink underline underline-offset-4">CAD packages: request a scoped quote</Link></div>
     </Container>
   </section>;
 }

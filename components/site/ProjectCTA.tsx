@@ -25,7 +25,7 @@ export function ProjectCTA({
   const ukHref = getServiceWhatsAppHref(serviceSlug, "uk");
   const indiaHref = getServiceWhatsAppHref(serviceSlug, "india");
 
-  if (compact) return <section className="bg-ink py-8 text-paper sm:py-12"><Container width="page"><div className="grid items-center gap-5 sm:grid-cols-2"><div><Eyebrow className="text-paper/55">{eyebrow}</Eyebrow><h2 className="display mt-3 text-2xl sm:text-3xl">Your next project starts here.</h2><p className="mt-2 text-sm text-paper/70">Send a brief. Get a clear scope and quote.</p></div><div className="grid grid-cols-2 gap-2"><a href={ukHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center bg-paper px-3 text-xs font-semibold text-ink">WhatsApp UK ↗</a><a href={indiaHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center border border-paper/30 px-3 text-xs text-paper">WhatsApp India ↗</a><Link href="/contact" className="col-span-2 py-2 text-center text-xs text-paper/80 underline underline-offset-4">Send a detailed brief</Link></div></div></Container></section>;
+  if (compact) return <section className="bg-ink py-8 text-paper sm:py-12"><Container width="page"><div className="grid items-center gap-5 sm:grid-cols-2"><div><Eyebrow className="text-paper/55">{eyebrow}</Eyebrow><h2 className="display mt-3 text-2xl sm:text-3xl">Your next project starts here.</h2><p className="mt-2 text-sm text-paper/70">Send a brief. Get a clear scope and quote.</p></div><div className="grid grid-cols-2 gap-2"><a href={ukHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center bg-paper px-3 text-xs font-semibold text-ink">WhatsApp UK</a><a href={indiaHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center border border-paper/30 px-3 text-xs text-paper">WhatsApp India</a><Link href="/contact" className="col-span-2 py-2 text-center text-xs text-paper/80 underline underline-offset-4">Send a detailed brief</Link></div></div></Container></section>;
 
   return (
     <section className="bg-ink py-20 text-paper sm:py-24 lg:py-28">
@@ -47,7 +47,7 @@ export function ProjectCTA({
                 className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xs bg-paper px-3 sm:px-6 text-xs sm:text-sm font-medium tracking-tight text-ink transition-colors hover:bg-accent hover:text-paper text-center"
               >
                 <span>Start on WhatsApp</span>
-                <span aria-hidden="true">&rarr;</span>
+
               </a>
               <Link
                 href={serviceSlug ? `/contact?service=${encodeURIComponent(serviceSlug)}` : SECONDARY_CTA.href}
@@ -94,11 +94,11 @@ export function ProjectCTA({
                   </span>
                 </div>
               </div>
-              <div className="mt-4 flex items-center gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 <a
                   href={WHATSAPP.uk.tel}
                   className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xs border border-paper/30 bg-paper/5 text-xs font-medium text-paper transition-colors hover:border-paper hover:bg-paper/20"
-                  aria-label={`Call XIYÀTO UK at ${WHATSAPP.uk.number}`}
+                  aria-label={`Call Line · XIYÀTO UK at ${WHATSAPP.uk.number}`}
                 >
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-paper/70">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -113,7 +113,7 @@ export function ProjectCTA({
                   aria-label="WhatsApp XIYÀTO UK"
                 >
                   <span>WhatsApp</span>
-                  <span aria-hidden="true" className="text-xs">&#8599;</span>
+
                 </a>
               </div>
             </div>
@@ -130,11 +130,11 @@ export function ProjectCTA({
                   </span>
                 </div>
               </div>
-              <div className="mt-4 flex items-center gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 <a
                   href={WHATSAPP.india.tel}
                   className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xs border border-paper/30 bg-paper/5 text-xs font-medium text-paper transition-colors hover:border-paper hover:bg-paper/20"
-                  aria-label={`Call XIYÀTO India at ${WHATSAPP.india.number}`}
+                  aria-label={`Call Line · XIYÀTO India at ${WHATSAPP.india.number}`}
                 >
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-paper/70">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -149,7 +149,7 @@ export function ProjectCTA({
                   aria-label="WhatsApp XIYÀTO India"
                 >
                   <span>WhatsApp</span>
-                  <span aria-hidden="true" className="text-xs">&#8599;</span>
+
                 </a>
               </div>
             </div>
@@ -170,7 +170,7 @@ export function ProjectCTA({
                   className="flex min-h-[64px] items-center justify-between gap-4 px-6 py-5 text-sm text-paper/80 transition-colors hover:bg-paper/5 hover:text-paper"
                 >
                   {s.label}
-                  <span aria-hidden="true">&rarr;</span>
+
                 </Link>
               </li>
             ))}

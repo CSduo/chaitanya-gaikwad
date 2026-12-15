@@ -145,7 +145,7 @@ test('All service slugs in SERVICE_OPTIONS are valid', () => {
   assert.ok(SERVICE_OPTIONS.length >= 6);
   assert.ok(SERVICE_OPTIONS.some((s) => s.value === 'cad-technical-production'));
   assert.ok(SERVICE_OPTIONS.some((s) => s.value === 'b2b-lead-generation'));
-  assert.ok(SERVICE_OPTIONS.some((s) => s.value === 'market-intelligence-research'));
+  assert.ok(SERVICE_OPTIONS.some((s) => s.value === 'data-analytics'));
   assert.ok(SERVICE_OPTIONS.some((s) => s.value === 'visualisation-image-production'));
   assert.ok(SERVICE_OPTIONS.some((s) => s.value === 'ai-video-production'));
   assert.ok(SERVICE_OPTIONS.some((s) => s.value === 'website-design-development'));

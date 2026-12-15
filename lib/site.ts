@@ -4,6 +4,8 @@
  * See IMPLEMENTATION_OPEN_FACTS.md for what the owner still needs to supply.
  */
 
+import { SERVICES } from "./services";
+import { offerDetails } from "./offers";
 import { HIRE_PATH, CAD_HIRE_PATH } from "./hire";
 
 export const SITE = {
@@ -12,9 +14,9 @@ export const SITE = {
   nameAscii: "XIYATO",
   url: "https://xiyato.uk",
   descriptor:
-    "3D visualisation and film for interior designers, architects, developers and furniture brands, with CAD, web, research and automation support.",
+    "3D visualisation and film for interior designers, architects, developers and furniture brands, with CAD, web, analytics and automation support.",
   defaultDescription:
-    "3D visualisation and film for interior designers, architects, developers and furniture brands, plus CAD drafting, websites, B2B research and automation.",
+    "3D visualisation and film for interior designers, architects, developers and furniture brands, plus CAD drafting, websites, data analytics and automation.",
   locale: "en_GB",
   language: "en-GB",
   /** Owner-specified. Not derived from the current year. */
@@ -74,7 +76,7 @@ export function getServiceWhatsAppHref(
   const baseNumber =
     territory === "uk" ? "447882746212" : "917028311226";
   const message =
-    (serviceSlug && SERVICE_WHATSAPP_MESSAGES[serviceSlug]) || PROJECT_MESSAGE;
+    (serviceSlug && SERVICE_WHATSAPP_MESSAGES[serviceSlug]) || (serviceSlug && Object.hasOwn(offerDetails,serviceSlug) ? "Hello XIYÀTO, please quote for "+offerDetails[serviceSlug as keyof typeof offerDetails].title+". My project is in [country]." : PROJECT_MESSAGE);
   return `https://wa.me/${baseNumber}?text=${encodeURIComponent(message)}`;
 }
 
@@ -170,17 +172,15 @@ export const PRIMARY_NAV: NavItem[] = [
     href: "/services",
     children: [
       { label: "Services Overview", href: "/services" },
-      { label: "3D Renders & Architectural Visualization", href: "/services/visualisation-image-production" },
-      { label: "AI Video Generation & Production", href: "/services/ai-video-production" },
-      { label: "Website Design & Development", href: "/services/website-design-development" },
-      { label: "CAD Drafting & Technical Production", href: "/services/cad-technical-production" },
-      { label: "Marketing & B2B Lead Generation", href: "/services/b2b-lead-generation" },
-      { label: "Automation & Workflow Systems", href: "/services/automation-workflow-systems" },
-      { label: "Specialist Market Intelligence & Research", href: "/services/market-intelligence-research" },
-      // After the commissioned six-service order, which the catalogue tests pin.
+      ...SERVICES.filter(s=>s.division==="creative"||s.slug==="automation-workflow-systems").map(s=>({label:s.shortName,href:"/services/"+s.slug})),
       { label: "Hire a 3D Visualiser", href: HIRE_PATH },
       { label: "Hire a CAD Drafter", href: CAD_HIRE_PATH },
     ],
+  },
+  {
+    label: "Data & Technology",
+    href: "/data-technology",
+    children: [{ label: "All data services", href: "/data-technology" }, ...SERVICES.filter(s=>s.division==="data").map(s=>({label:s.shortName,href:"/services/"+s.slug})), {label: "Data case studies", href: "/work/data-technology"}],
   },
   {
     label: "Company",
@@ -191,7 +191,7 @@ export const PRIMARY_NAV: NavItem[] = [
       { label: "Locations", href: "/company/locations" },
     ],
   },
-  { label: "Careers", href: "/careers" },
+
   { label: "Contact", href: "/contact" },
 ];
 

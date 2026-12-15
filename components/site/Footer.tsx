@@ -94,7 +94,8 @@ export function Footer() {
                 </li>
               ))}
               <li><FooterLink href={`${WORK_HUB_PATH}#websites`}>Website builds</FooterLink></li>
-              <li><FooterLink href={`${WORK_HUB_PATH}#research`}>Research library</FooterLink></li>
+              <li><FooterLink href="/work/data-technology">Data studies</FooterLink></li>
+              <li><FooterLink href={`${WORK_HUB_PATH}#research`}>Archived samples</FooterLink></li>
             </ul>
           </div>
 
@@ -104,7 +105,8 @@ export function Footer() {
               <li>
                 <FooterLink href="/services">Overview</FooterLink>
               </li>
-              {SERVICES.map((s) => (
+              <li><FooterLink href="/data-technology">Data &amp; Technology</FooterLink></li>
+              {SERVICES.filter(s=>s.division==="creative").map((s) => (
                 <li key={s.slug}>
                   <FooterLink href={`/services/${s.slug}`}>{s.shortName}</FooterLink>
                 </li>

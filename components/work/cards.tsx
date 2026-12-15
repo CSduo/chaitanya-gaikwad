@@ -82,7 +82,7 @@ export function CaseStudyCard({
           <span className="underline decoration-rule-strong underline-offset-4">
             Read case study
           </span>
-          <span aria-hidden="true">&rarr;</span>
+
         </p>
       </div>
     </article>
@@ -106,7 +106,7 @@ export function ServiceCard({ service }: { service: Service }) {
         <span className="underline decoration-rule-strong underline-offset-4">
           {service.shortName}
         </span>
-        <span aria-hidden="true">&rarr;</span>
+
       </p>
     </article>
   );

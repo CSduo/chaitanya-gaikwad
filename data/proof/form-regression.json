@@ -1,0 +1,28 @@
+{
+  "metric": 11,
+  "unit": "checks",
+  "groups": [
+    [
+      "API",
+      3
+    ],
+    [
+      "Layout",
+      2
+    ],
+    [
+      "Keyboard",
+      2
+    ],
+    [
+      "Validation",
+      2
+    ],
+    [
+      "Simulated acceptance",
+      2
+    ]
+  ],
+  "source": "Studio contact form \u00b7 local Chrome",
+  "check": "Two viewport widths and three API responses. Browser acceptance was simulated. No live email was sent."
+}
