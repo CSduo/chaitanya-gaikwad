@@ -87,10 +87,9 @@ export const CONTENT_SOURCES = {
     "app/services/visualisation/photorealistic-furniture-rendering",
     "lib/specialisms.ts", "components/services/Specialist.tsx",
   ],
-  // Hire-intent and comparison pages (paths in lib/hire.ts).
+  // Hire-intent pages (paths in lib/hire.ts).
   "/hire-a-3d-visualiser": ["app/hire-a-3d-visualiser", "lib/hire.ts", "lib/pricing.ts"],
   "/hire-a-cad-drafter": ["app/hire-a-cad-drafter", "lib/services.ts", "lib/service-visuals.ts", "lib/portfolio.ts"],
-  "/guides/freelancer-vs-3d-visualisation-studio": ["app/guides/freelancer-vs-3d-visualisation-studio", "lib/hire.ts"],
   "/work": [
     "app/work/page.tsx",
     "lib/services.ts","lib/automations.ts",

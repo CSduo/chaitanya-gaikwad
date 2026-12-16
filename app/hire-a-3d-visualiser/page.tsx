@@ -5,7 +5,7 @@ import { ImageGrid } from "@/components/media/viewers";
 import { pageMetadata, webPageSchema, serviceId } from "@/lib/seo";
 import { rendersByFile } from "@/lib/visuals";
 import { getServicePricing } from "@/lib/pricing";
-import { HIRE_PATH, GUIDE_PATH } from "@/lib/hire";
+import { HIRE_PATH } from "@/lib/hire";
 const path = "/services/visualisation-image-production";
 const description =
   "Hire a 3D visualiser for a single view or a series of interiors and products. See production renders, starting prices, review stages and handover.";
@@ -83,7 +83,6 @@ export default function Hire() {
         </section>
       </div>
       <div className="filter-list">
-        <Link href={GUIDE_PATH}>Freelancer or studio?</Link>
         <Link href={path}>All rendering services</Link>
         <Link href="/work">Selected work</Link>
       </div>

@@ -1,22 +1,13 @@
-/**
- * Visualisation demand pages and film markup (2026-10 content step).
- *
- * Protects: the hire-intent page and the freelancer-vs-studio guide being
- * indexable and linked from the places crawlers and buyers arrive; the guide's
- * Article markup crediting the founder and the studio; the hire page not
- * declaring a second, competing Service; new pages showing production renders
- * only; and every portfolio film being a real, indexable <video> with valid
- * VideoObject data.
- */
+/** Verify the 3D service hierarchy, retired comparison URL, published renders and watch pages. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { redirectSourcePattern } from "../scripts/seo-audit.ts";
 import { CONTENT_SOURCES } from "../scripts/generate-content-dates.mjs";
-import { HIRE_PATH, GUIDE_PATH, GUIDE_PUBLISHED } from "../lib/hire.ts";
+import { HIRE_PATH } from "../lib/hire.ts";
 import { PRIMARY_NAV } from "../lib/site.ts";
-import { articleSchema, webPageSchema, videoObjectSchema, serviceId, FOUNDER_ID, ORGANIZATION_ID, WEBSITE_ID } from "../lib/seo.ts";
+import { webPageSchema, videoObjectSchema, serviceId } from "../lib/seo.ts";
 import { rendersByFile, conceptVisuals } from "../lib/visuals.ts";
 import { VIDEOS, filmBySrc } from "../lib/portfolio.ts";
 import { getSpecialism, specialismsForService } from "../lib/specialisms.ts";
@@ -32,7 +23,6 @@ const ROOT = new URL("../", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, 
 
 const NEW_PAGES = [
   { path: HIRE_PATH, file: "app/hire-a-3d-visualiser/page.tsx" },
-  { path: GUIDE_PATH, file: "app/guides/freelancer-vs-3d-visualisation-studio/page.tsx" },
   { path: "/services/visualisation/interior-rendering", file: "app/services/visualisation/interior-rendering/page.tsx" },
 ];
 
@@ -52,21 +42,27 @@ test("the interior page is a registered 3D specialism, so its parent and /servic
   assert.ok(specialismsForService("visualisation-image-production").includes(interior));
 });
 
-test("/guides does not 404: it forwards to the guide until a guides index exists", () => {
-  const rule = pathRules.find((r) => r.source === "/guides");
-  assert.equal(rule?.destination, GUIDE_PATH);
-  assert.equal(rule.permanent, false, "temporary, so a later /guides hub is not shadowed by a cached 308");
+test("retired guide URLs resolve directly to rendering services and are absent from discovery", () => {
+  for (const path of ["/guides", "/guides/freelancer-vs-3d-visualisation-studio"]) {
+    const rule = pathRules.find((r) => r.source === path);
+    assert.equal(rule?.destination, "/services/visualisation-image-production");
+    assert.equal(rule?.permanent, true);
+    assert.ok(!redirects(rule.destination));
+    assert.ok(!sitemapUrls.has("https://xiyato.uk" + path));
+    assert.ok(!CONTENT_SOURCES[path]);
+    assert.ok(!existsSync(join(ROOT, "app", path, "page.tsx")));
+  }
 });
 
-test("the hire page and guide are linked from the header, footer, /services, the 3D page while Work leads with renders", () => {
+test("the hire page is linked from the header, footer, /services, the 3D page while Work leads with renders", () => {
   const services = PRIMARY_NAV.find((item) => item.label === "Services");
   assert.ok(services?.children?.some((c) => c.href === HIRE_PATH), "header Services menu must link the hire page");
   const footer = source("components/site/Footer.tsx");
   assert.match(footer, /href=\{HIRE_PATH\}/);
-  assert.match(footer, /href=\{GUIDE_PATH\}/);
+  assert.doesNotMatch(footer, /GUIDE_PATH|\/guides\//);
   const hireLinks = source("components/services/HireLinks.tsx");
   assert.match(hireLinks, /HIRE_PATH/);
-  assert.match(hireLinks, /GUIDE_PATH/);
+  assert.doesNotMatch(hireLinks, /GUIDE_PATH|\/guides\//);
   assert.match(source("app/services/page.tsx"), /<HireLinks \/>/);
   const servicePage = source("app/services/[slug]/page.tsx");
   assert.match(servicePage, /service\.slug === "visualisation-image-production" \? \(\s*<Section id="hire"/);
@@ -74,29 +70,12 @@ test("the hire page and guide are linked from the header, footer, /services, the
   assert.doesNotMatch(work, /HIRE_PATH|Book studio capacity|Request a render quote/);
   assert.match(work, /<RoomLibrary\s*\/>/);
   assert.match(work, /\$10 per image/);
-  // The pages link each other, the 3D service, /work and the contact form with the visualisation service preselected.
+  // The hiring page links the 3D service, /work and the contact form with the visualisation service preselected.
   const hire = source("app/hire-a-3d-visualiser/page.tsx");
-  for (const needle of ["GUIDE_PATH", "/services/visualisation-image-production", "/work", "/contact?service=visualisation-image-production"]) {
+  for (const needle of ["/services/visualisation-image-production", "/work", "/contact?service=visualisation-image-production"]) {
     assert.ok(hire.includes(needle), `hire page must link ${needle}`);
   }
-  const guide = source("app/guides/freelancer-vs-3d-visualisation-studio/page.tsx");
-  for (const needle of ["HIRE_PATH", "/services/visualisation-image-production", "/work"]) {
-    assert.ok(guide.includes(needle), `guide must link ${needle}`);
-  }
-});
-
-test("the guide's Article markup credits the founder and the studio, dated as printed", () => {
-  const article = articleSchema({ headline: "h", description: "d", path: GUIDE_PATH, datePublished: GUIDE_PUBLISHED });
-  assert.equal(article["@type"], "Article");
-  assert.equal(article.author["@id"], FOUNDER_ID);
-  assert.equal(article.publisher["@id"], ORGANIZATION_ID);
-  assert.equal(article.isPartOf["@id"], WEBSITE_ID);
-  assert.equal(article.datePublished, "2026-10-05");
-  assert.equal(article.mainEntityOfPage["@id"], `https://xiyato.uk${GUIDE_PATH}`);
-  const guide = source("app/guides/freelancer-vs-3d-visualisation-studio/page.tsx");
-  assert.match(guide, /dateTime=\{GUIDE_PUBLISHED\}/, "the publication date must be visible on the page");
-  assert.match(guide, /headline: HEADLINE/);
-  assert.match(guide, /\{HEADLINE\}<\/h1>/, "Article headline must be the visible H1");
+  assert.doesNotMatch(hire, /GUIDE_PATH|\/guides\//);
 });
 
 test("the hire page is a WebPage about the existing 3D Service, not a second Service; no FAQPage anywhere", () => {

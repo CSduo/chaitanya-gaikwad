@@ -123,9 +123,9 @@ const nextConfig: NextConfig = {
       { source: "/services/growth-marketing-b2b", destination: "/services/b2b-lead-generation", permanent: true },
       { source: "/services/video-ai-film-editing", destination: "/services/ai-video-production", permanent: true },
       { source: "/services/visual-content", destination: "/services/visualisation-image-production", permanent: true },
-      // /guides has no index page yet; its only guide stands in. Temporary (307), so a
-      // future /guides hub can replace it without browsers holding a cached 308.
-      { source: "/guides", destination: "/guides/freelancer-vs-3d-visualisation-studio", permanent: false },
+      // Preserve old bookmarks without serving a second version of the rendering page.
+      { source: "/guides", destination: "/services/visualisation-image-production", permanent: true },
+      { source: "/guides/freelancer-vs-3d-visualisation-studio", destination: "/services/visualisation-image-production", permanent: true },
 
       // ---- Legacy work category and project redirects (resolves 404s) ----
       { source: "/work/technical-production", destination: "/services/cad-technical-production", permanent: true },
