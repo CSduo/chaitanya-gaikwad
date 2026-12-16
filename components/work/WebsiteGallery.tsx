@@ -1,7 +1,6 @@
 "use client";
 import { Rail } from "./Rail";
 import { PreviewImage } from "@/components/media/PreviewImage";
-import Link from "next/link";
 import { useState } from "react";
 import { Lightbox } from "@/components/media/viewers";
 import { builtSites, webPath, concepts } from "@/lib/web-work";
@@ -130,18 +129,18 @@ export function WebsiteGallery({
                   One place for authors to submit work and readers to browse
                   articles by subject.
                 </p>
-                <Link
+                <a
                   href={webPath("anvikshiki-journal")}
                   className="studio-link"
                 >
                   Explore the build
-                </Link>
+                </a>
               </div>
             </div>
           )}
           <Rail title="Website builds" className="directory mt-9">
             {builtSites.slice(1).map((d) => (
-              <Link key={d.slug} href={webPath(d.slug)}>
+              <a key={d.slug} href={webPath(d.slug)}>
                 {d.slug === "xiyato-studio-site" ? (
                   <span className="mb-3 block overflow-hidden border border-rule">
                     <PreviewImage
@@ -162,7 +161,7 @@ export function WebsiteGallery({
                 <h3>{d.title}</h3>
                 <p>{d.description}</p>
                 <small>{d.role}</small>
-              </Link>
+              </a>
             ))}
           </Rail>
           <div className="live-links">
@@ -217,7 +216,7 @@ export function WebsiteGallery({
           >
             {selected.map((d) => {
               return (
-                <Link key={d.slug} href={webPath(d.slug)}>
+                <a key={d.slug} href={webPath(d.slug)}>
                   <span className="sample-photo border border-rule">
                     <PreviewImage
                       src={"/media/web/lookbook-v2/" + d.slug + ".jpg"}
@@ -229,7 +228,7 @@ export function WebsiteGallery({
                   </span>
                   <strong>{d.title}</strong>
                   <small>{d.sector} · Studio concept</small>
-                </Link>
+                </a>
               );
             })}
           </Rail>

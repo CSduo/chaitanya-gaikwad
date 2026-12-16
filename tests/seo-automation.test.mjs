@@ -9,6 +9,7 @@ const html = '<html lang="en-GB"><head><title>Interior renders | XIYÀTO</title>
 
 test("audit catches crawl-blocking directives, incorrect canonicals and malformed structured data", () => {
   assert.deepEqual(inspectPage(html, "https://xiyato.uk/").errors, []);
+  assert.match(inspectPage(html + '<a href="/work/creators/retired">Old</a>', "https://xiyato.uk/").errors.join(), /Retired external project/);
   assert.match(inspectPage(html, "https://xiyato.uk/contact").errors.join(), /canonical/);
   assert.match(inspectPage(html, "https://xiyato.uk/", "googlebot: noindex").errors.join(), /noindex/);
   assert.match(inspectPage(html.replace('"index,follow"', '"none"'), "https://xiyato.uk/").errors.join(), /noindex/);

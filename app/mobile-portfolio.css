@@ -1038,3 +1038,7 @@ body .work-index .open-label {
   .work-services a { font-size:13px;line-height:1.3; }
 }
 .work-index .export-detail {grid-column:1/-1;display:flex;align-items:center;font-size:14px;color:#444;border-bottom:1px solid #ddd}
+.research-preview { display:none;scroll-margin-top:92px;min-width:0;padding-top:10px }
+.research-preview:target { display:block }
+.research-preview h3 {font-size:clamp(20px,2vw,30px);line-height:1.2;margin:8px 0}
+.research-preview > p {max-width:68ch;margin:8px 0}

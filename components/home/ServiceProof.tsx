@@ -220,12 +220,12 @@ function GrowthProof() {
         <li key={w.slug} className="group relative bg-surface p-6">
           <p className="label">{w.region}</p>
           <h3 className="display mt-3 text-lg leading-snug">
-            <Link
-              href={`/work/research/${w.slug}`}
+            <a
+              href={`/work#sample-${w.slug}`}
               className="inline-flex min-h-[44px] items-center transition-colors after:absolute after:inset-0 hover:text-accent"
             >
               {w.title}
-            </Link>
+            </a>
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">{w.summary}</p>
           <p className="meta mt-4">

@@ -43,6 +43,8 @@ export function inspectPage(html: string, canonical: string, robotsHeader = "") 
   const meta = (name: string) => tags.find((tag) => tag.name?.toLowerCase() === name)?.content ?? "";
   const description = decodeEntities(meta("description").trim());
   const canonicalTags = tags.filter((tag) => tag.rel === "canonical");
+  if (/behance\.|\/(?:work|media)\/creators\/|#project-[a-z]+-/i.test(html))
+    errors.push("Retired external project reference");
   if (!title) errors.push("Missing page title");
   if (!description) errors.push("Missing meta description");
   if (title.length > TITLE_MAX) errors.push(`Title is ${title.length} characters (max ${TITLE_MAX})`);
@@ -172,6 +174,7 @@ async function auditBuiltHtml(): Promise<string[]> {
   for (const file of builtHtmlFiles()) {
     const route = `/${relative(".next/server/app", file).replaceAll("\\", "/").replace(/\.html$/, "").replace(/^index$/, "")}`;
     const html = readFileSync(file, "utf8");
+    if (/behance\.|\/(?:work|media)\/creators\//i.test(html)) errors.push(route + ": private design link in generated page");
     for (const href of linksToRedirects(html, rules)) errors.push(`${route}: links to redirecting URL ${href}`);
     for (const media of mediaReferences(html)) {
       if (!existsSync(join("public", media))) errors.push(`${route}: references missing file ${media}`);

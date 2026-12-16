@@ -72,9 +72,9 @@ export function Specialist({
               Include a practice with a relevant fit-out portfolio and a documented role in specifying materials.
               Flag distributors separately. Exclude unrelated retail outlets.
             </p>
-            <Link href="/work/research/electronics-middle-east-selected-leads" className="studio-link mt-4">
+            <a href="/work#sample-electronics-middle-east-selected-leads" className="studio-link mt-4">
               See a redacted Gulf sample
-            </Link>
+            </a>
           </div>
         ) : (
           <ImageGrid items={items.slice(0, 1)} columns={1} fit={cad ? "contain" : "cover"} zoomable />

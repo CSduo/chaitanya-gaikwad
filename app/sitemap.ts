@@ -106,7 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ],
   }));
 
-  // /work/research/* pages are noindex,follow and intentionally absent here.
+  // All seven redacted previews now share the Work page.
 
   // Unpublished legal routes are excluded — they 404 rather than existing as shells.
   const legal: MetadataRoute.Sitemap = publishedLegalPages().map((p) => ({

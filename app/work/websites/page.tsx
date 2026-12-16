@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container, Breadcrumbs, JsonLd } from "@/components/ui/primitives";
 import { PreviewImage } from "@/components/media/PreviewImage";
 import { pageMetadata, breadcrumbSchema, collectionPageSchema } from "@/lib/seo";
@@ -26,9 +27,9 @@ export default function Websites() {
         <h1>{title}</h1>
         <div className="book-rates">
           {getServicePricing("website-design-development").map(price =>
-            <a key={price.id} href={price.href} target="_blank" rel="noreferrer">
+            <Link key={price.id} href="/services/website-design-development#pricing">
               {price.id === "web-build" ? "New site" : "Redesign"} from {"$"+price.amount}
-            </a>
+            </Link>
           )}
         </div>
       </header>
@@ -61,7 +62,7 @@ export default function Websites() {
               </div>}
             <div className="book-actions">
               <a href={WHATSAPP.uk.plain+"?text="+encodeURIComponent("Hello XIYÀTO, I like "+p.title+". Could you quote for a similar website?")} target="_blank" rel="noreferrer" className="studio-button wa-prime">Discuss on WhatsApp</a>
-              <a href="/contact?service=website-design-development" className="studio-link">Send a brief</a>
+              <Link href="/contact?service=website-design-development" className="studio-link">Send a brief</Link>
             </div>
           </article>
         ))}
@@ -77,9 +78,9 @@ export default function Websites() {
         )}
       </nav>
       <div className="book-offers">
-        <a className="studio-link" href="/services/website-design-development">Website design &amp; development</a>
-        <a className="studio-link" href="/services/ecommerce-development">Ecommerce &amp; store management</a>
-        <a className="studio-link" href="/services">All services</a>
+        <Link className="studio-link" href="/services/website-design-development">Website design &amp; development</Link>
+        <Link className="studio-link" href="/services/ecommerce-development">Ecommerce &amp; store management</Link>
+        <Link className="studio-link" href="/services">All services</Link>
       </div>
     </Container>
   );

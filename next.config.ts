@@ -1,3 +1,4 @@
+import { WORKBOOKS } from "./lib/portfolio";
 import type { NextConfig } from "next";
 import { webProjects, webPath } from "./lib/web-work";
 
@@ -80,6 +81,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
 
+      ...WORKBOOKS.map(({ slug }) => ({
+        source: "/work/research/" + slug,
+        destination: "/work#sample-" + slug,
+        permanent: true as const,
+      })),
       // Move every previous website address to its own gallery panel.
       ...webProjects.flatMap(({ slug }) => [
         ...[1, 2].map(view => ({

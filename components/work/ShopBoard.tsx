@@ -1,5 +1,4 @@
 import { PreviewImage } from "@/components/media/PreviewImage";
-import Link from "next/link";
 import { concepts, webPath } from "@/lib/web-work";
 export function ShopBoard({ slug }: { slug: string }) {
   const d = concepts.find((p) => p.slug === slug);
@@ -11,13 +10,13 @@ export function ShopBoard({ slug }: { slug: string }) {
         <h3>
           {d.title} <small>· XIYÀTO concept</small>
         </h3>
-        <Link href={webPath(slug)} className="studio-link">
+        <a href={webPath(slug)} className="studio-link">
           {slug === "edition-03" ? "Open catalogue" : "View concept"}
-        </Link>
+        </a>
       </div>
       <div className="shop-views">
         {d.tabs.map((label, i) => (
-          <Link key={label} href={webPath(slug, i)}>
+          <a key={label} href={webPath(slug, i)}>
             <PreviewImage
               src={"/media/web/lookbook-v2/" + slug + (i ? "-" + i : "") + ".jpg"}
               width={1500}
@@ -26,7 +25,7 @@ export function ShopBoard({ slug }: { slug: string }) {
               sizes={i === 0 ? "(max-width: 760px) 92vw, 52vw" : "(max-width: 760px) 46vw, 26vw"}
             />
             <span>{label}</span>
-          </Link>
+          </a>
         ))}
       </div>
     </article>

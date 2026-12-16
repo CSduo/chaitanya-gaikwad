@@ -1,3 +1,4 @@
+import { ResearchViewer } from "@/components/work/ResearchViewer";
 import { ShopBoard } from "@/components/work/ShopBoard";
 import { ALL_SERVICES } from "@/lib/services";
 import { Rail } from "@/components/work/Rail";
@@ -69,7 +70,7 @@ function Heading({
 }
 function Sample({ project }: { project: Prototype }) {
   return (
-    <Link href={webPath(project.slug)} className="sample-card">
+    <a href={webPath(project.slug)} className="sample-card">
       <span className="sample-photo">
         <PreviewImage
           src={"/media/web/lookbook-v2/" + project.slug + ".jpg"}
@@ -96,7 +97,7 @@ function Sample({ project }: { project: Prototype }) {
         <small>Studio concept</small>
       </span>
       <span className="open-label">View concept</span>
-    </Link>
+    </a>
   );
 }
 function WebsiteExamples() {
@@ -115,7 +116,7 @@ function WebsiteExamples() {
         {builtSites
           .map((s) => (
             <article key={s.slug}>
-              <Link href={webPath(s.slug)} className="sample-card">
+              <a href={webPath(s.slug)} className="sample-card">
                 <span className="sample-photo">
                   <PreviewImage
                     src={siteScreen(s.slug)}
@@ -141,7 +142,7 @@ function WebsiteExamples() {
                   <b>{s.title}</b>
                 </span>
                 <span className="open-label">View website</span>
-              </Link>
+              </a>
               {s.liveUrl && (
                 <a
                   href={s.liveUrl}
@@ -317,7 +318,7 @@ export default function WorkPage() {
           />
           <Rail title="Research workbooks" className="research-list">
             {allWorkbooks().map((w) => (
-              <Link key={w.slug} href={"/work/research/" + w.slug}>
+              <a key={w.slug} href={"#sample-" + w.slug}>
                 <Image
                   src={"/media/research/" + w.slug + ".svg"}
                   width={920}
@@ -334,9 +335,20 @@ export default function WorkPage() {
                   {w.region} · {w.sheetCount}{" "}
                   {w.sheetCount === 1 ? "sheet" : "sheets"}
                 </p>
-              </Link>
+              </a>
             ))}
           </Rail>
+          {allWorkbooks().map(w => (
+            <section key={w.slug} id={"sample-" + w.slug} className="research-preview" tabIndex={-1}>
+              <a className="studio-link" href="#research">Close sample</a>
+              <h3>{w.title}</h3>
+              <p>{w.summary}</p>
+              <p className="text-sm">Redacted archive. Company details and buying activity may have changed.</p>
+              <ResearchViewer id={"sample-" + w.slug} title={w.title} dataUrl={w.dataUrl} downloadUrl={w.downloadUrl} />
+              <noscript><a className="studio-link" href={w.downloadUrl}>Download redacted sample</a></noscript>
+              <Link className="studio-link mt-4" href="/services/b2b-lead-generation">Request a current buyer list</Link>
+            </section>
+          ))}
         </section>
         <section className="chapter">
           <Heading

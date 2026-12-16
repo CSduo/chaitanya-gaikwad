@@ -89,9 +89,9 @@ export default async function ServicePage({ params }: Props) {
         ) : web ? (
           <div>
             <WebViewer />
-            <Link className="studio-link mt-3" href={webPath("anvikshiki-journal")}>
+            <a className="studio-link mt-3" href={webPath("anvikshiki-journal")}>
               Anvikshiki Journal · See the build
-            </Link>
+            </a>
           </div>
         ) : store ? <ShopBoard slug="collection-04"/> : graphic ? <ShopBoard slug="edition-03"/> : render ? null : slug === "b2b-lead-generation" ? (
           <div className="export-scope">
@@ -102,7 +102,7 @@ export default async function ServicePage({ params }: Props) {
             </Link>
           </div>
         ) : (
-          <Link
+          <a
             href={graphic || store ? webPath(service.evidence) : film ? "#films" : "#drawings"}
             className="block"
           >
@@ -125,7 +125,7 @@ export default async function ServicePage({ params }: Props) {
                     ? "Open Fold / Field · concept"
                     : "View the store design"}
             </span>
-          </Link>
+          </a>
         )}
       </header>
       {(slug==="b2b-lead-generation"||slug==="automation-workflow-systems")&&<section className="studio-section" id="workflows"><h2>{slug==="b2b-lead-generation"?"From enquiry to follow-up":"What can you automate?"}</h2><p className="intro">Try a sample. AI can suggest a category or draft a reply. Your team reviews it before anything is sent.</p><AutomationShelf/></section>}
@@ -174,7 +174,7 @@ export default async function ServicePage({ params }: Props) {
             {(graphic ? [46, 45, 47] : [29, 30, 33]).map((id, i) => {
               const v = conceptImage(id);
               return (
-                <Link key={id} href={webPath(service.evidence, i)}>
+                <a key={id} href={webPath(service.evidence, i)}>
                   <div className="relative aspect-[4/5] overflow-hidden">
                     <PreviewImage
                       src={v.src}
@@ -192,7 +192,7 @@ export default async function ServicePage({ params }: Props) {
                   <span className="studio-link">
                     {(graphic ? ["Cobalt", "Relief", "Ink"] : ["Seating", "Lighting", "Tables"])[i]}
                   </span>
-                </Link>
+                </a>
               );
             })}
           </div>

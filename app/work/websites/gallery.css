@@ -7,7 +7,7 @@
 .site-book h2 {font-size:clamp(22px,2vw,32px)}
 .book-rates a,.book-offers a {display:inline-flex;align-items:center;min-height:36px;font-size:14px;border-bottom:1px solid currentColor}
 .book-pages {position:relative}
-.book-project,.view-marker {scroll-margin-top:150px}
+.book-project,.view-marker {scroll-margin-top:220px}
 .view-marker {position:absolute;inset:0 auto auto 0;height:1px;width:1px;pointer-events:none}
 @supports selector(:has(:target)) {
   .book-project {display:none}
@@ -39,9 +39,10 @@
 .book-offers {margin-top:14px}
 @media(max-width:700px){
   .site-book header{gap:5px;margin:10px 0 0;padding-bottom:8px}
-  .book-rates {gap:14px}
+  .book-rates {gap:10px}
+  .site-book .book-rates a {font-size:clamp(11px,3.3vw,13px)}
   .book-rates a,.book-offers a {font-size:13px}
-  .book-project,.view-marker {scroll-margin-top:82px}
+  .book-project,.view-marker {scroll-margin-top:175px}
   .book-title {padding:12px 0}
   .book-title p {font-size:12px}
   .screen-set {grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px}

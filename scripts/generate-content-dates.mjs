@@ -93,7 +93,7 @@ export const CONTENT_SOURCES = {
   "/guides/freelancer-vs-3d-visualisation-studio": ["app/guides/freelancer-vs-3d-visualisation-studio", "lib/hire.ts"],
   "/work": [
     "app/work/page.tsx",
-    "lib/design-index.ts","lib/automations.ts",
+    "lib/services.ts","lib/automations.ts",
     "lib/new-visuals.ts",
     "lib/studies.ts",
     "lib/web-work.ts",
