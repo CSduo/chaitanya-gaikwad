@@ -165,7 +165,7 @@ export const VIDEOS: VideoProject[] = [
   },
   {
     slug: "edifier-desert-reveal",
-    title: "Headphones — Desert Sand Reveal",
+    title: "Headphones Desert Sand Reveal",
     client: null,
     clientDescriptor: "Product campaign",
     year: "2025",
@@ -183,7 +183,7 @@ export const VIDEOS: VideoProject[] = [
   },
   {
     slug: "edifier-headband-study",
-    title: "Headphones — Material & Hinge Study",
+    title: "Headphones Material & Hinge Study",
     client: null,
     clientDescriptor: "Product campaign",
     year: "2025",
@@ -201,7 +201,7 @@ export const VIDEOS: VideoProject[] = [
   },
   {
     slug: "edifier-ridge-reveal",
-    title: "Headphones — Overhead Dune Reveal",
+    title: "Headphones Overhead Dune Reveal",
     client: null,
     clientDescriptor: "Product campaign",
     year: "2025",
@@ -219,7 +219,7 @@ export const VIDEOS: VideoProject[] = [
   },
   {
     slug: "horizon-architecture-motion",
-    title: "Horizon Studio — Opening Motion Reel",
+    title: "Horizon Studio Opening Motion Reel",
     client: null,
     clientDescriptor: "Architecture portfolio",
     year: "2025",
@@ -237,7 +237,7 @@ export const VIDEOS: VideoProject[] = [
   },
   {
     slug: "horizon-directory-walkthrough",
-    title: "Horizon Studio — Project Directory Reel",
+    title: "Horizon Studio Project Directory Reel",
     client: null,
     clientDescriptor: "Architecture portfolio",
     year: "2025",
@@ -255,7 +255,7 @@ export const VIDEOS: VideoProject[] = [
   },
   {
     slug: "horizon-mobile-reel",
-    title: "Horizon Studio — Mobile Experience Reel",
+    title: "Horizon Studio Mobile Experience Reel",
     client: null,
     clientDescriptor: "Architecture portfolio",
     year: "2025",

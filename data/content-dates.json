@@ -29,7 +29,7 @@
       ]
     },
     "/work/websites": {
-      "lastModified": "2026-12-16T12:59:34.000Z",
+      "lastModified": "2026-12-16T13:01:23.000Z",
       "sources": [
         "app/work/websites",
         "lib/web-work.ts",
@@ -42,7 +42,7 @@
       ]
     },
     "/": {
-      "lastModified": "2026-12-16T12:59:34.000Z",
+      "lastModified": "2026-12-16T13:01:23.000Z",
       "sources": [
         "app/page.tsx",
         "components/home",
@@ -76,7 +76,7 @@
       ]
     },
     "/services/[slug]": {
-      "lastModified": "2026-12-16T12:59:34.000Z",
+      "lastModified": "2026-12-16T13:01:23.000Z",
       "sources": [
         "app/services/[slug]",
         "lib/automations.ts",
@@ -145,7 +145,7 @@
       ]
     },
     "/hire-a-cad-drafter": {
-      "lastModified": "2026-12-16T12:59:34.000Z",
+      "lastModified": "2026-12-16T13:01:23.000Z",
       "sources": [
         "app/hire-a-cad-drafter",
         "lib/services.ts",
@@ -154,7 +154,7 @@
       ]
     },
     "/work": {
-      "lastModified": "2026-12-16T12:59:34.000Z",
+      "lastModified": "2026-12-16T13:01:23.000Z",
       "sources": [
         "app/work/page.tsx",
         "lib/services.ts",
@@ -182,7 +182,7 @@
       ]
     },
     "/work/films/[slug]": {
-      "lastModified": "2026-12-16T12:59:34.000Z",
+      "lastModified": "2026-12-16T13:01:23.000Z",
       "sources": [
         "app/work/films",
         "components/work/FilmPlayer.tsx",
