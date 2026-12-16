@@ -58,7 +58,7 @@
       ]
     },
     "/services": {
-      "lastModified": "2026-12-16T08:27:56.000Z",
+      "lastModified": "2026-12-16T11:27:33.000Z",
       "sources": [
         "app/services/page.tsx",
         "components/home/ServicePreview.tsx",
@@ -72,7 +72,7 @@
       ]
     },
     "/services/[slug]": {
-      "lastModified": "2026-12-16T08:27:56.000Z",
+      "lastModified": "2026-12-16T11:27:33.000Z",
       "sources": [
         "app/services/[slug]",
         "lib/automations.ts",
@@ -129,7 +129,7 @@
       ]
     },
     "/hire-a-3d-visualiser": {
-      "lastModified": "2026-12-16T06:32:00.000Z",
+      "lastModified": "2026-12-16T11:27:33.000Z",
       "sources": [
         "app/hire-a-3d-visualiser",
         "lib/hire.ts",
@@ -143,13 +143,6 @@
         "lib/services.ts",
         "lib/service-visuals.ts",
         "lib/portfolio.ts"
-      ]
-    },
-    "/guides/freelancer-vs-3d-visualisation-studio": {
-      "lastModified": "2026-12-15T19:17:18.000Z",
-      "sources": [
-        "app/guides/freelancer-vs-3d-visualisation-studio",
-        "lib/hire.ts"
       ]
     },
     "/work": {
