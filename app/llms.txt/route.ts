@@ -3,7 +3,7 @@ import { ALL_SERVICES } from "@/lib/services";
 import { getServicePricing } from "@/lib/pricing";
 import { studies, studyUrl } from "@/lib/studies";
 import { VIDEOS, filmPath } from "@/lib/portfolio";
-import { webProjects, webPath } from "@/lib/web-work";
+import { builtSites, webPath } from "@/lib/web-work";
 import { WEB_SHOWCASES } from "@/lib/web-showcases";
 import { DESIGN_COLLECTIONS } from "@/lib/design-work";
 export const dynamic = "force-static";
@@ -13,7 +13,7 @@ export function GET() {
   const lines = [
     "# " + SITE.name + " (Xiyato)",
     "",
-    "Founder-led remote production studio. UK contact line and production in India. Project scope, revisions, usage and delivery are agreed in writing.",
+    "Founder-led remote production studio serving clients across Europe, the Middle East, UK, and international markets, with production in India. Project scope, revisions, usage and delivery are agreed in writing.",
     "",
     "## Services",
     ...ALL_SERVICES.map((s) => {
@@ -28,9 +28,9 @@ export function GET() {
     }),
     "",
     "## Website work",
-    ...webProjects.map(
+    ...builtSites.map(
       (p) =>
-        link(p.title, webPath(p.slug)) + " " + ("tabs" in p ? "Studio concept, three screens." : p.role + "."),
+        link(p.title, webPath(p.slug)) + " " + p.role + ". " + p.description,
     ),
     ...WEB_SHOWCASES.map(
       (s) => link(s.title, "/work/websites#" + s.slug) + " " + s.sector + ". " + s.summary,

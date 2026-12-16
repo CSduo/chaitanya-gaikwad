@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import nextConfig from "../next.config";
-import { concepts, webProjects, webPath, screenImage } from "../lib/web-work";
+import { builtSites, concepts, webProjects, webPath } from "../lib/web-work";
+import { WEB_SHOWCASES } from "../lib/web-showcases";
 import { WORKBOOKS } from "../lib/portfolio";
 import previews from "../lib/preview-sizes.json";
 import sitemap from "../app/sitemap";
@@ -15,7 +16,7 @@ test("One canonical gallery retains individual project bookmarks and every scree
   const website = entries.filter(item => item.url.includes("/work/websites"));
   assert.equal(website.length, 1);
   assert.equal(website[0].url, "https://xiyato.uk/work/websites");
-  assert(new Set(website[0].images).size >= 33);
+  assert(new Set(website[0].images).size >= builtSites.length + WEB_SHOWCASES.length);
   for (const { slug } of webProjects) {
     const matching = redirects.filter(rule => rule.source === "/work/websites/" + slug && !rule.has);
     assert.equal(matching.length, 1);
@@ -23,8 +24,12 @@ test("One canonical gallery retains individual project bookmarks and every scree
     assert.equal(matching[0].permanent, true);
   }
   for (const item of concepts) {
-    item.tabs.forEach((_, i) => assert(website[0].images?.includes("https://xiyato.uk" + screenImage(item.slug,i))));
+    const rule = redirects.find(r => r.source === "/work/websites/" + item.slug);
+    assert.equal(rule?.destination, "/work/websites");
+    assert.equal(rule?.permanent, true);
   }
+  assert(website[0].images?.includes("https://xiyato.uk/media/web/anvikshiki-home.webp"));
+  assert(website[0].images?.includes("https://xiyato.uk/media/web/anvikshiki-archive.webp"));
   for (const item of WORKBOOKS) {
     const rule = redirects.find(r => r.source === "/work/research/" + item.slug);
     assert.equal(rule?.destination, "/work#sample-" + item.slug);

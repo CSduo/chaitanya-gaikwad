@@ -108,10 +108,13 @@ export const FOUNDER_SAME_AS: string[] = [];
 /** One place for the countries the studio states it serves. */
 const SERVED_COUNTRIES = [
   { name: "United Kingdom", code: "GB" },
-  { name: "United States", code: "US" },
   { name: "United Arab Emirates", code: "AE" },
   { name: "Saudi Arabia", code: "SA" },
   { name: "Qatar", code: "QA" },
+  { name: "Bahrain", code: "BH" },
+  { name: "Germany", code: "DE" },
+  { name: "France", code: "FR" },
+  { name: "United States", code: "US" },
   { name: "India", code: "IN" },
 ] as const;
 
@@ -210,7 +213,10 @@ function organizationNode() {
       "Outsourced CAD drafting and shop drawings",
       "AI video production and editing",
       "Brand film and commercial video production",
-      "Website design and development",
+      "Website design and development for European and Middle Eastern clients",
+      "Responsive Next.js and React engineering",
+      "Ecommerce store UI/UX and storefront systems",
+      "Technical SEO architecture and Schema.org structured data",
       "CAD drafting and interior technical documentation",
       "B2B marketing and lead generation",
       "Ecommerce storefront design",
@@ -316,7 +322,7 @@ export function serviceSchema(input: {
         service?.division === "data"
           ? "Operations, finance, reporting and software teams"
           : service?.slug === "website-design-development"
-            ? "Studios, publishers and businesses commissioning websites"
+            ? "International studios, publishers and B2B companies across Europe and the Middle East"
             : "Architectural practices, interior studios, developers, luxury brands",
     },
     areaServed: countries(input.areaServed),

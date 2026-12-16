@@ -1,5 +1,6 @@
 import { WEBSITES } from "./portfolio";
 import { NEW_VISUALS } from "./new-visuals";
+import { WEB_SHOWCASES } from "./web-showcases";
 
 type Concept = {
   slug: string;
@@ -181,7 +182,7 @@ export const screenImage = (slug: string, view = 0) =>
 export const builtSites = [...WEBSITES].sort(
   (a, b) => Number(b.slug === "anvikshiki-journal") - Number(a.slug === "anvikshiki-journal"),
 );
-export const webProjects = [...builtSites, ...concepts];
+export const webProjects = [...builtSites, ...WEB_SHOWCASES];
 export type Prototype = (typeof concepts)[number];
 
 export const siteScreen = (slug: string) =>

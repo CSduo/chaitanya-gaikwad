@@ -37,7 +37,7 @@ export const CONTENT_SOURCES = {
   "/data-technology": ["app/data-technology","lib/offers.ts","lib/studies.ts","components/services/Report.tsx"],
   "/work/data-technology": ["app/work/data-technology","data/proof","lib/studies.ts","components/services/Report.tsx"],
   "/work/automation": ["app/work/automation","lib/automations.ts","components/work/AutomationShelf.tsx","components/work/FlowDemo.tsx"],
-  "/work/websites": ["app/work/websites","lib/web-work.ts","lib/web-showcases.ts","components/work/WebsiteGallery.tsx","components/work/WebShowcasesGrid.tsx","public/media/web/lookbook-v2","public/media/web/showcases","lib/portfolio.ts"],
+  "/work/websites": ["app/work/websites","lib/web-work.ts","lib/web-showcases.ts","components/work/WebsiteGallery.tsx","components/work/LiveBuildsSection.tsx","components/work/WebShowcasesGrid.tsx","public/media/web","public/media/web/showcases","lib/portfolio.ts"],
   "/": [
     "app/page.tsx",
     "components/home",

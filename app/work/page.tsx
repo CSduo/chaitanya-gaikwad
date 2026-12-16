@@ -13,7 +13,7 @@ import { PreviewImage } from "@/components/media/PreviewImage";
 import Link from "next/link";
 import { Container, Breadcrumbs, JsonLd } from "@/components/ui/primitives";
 import { GalleryPlate } from "@/components/work/WorkIndex";
-import { builtSites, concepts, webPath, siteScreen, type Prototype } from "@/lib/web-work";
+import { builtSites, webPath, siteScreen } from "@/lib/web-work";
 import { WEB_SHOWCASES } from "@/lib/web-showcases";
 import { DesignGallery } from "@/components/work/DesignGallery";
 import { StudyLink } from "@/components/services/Report";
@@ -65,42 +65,14 @@ function Heading({
     </div>
   );
 }
-function Sample({ project }: { project: Prototype }) {
-  return (
-    <a href={webPath(project.slug)} className="sample-card">
-      <span className="sample-photo">
-        <PreviewImage
-          src={"/media/web/lookbook-v2/" + project.slug + ".jpg"}
-          alt={project.title + " website preview"}
-          fill
-          sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
-          className="object-contain"
-        />
-      </span>
-      <span className="web-extras">
-        {[1, 2].map((i) => (
-          <PreviewImage
-            key={i}
-            src={"/media/web/lookbook-v2/" + project.slug + "-" + i + ".jpg"}
-            width={1500}
-            height={988}
-            alt={project.tabs[i] + " page"}
-            sizes="(max-width: 700px) 35vw, (max-width: 1024px) 24vw, 232px"
-          />
-        ))}
-      </span>
-      <span className="sample-line">
-        <b>{project.title}</b>
-        <small>Studio concept</small>
-      </span>
-      <span className="open-label">View concept</span>
-    </a>
-  );
-}
 function WebsiteExamples() {
   const prices = getServicePricing("website-design-development");
   return (
     <>
+      <p className="mb-4 max-w-2xl text-sm leading-relaxed text-ink-muted">
+        Custom websites, ecommerce stores and editorial platforms delivered for
+        clients across Europe and the Middle East.
+      </p>
       <div className="sample-actions web-prices">
         {prices.map((p) => (
           <a key={p.id} href={p.href} rel="noreferrer" target="_blank">
@@ -116,7 +88,7 @@ function WebsiteExamples() {
               <a href={webPath(s.slug)} className="sample-card">
                 <span className="sample-photo">
                   <PreviewImage
-                    src={siteScreen(s.slug)}
+                    src={s.slug === "anvikshiki-journal" ? "/media/web/anvikshiki-home.webp" : siteScreen(s.slug)}
                     alt={s.title + " website"}
                     fill
                     sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
@@ -127,18 +99,18 @@ function WebsiteExamples() {
                   {s.slug === "export-brand-website" ? (
                     <span className="export-detail">Product catalogue &amp; trade enquiries</span>
                   ) : (s.slug === "anvikshiki-journal"
-                    ? ["anvikshiki-desktop.webp", "anvikshiki-mobile.webp"]
+                    ? ["anvikshiki-archive.webp", "anvikshiki-article.webp"]
                     : ["studio-v1-desktop.jpg", "studio-v1-mobile.jpg"]
                   ).map((src, i) => (
                     <PreviewImage key={src} src={"/media/web/" + src}
-                      alt={s.title + (i ? " mobile" : " desktop")} width={544} height={350}
+                      alt={s.title + (i ? " inner view" : " archive view")} width={544} height={350}
                       sizes="(max-width: 700px) 35vw, (max-width: 1024px) 24vw, 232px" />
                   ))}
                 </span>
                 <span className="sample-line">
                   <b>{s.title}</b>
                 </span>
-                <span className="open-label">View website</span>
+                <span className="open-label">Open website</span>
               </a>
               {s.liveUrl && (
                 <a
@@ -152,9 +124,6 @@ function WebsiteExamples() {
               )}
             </article>
           ))}
-        {concepts.map((c) => (
-          <Sample project={c} key={c.slug} />
-        ))}
         {WEB_SHOWCASES.map((s) => (
           <a key={s.slug} href={`/work/websites#${s.slug}`} className="sample-card">
             <span className="sample-photo">
@@ -183,7 +152,7 @@ function WebsiteExamples() {
               <b>{s.title}</b>
               <small>{s.sector} · {s.screens.length} screens</small>
             </span>
-            <span className="open-label">View presentation</span>
+            <span className="open-label">Open website</span>
           </a>
         ))}
       </Rail>

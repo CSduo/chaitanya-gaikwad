@@ -1,6 +1,6 @@
 import { WORKBOOKS, workbookPath } from "./lib/portfolio";
 import type { NextConfig } from "next";
-import { webProjects, webPath } from "./lib/web-work";
+import { webProjects, concepts, webPath } from "./lib/web-work";
 
 const securityHeaders = [
   ...(process.env.VERCEL_ENV === "preview" ? [{key:"X-Robots-Tag",value:"noindex, nofollow"}] : []),
@@ -86,7 +86,7 @@ const nextConfig: NextConfig = {
         destination: workbookPath(slug),
         permanent: true as const,
       })),
-      // Move every previous website address to its own gallery panel.
+      // Move every previous website address to its own gallery panel or the unified portfolio.
       ...webProjects.flatMap(({ slug }) => [
         ...[1, 2].map(view => ({
           source: "/work/websites/" + slug,
@@ -96,6 +96,11 @@ const nextConfig: NextConfig = {
         })),
         { source: "/work/websites/" + slug, destination: webPath(slug), permanent: true as const },
       ]),
+      ...concepts.map(({ slug }) => ({
+        source: "/work/websites/" + slug,
+        destination: "/work/websites",
+        permanent: true as const,
+      })),
       { source: "/work/sultanah-moon-chair-cinematic-campaign", destination: "/work/films/sultanah-co-moon-chair-cinematic-campaign", permanent: true },
       { source: "/work/creators/:slug", destination: "/work", permanent: true },
 

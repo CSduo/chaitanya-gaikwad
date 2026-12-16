@@ -533,11 +533,39 @@
       "1024": "a2751b79e18a143a.webp"
     }
   },
+  "/media/web/anvikshiki-archive.webp": {
+    "width": 1440,
+    "renditions": {
+      "384": "e498a56d26d35216.webp",
+      "768": "8841c3a632f5d995.webp"
+    }
+  },
+  "/media/web/anvikshiki-article.webp": {
+    "width": 1440,
+    "renditions": {
+      "384": "faac8b2f98022260.webp",
+      "768": "722a79dfebc82a9f.webp"
+    }
+  },
+  "/media/web/anvikshiki-browse.webp": {
+    "width": 1440,
+    "renditions": {
+      "384": "55b5a30ddfc2e90c.webp",
+      "768": "d4dbbd0a69c31949.webp"
+    }
+  },
   "/media/web/anvikshiki-desktop.webp": {
     "width": 1600,
     "renditions": {
       "384": "5ce9f27be6e85b01.webp",
       "768": "1c561ac6a68e6d72.webp"
+    }
+  },
+  "/media/web/anvikshiki-home.webp": {
+    "width": 1440,
+    "renditions": {
+      "384": "7518954804065ccd.webp",
+      "768": "98d266b24e31b25c.webp"
     }
   },
   "/media/web/anvikshiki-mobile.webp": {

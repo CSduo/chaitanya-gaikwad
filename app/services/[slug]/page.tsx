@@ -81,8 +81,8 @@ export default async function ServicePage({ params }: Props) {
           {web && (
             <div className="mt-2 flex flex-wrap gap-x-5">
               <a className="studio-link" href="#builds">Selected work</a>
-              <a className="studio-link" href="#concepts">View concepts</a>
               <a className="studio-link" href="#pricing">Prices</a>
+              <Link className="studio-link" href="/work/websites">Complete portfolio</Link>
             </div>
           )}
         </div>
@@ -91,9 +91,19 @@ export default async function ServicePage({ params }: Props) {
         ) : web ? (
           <div>
             <WebViewer />
-            <a className="studio-link mt-3" href={webPath("anvikshiki-journal")}>
-              Anvikshiki Journal · See the build
-            </a>
+            <div className="mt-3 flex flex-wrap items-center gap-4">
+              <Link className="studio-link" href={webPath("anvikshiki-journal")}>
+                Anvikshiki Journal screenshots
+              </Link>
+              <a
+                className="studio-link"
+                href="https://anvikshikijournal.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit website
+              </a>
+            </div>
           </div>
         ) : store ? <ShopBoard slug="collection-04"/> : graphic ? <ShopBoard slug="edition-03"/> : render ? null : slug === "b2b-lead-generation" ? (
           <div className="export-scope">
@@ -176,7 +186,7 @@ export default async function ServicePage({ params }: Props) {
             {(graphic ? [46, 45, 47] : [29, 30, 33]).map((id, i) => {
               const v = conceptImage(id);
               return (
-                <a key={id} href={webPath(service.evidence, i)}>
+                <a key={id} href={graphic ? "#editorial-collections" : "#storefront-builds"}>
                   <div className="relative aspect-[4/5] overflow-hidden">
                     <PreviewImage
                       src={v.src}
@@ -204,7 +214,7 @@ export default async function ServicePage({ params }: Props) {
               ? "Digital artwork, type and catalogue layout."
               : "Choose a category and presentation, then add or remove an item. No payment is taken."}
           </p>
-          <div className="mt-10 border-t border-rule pt-8">
+          <div id={graphic ? "editorial-collections" : "storefront-builds"} className="mt-10 scroll-mt-20 border-t border-rule pt-8">
             {graphic ? (
               <>
                 <h3 className="display mb-5 text-2xl text-ink">Editorial catalogues, books &amp; print collections</h3>
@@ -313,11 +323,6 @@ export default async function ServicePage({ params }: Props) {
           </Link>
         ))}
       </section>
-      {web && (
-        <section className="studio-section">
-          <WebsiteGallery conceptsOnly />
-        </section>
-      )}
       {related.length > 0 && (
         <section className="studio-section">
           <h2>Project notes</h2>

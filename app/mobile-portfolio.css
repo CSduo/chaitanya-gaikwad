@@ -598,7 +598,8 @@ body main#main {
   gap: 10px;
   margin: 10px 0 18px;
 }
-.shop-views a {
+.shop-views a,
+.shop-views button {
   display: block;
   min-width: 0;
   font-size: 13px;
@@ -615,7 +616,8 @@ body main#main {
 .shop-board {
   min-width: 0;
 }
-.shop-board a:hover img {
+.shop-board a:hover img,
+.shop-board button:hover img {
   border-color: #161616;
 }
 .shop-board .shop-title {
@@ -649,7 +651,8 @@ body .work-index .shop-board {
 body .work-index .chapter .shop-title h3 {
   font-size: 1.05rem;
 }
-.shop-views a:hover {
+.shop-views a:hover,
+.shop-views button:hover span {
   text-decoration: underline;
 }
 .room-board .teasers {
@@ -771,13 +774,15 @@ body .work-index .chapter .shop-title h3 {
     gap: 6px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .shop-views a:first-child {
+  .shop-views a:first-child,
+  .shop-views button:first-child {
     grid-column: 1/-1;
   }
   .shop-views img {
     aspect-ratio: 1.48;
   }
-  .shop-views a {
+  .shop-views a,
+  .shop-views button {
     font-size: 0.75rem;
   }
   .shop-board .shop-title .studio-link {
@@ -842,7 +847,8 @@ body .work-index .folio-rail .rail-items.shop-boards {
 .shop-boards .shop-views {
   grid-template-columns: 1fr 1fr;
 }
-.shop-boards .shop-views a:first-child {
+.shop-boards .shop-views a:first-child,
+.shop-boards .shop-views button:first-child {
   grid-column: 1/-1;
 }
 .web-extras {

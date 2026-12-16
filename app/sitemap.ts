@@ -2,7 +2,7 @@ import {flows,flowPath} from "@/lib/automations";
 import { languageLinks } from "@/lib/localization";
 import type { MetadataRoute } from "next";
 import { studies, studyUrl } from "@/lib/studies";
-import { concepts, screenImage, siteScreen, builtSites } from "@/lib/web-work";
+import { siteScreen, builtSites } from "@/lib/web-work";
 import { SITE } from "@/lib/site";
 import { ALL_SERVICES } from "@/lib/services";
 import { SPECIALISMS } from "@/lib/specialisms";
@@ -58,8 +58,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: url("/work/websites"),
       lastModified: lastModified("/work/websites"),
       images: [
-        ...concepts.flatMap(p => p.tabs.map((_, i) => url(screenImage(p.slug, i)))),
-        ...builtSites.map(p => url(siteScreen(p.slug))),
+        url("/media/web/anvikshiki-home.webp"),
+        url("/media/web/anvikshiki-archive.webp"),
+        url("/media/web/anvikshiki-browse.webp"),
+        url("/media/web/anvikshiki-article.webp"),
+        url("/media/web/anvikshiki-mobile.webp"),
+        ...builtSites.map((p) => url(siteScreen(p.slug))),
         ...allShowcaseScreenImages().map(url),
       ],
     },

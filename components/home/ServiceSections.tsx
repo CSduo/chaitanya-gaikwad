@@ -24,7 +24,7 @@ export type ChapterTone = "light" | "surface" | "slate" | "dark" | "terminal" | 
 const CHAPTER_SUMMARIES: Partial<Record<Service["slug"], string>> = {
   "visualisation-image-production": "Interiors, furniture and architectural imagery that bring your next idea into focus.",
   "ai-video-production": "Cinematic reels, brand films and product motion built to hold attention.",
-  "website-design-development": "Responsive websites that make your brand credible and your next enquiry easy.",
+  "website-design-development": "Responsive websites, SaaS UI and ecommerce stores built for international clients across the Middle East and Europe.",
   "cad-technical-production": "Shop drawings, joinery details and coordinated DWG sets, ready for your team's review.",
   "b2b-lead-generation": "Focused buyer research, useful Excel datasets and marketing support for your next commercial conversation.",
   "automation-workflow-systems": "Route enquiries, check invoices or refresh a report. Try six sample workflows.",
@@ -308,9 +308,9 @@ export function WebsiteSection({ service }: { service: Service }) {
     <Chapter service={service} tone="light">
       <div className="min-w-0 overflow-hidden rounded-sm border border-rule bg-paper-deep p-2 sm:p-3">
         {featured ? (
-          <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" className="group relative grid min-h-[210px] min-w-0 overflow-hidden bg-[#151515] sm:min-h-[270px]">
+          <Link href={`/work/websites#${featured.slug}`} className="group relative grid min-h-[210px] min-w-0 overflow-hidden bg-[#151515] sm:min-h-[270px]">
             <div className="absolute inset-y-0 right-0 w-[65%] overflow-hidden border-l border-white/20">
-              <Image src="/media/web/anvikshiki-desktop.webp" alt="Anvikshiki Journal homepage and publication platform" fill sizes="(min-width: 1024px) 460px, 65vw" className="object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-[1.025]" />
+              <Image src="/media/web/anvikshiki-home.webp" alt="Anvikshiki Journal homepage and publication platform" fill sizes="(min-width: 1024px) 460px, 65vw" className="object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-[1.025]" />
             </div>
             <div className="absolute inset-0 bg-gradient-to-r from-[#151515] via-[#151515]/90 to-transparent" />
             <div className="relative flex min-w-0 flex-col justify-between p-5 text-white sm:p-7">
@@ -319,18 +319,18 @@ export function WebsiteSection({ service }: { service: Service }) {
                 <h4 className="display text-2xl sm:text-3xl">Anvikshiki<br />Journal.</h4>
                 <p className="mt-2 max-w-48 text-xs leading-relaxed text-zinc-300">An editorial journal platform, from author submission to published article.</p>
               </div>
-              <span className="mt-4 inline-flex items-center gap-4 text-xs">Explore the live website </span>
+              <span className="mt-4 inline-flex items-center text-xs underline decoration-white/40 underline-offset-4">Inspect screens and live site</span>
             </div>
-          </a>
+          </Link>
         ) : null}
         <div className="grid grid-cols-2 gap-2 pt-2">
           {otherSites.map((site) => (
-            <a key={site.slug} href={site.liveUrl} target="_blank" rel="noopener noreferrer" className="group flex min-w-0 flex-col border border-rule bg-white p-3 transition-colors hover:border-ink/40 sm:p-4">
+            <Link key={site.slug} href={`/work/websites#${site.slug}`} className="group flex min-w-0 flex-col border border-rule bg-white p-3 transition-colors hover:border-ink/40 sm:p-4">
               <p className="font-mono text-[9px] text-ink-muted">{site.year} / Live website</p>
               <h4 className="display mt-2 text-lg sm:text-xl">{site.title}</h4>
               <p className="mt-2 hidden text-xs leading-relaxed text-ink-muted sm:line-clamp-2">{site.description}</p>
-              <span className="mt-3 flex min-h-8 items-center justify-between gap-2 text-[11px] font-medium text-ink">View project </span>
-            </a>
+              <span className="mt-3 flex min-h-8 items-center text-[11px] font-medium text-ink underline decoration-rule-strong underline-offset-4">Open project</span>
+            </Link>
           ))}
         </div>
         <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -355,10 +355,10 @@ export function WebsiteSection({ service }: { service: Service }) {
       </div>
       <Link
         href="/work/websites"
-        className="group mt-1 inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-ink transition-colors hover:text-accent"
+        className="group mt-1 inline-flex min-h-[44px] items-center text-xs font-medium text-ink transition-colors hover:text-accent"
       >
         <span className="underline decoration-rule-strong underline-offset-4">
-          Explore all 23 website showcases
+          Explore all 13 website projects
         </span>
       </Link>
     </Chapter>

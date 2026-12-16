@@ -4,7 +4,7 @@ export const offerDetails = {
     title: "Website design & development",
     heading: "Websites for studios and growing brands.",
     summary:
-      "Show your work clearly on every screen. We design, build and hand over responsive sites with a direct route to an enquiry.",
+      "Show your work clearly on every screen. We design and engineer responsive websites, editorial platforms and ecommerce storefronts for clients across Europe and the Middle East.",
     scope: [
       "A page plan and interface designs",
       "Responsive development and form testing",

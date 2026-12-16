@@ -36,8 +36,18 @@ test("all expanded visual, video, web and editorial design assets exist and are 
     assert.ok(sitemapUrls.has(`https://xiyato.uk${filmPath(film.slug)}`), `missing sitemap URL for ${film.slug}`);
   }
 
-  // 3. Expanded websites & ecommerce showcases
+  // 3. Expanded websites & ecommerce showcases (plus multi-view Anvikshiki Journal screens)
+  for (const path of [
+    "/media/web/anvikshiki-home.webp",
+    "/media/web/anvikshiki-browse.webp",
+    "/media/web/anvikshiki-archive.webp",
+    "/media/web/anvikshiki-article.webp",
+  ]) {
+    assert.ok(existsSync(join("public", path)), `${path} missing`);
+  }
   assert.equal(WEB_SHOWCASES.length, 10);
+  const websitesPage = readFileSync("app/work/websites/page.tsx", "utf8");
+  assert.doesNotMatch(websitesPage, /Browse designs|Independent concepts/);
   const websiteSitemap = entries.find((e) => e.url === "https://xiyato.uk/work/websites");
   for (const showcase of WEB_SHOWCASES) {
     assert.ok(existsSync(join("public", showcase.cover.src)), `${showcase.cover.src} missing`);

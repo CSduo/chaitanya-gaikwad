@@ -1,70 +1,100 @@
 "use client";
+
 import { Rail } from "./Rail";
 import { PreviewImage } from "@/components/media/PreviewImage";
 import { useState } from "react";
+import Link from "next/link";
 import { Lightbox } from "@/components/media/viewers";
-import { builtSites, webPath, concepts } from "@/lib/web-work";
+import { builtSites, webPath } from "@/lib/web-work";
 import { WebShowcasesGrid } from "@/components/work/WebShowcasesGrid";
 
-const journal = [
+const journalScreens = [
   {
-    src: "/media/web/anvikshiki-desktop.webp",
-    alt: "Anvikshiki Journal homepage, article categories and publication index",
-    width: 1600,
-    height: 3428,
-    title: "Anvikshiki Journal · publication index",
+    src: "/media/web/anvikshiki-home.webp",
+    alt: "Anvikshiki Journal homepage hero, navigation bar and editorial overview",
+    width: 1440,
+    height: 920,
+    title: "Anvikshiki Journal · Homepage",
+  },
+  {
+    src: "/media/web/anvikshiki-archive.webp",
+    alt: "Anvikshiki Journal searchable publication archive with domain filters",
+    width: 1440,
+    height: 920,
+    title: "Anvikshiki Journal · Archive",
+  },
+  {
+    src: "/media/web/anvikshiki-browse.webp",
+    alt: "Anvikshiki Journal publication browser grouped by discipline",
+    width: 1440,
+    height: 920,
+    title: "Anvikshiki Journal · Browse",
+  },
+  {
+    src: "/media/web/anvikshiki-article.webp",
+    alt: "Anvikshiki Journal article view with reading time and theme switcher",
+    width: 1440,
+    height: 920,
+    title: "Anvikshiki Journal · Article",
   },
   {
     src: "/media/web/anvikshiki-mobile.webp",
-    alt: "Anvikshiki Journal on desktop and phone, side by side",
+    alt: "Anvikshiki Journal responsive desktop and mobile reading layout",
     width: 1600,
     height: 1111,
-    title: "Anvikshiki Journal · responsive layout",
+    title: "Anvikshiki Journal · Responsive",
   },
 ];
+
 export function WebViewer({ site = "anvikshiki-journal" }: { site?: string }) {
   const [index, set] = useState<number | null>(null);
   const [active, choose] = useState(0);
   const items =
     site === "anvikshiki-journal"
-      ? journal
+      ? journalScreens
       : [
           {
             src: "/media/web/studio-v1-desktop.jpg",
             width: 1440,
             height: 900,
             alt: "XIYÀTO studio homepage on desktop",
+            title: "XIYÀTO Studio · Desktop",
           },
           {
             src: "/media/web/studio-v1-mobile.jpg",
             width: 390,
             height: 844,
             alt: "XIYÀTO studio homepage on a phone",
+            title: "XIYÀTO Studio · Mobile",
           },
         ];
   const item = items[active];
+  const labels =
+    site === "anvikshiki-journal"
+      ? ["Home", "Archive", "Browse", "Article", "Mobile"]
+      : ["Desktop", "Mobile"];
+
   return (
     <div className="screen-viewer">
-      <div className="screen-tabs">
-        {[
-          "Desktop",
-          site === "anvikshiki-journal" ? "Mobile + desktop" : "Mobile",
-        ].map((label, i) => (
+      <div className="screen-tabs flex-wrap">
+        {labels.map((label, i) => (
           <button
             key={label}
+            type="button"
             onClick={() => choose(i)}
             aria-pressed={active === i}
           >
             {label}
           </button>
         ))}
-        <button className="ml-auto" onClick={() => set(active)}>
+        <button type="button" className="ml-auto" onClick={() => set(active)}>
           Enlarge
         </button>
       </div>
       <button
+        type="button"
         onClick={() => set(active)}
-        className="relative block w-full aspect-[16/10] bg-neutral-950"
+        className="relative block aspect-[16/10] w-full bg-neutral-950"
         aria-label="Inspect website preview"
       >
         <PreviewImage
@@ -73,7 +103,9 @@ export function WebViewer({ site = "anvikshiki-journal" }: { site?: string }) {
           fill
           sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
           className={
-            active === 1 ? "object-contain" : "object-cover object-top"
+            item.src.includes("mobile")
+              ? "object-contain"
+              : "object-cover object-top"
           }
           loading="eager"
           fetchPriority="high"
@@ -92,153 +124,109 @@ export function WebViewer({ site = "anvikshiki-journal" }: { site?: string }) {
     </div>
   );
 }
-const collections = [
-  { label: "All concepts", slugs: [] },
-  { label: "Spaces & travel", slugs: ["courtyard-01", "rooms-02", "stay-06"] },
-  {
-    label: "Shops & trade",
-    slugs: ["collection-04", "specification-05", "ritual-09"],
-  },
-  { label: "Art & publishing", slugs: ["edition-03", "journal-08"] },
-  { label: "Data & digital", slugs: ["ledger-07", "sequence-10"] },
-];
 
 export function WebsiteGallery({
   compact = false,
-  conceptsOnly = false,
   featured = true,
 }: {
   compact?: boolean;
   conceptsOnly?: boolean;
   featured?: boolean;
 }) {
-  const [category, pick] = useState(0);
-  const selected = concepts.filter(
-    (d) => category === 0 || collections[category].slugs.includes(d.slug),
-  );
   return (
-    <div id={conceptsOnly ? "concepts" : "builds"}>
-      {!conceptsOnly && (
-        <>
-          {featured && (
-            <div className="web-lead">
-              <WebViewer />
-              <div>
-                <p className="label">Publishing · Full-stack development</p>
-                <h3 className="display mt-3 text-4xl">Anvikshiki Journal</h3>
-                <p className="mt-3 text-ink-muted">
-                  One place for authors to submit work and readers to browse
-                  articles by subject.
-                </p>
-                <a
-                  href={webPath("anvikshiki-journal")}
-                  className="studio-link"
-                >
-                  Explore the build
-                </a>
-              </div>
-            </div>
-          )}
-          <Rail title="Website builds" className="directory mt-9">
-            {builtSites.slice(1).map((d) => (
-              <a key={d.slug} href={webPath(d.slug)}>
-                {d.slug === "xiyato-studio-site" ? (
-                  <span className="mb-3 block overflow-hidden border border-rule">
-                    <PreviewImage
-                      width={1440}
-                      height={900}
-                      src="/media/web/studio-v1-desktop.jpg"
-                      alt="Earlier XIYÀTO homepage with its architectural drawing backdrop"
-                      sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
-                    />
-                  </span>
-                ) : (
-                  <span className="mb-3 block overflow-hidden border border-rule">
-                    <PreviewImage width={1500} height={988} src="/media/web/xiyora-v2.jpg"
-                      alt="XIYORA export website with its natural latex collection"
-                      sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px" />
-                  </span>
-                )}
-                <h3>{d.title}</h3>
-                <p>{d.description}</p>
-                <small>{d.role}</small>
-              </a>
-            ))}
-          </Rail>
-          <div className="live-links">
-            {builtSites.map(
-              (site) =>
-                site.liveUrl && (
-                  <a
-                    href={site.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    key={site.slug}
-                  >
-                    Visit {new URL(site.liveUrl).hostname}
-                  </a>
-                ),
-            )}
-          </div>
-          <div className="mt-10 border-t border-rule pt-8">
-            <p className="label mb-4">UI/UX &amp; website design presentations</p>
-            <WebShowcasesGrid category="website-design-development" columns={2} />
-          </div>
-        </>
-      )}
-      {!compact && (
-        <>
-          <h2 className="mt-14">Independent concepts</h2>
-          <p className="intro">
-            Ten original designs, three screens each.
-          </p>
-          <noscript>
-            <style>{".concept-controls{display:none}"}</style>
-          </noscript>
-          <div
-            role="group"
-            className="filter-list concept-controls"
-            aria-label="Filter website concepts"
-          >
-            {collections.map(({ label }, i) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={i === category}
-                onClick={() => pick(i)}
+    <div id="builds">
+      {featured && (
+        <div className="web-lead">
+          <WebViewer />
+          <div>
+            <p className="label">Publishing · Full-stack development</p>
+            <h3 className="display mt-3 text-4xl">Anvikshiki Journal</h3>
+            <p className="mt-3 text-ink-muted">
+              Custom full-stack editorial journal engineered by XIYÀTO with
+              subject indexing, searchable archive, author submission pipeline
+              and responsive reading themes.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-4">
+              <Link href={webPath("anvikshiki-journal")} className="studio-button">
+                View screenshots &amp; details
+              </Link>
+              <a
+                href="https://anvikshikijournal.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="studio-link"
               >
-                {label}
-              </button>
-            ))}
+                Visit the website
+              </a>
+            </div>
           </div>
-          <p className="sr-only" role="status">
-            {selected.length} concepts shown
-          </p>
-          <Rail
-            title="Website concepts"
-            className="concept-grid"
-            key={category}
-          >
-            {selected.map((d) => {
-              return (
-                <a key={d.slug} href={webPath(d.slug)}>
-                  <span className="sample-photo border border-rule">
-                    <PreviewImage
-                      src={"/media/web/lookbook-v2/" + d.slug + ".jpg"}
-                      alt={d.title + " website preview"}
-                      fill
-                      sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
-                      className="object-contain"
-                    />
-                  </span>
-                  <strong>{d.title}</strong>
-                  <small>{d.sector} · Studio concept</small>
-                </a>
-              );
-            })}
-          </Rail>
-        </>
+        </div>
       )}
+
+      <Rail title="Website builds" className="directory mt-9">
+        {builtSites.slice(1).map((d) => (
+          <Link key={d.slug} href={webPath(d.slug)}>
+            {d.slug === "xiyato-studio-site" ? (
+              <span className="mb-3 block overflow-hidden border border-rule">
+                <PreviewImage
+                  width={1440}
+                  height={900}
+                  src="/media/web/studio-v1-desktop.jpg"
+                  alt="XIYÀTO studio homepage layout"
+                  sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
+                />
+              </span>
+            ) : (
+              <span className="mb-3 block overflow-hidden border border-rule">
+                <PreviewImage
+                  width={1500}
+                  height={988}
+                  src="/media/web/xiyora-v2.jpg"
+                  alt="XIYORA export brand website with natural latex catalogue"
+                  sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
+                />
+              </span>
+            )}
+            <h3>{d.title}</h3>
+            <p>{d.description}</p>
+            <small>{d.role}</small>
+          </Link>
+        ))}
+      </Rail>
+
+      <div className="live-links">
+        {builtSites.map(
+          (site) =>
+            site.liveUrl && (
+              <a
+                href={site.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                key={site.slug}
+              >
+                Visit {new URL(site.liveUrl).hostname}
+              </a>
+            ),
+        )}
+      </div>
+
+      <div className="mt-10 border-t border-rule pt-8">
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+          <div>
+            <p className="label">International UI/UX &amp; web design systems</p>
+            <p className="mt-2 max-w-2xl text-sm text-ink-muted">
+              Bespoke UI/UX architectures and business websites crafted for
+              clients across the Middle East and Europe.
+            </p>
+          </div>
+          {compact ? (
+            <Link href="/work/websites" className="studio-link">
+              Open full website portfolio
+            </Link>
+          ) : null}
+        </div>
+        <WebShowcasesGrid category="website-design-development" columns={2} />
+      </div>
     </div>
   );
 }
