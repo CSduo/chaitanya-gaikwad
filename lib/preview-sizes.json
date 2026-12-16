@@ -448,216 +448,6 @@
       "768": "5d9bb85a5edc7b43.webp"
     }
   },
-  "/media/web/collection-04-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "5a3e64d3a197d59e.webp",
-      "768": "d7eae43703803af0.webp"
-    }
-  },
-  "/media/web/collection-04-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "b9e61c41143837d3.webp",
-      "768": "f28f95152128e8e4.webp"
-    }
-  },
-  "/media/web/collection-04.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "a3228981e966c3ff.webp",
-      "768": "0ea3e5d04dcae49f.webp"
-    }
-  },
-  "/media/web/courtyard-01-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "b66810553d188e07.webp",
-      "768": "b2771ff5881552ae.webp"
-    }
-  },
-  "/media/web/courtyard-01-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "0568d87f61cc6b4f.webp",
-      "768": "3ca2534d63df08b9.webp"
-    }
-  },
-  "/media/web/courtyard-01.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "1e2a2d1ea53e849e.webp",
-      "768": "e847aabe98a54100.webp"
-    }
-  },
-  "/media/web/edition-03-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "1f7f19eb17410257.webp",
-      "768": "86e5a5383d2d1402.webp"
-    }
-  },
-  "/media/web/edition-03-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "1c6fb0bbf016f406.webp",
-      "768": "2398e290de5928d3.webp"
-    }
-  },
-  "/media/web/edition-03.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "4fcdff7b4ea4ae1b.webp",
-      "768": "eb239aafa20d69f2.webp"
-    }
-  },
-  "/media/web/journal-08-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "b17257e9f7e53bb8.webp",
-      "768": "1350533f0a3724b9.webp"
-    }
-  },
-  "/media/web/journal-08-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "4669a12f496bf79f.webp",
-      "768": "806f5e354852fd37.webp"
-    }
-  },
-  "/media/web/journal-08.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "fa27c9f0f62c0991.webp",
-      "768": "499a7a1b21debe11.webp"
-    }
-  },
-  "/media/web/ledger-07-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "0b6c83d8d5ae524d.webp",
-      "768": "0acf70e6e952b29e.webp"
-    }
-  },
-  "/media/web/ledger-07-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "08dec5942a08f168.webp",
-      "768": "e7eaa2130f5b467f.webp"
-    }
-  },
-  "/media/web/ledger-07.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "bc8aa11ee6201d62.webp",
-      "768": "91bdb80c5ed34bbd.webp"
-    }
-  },
-  "/media/web/ritual-09-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "470e10a171b3830e.webp",
-      "768": "9937fef16f110f8d.webp"
-    }
-  },
-  "/media/web/ritual-09-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "48448a4138fc31a8.webp",
-      "768": "ef3da7c90a59ac1d.webp"
-    }
-  },
-  "/media/web/ritual-09.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "1f98ddecc0ce6103.webp",
-      "768": "3e5767b5af11e8b4.webp"
-    }
-  },
-  "/media/web/rooms-02-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "1fb023145697c1ba.webp",
-      "768": "1a25d09d06925a6f.webp"
-    }
-  },
-  "/media/web/rooms-02-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "f3cf78415ee9a963.webp",
-      "768": "2cd810c3aaf87b98.webp"
-    }
-  },
-  "/media/web/rooms-02.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "513850cbaf8d5ba1.webp",
-      "768": "e9fd24adfff1cfeb.webp"
-    }
-  },
-  "/media/web/sequence-10-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "74ea31b7fc9e3547.webp",
-      "768": "bed4d3aae9c286a5.webp"
-    }
-  },
-  "/media/web/sequence-10-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "7976ff43865cb518.webp",
-      "768": "8d760a088937216c.webp"
-    }
-  },
-  "/media/web/sequence-10.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "e3bd079699b1e5cf.webp",
-      "768": "71ddf0ebd5688990.webp"
-    }
-  },
-  "/media/web/specification-05-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "51ba4daf30754b8e.webp",
-      "768": "a29e189a0b95c2c7.webp"
-    }
-  },
-  "/media/web/specification-05-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "db47fca15c4db16a.webp",
-      "768": "c41d6ae0a2c6584e.webp"
-    }
-  },
-  "/media/web/specification-05.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "8a1364659fa19b42.webp",
-      "768": "12efc9913263f72f.webp"
-    }
-  },
-  "/media/web/stay-06-1.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "74abb9d2ed161c9a.webp",
-      "768": "62b2bdaa2728293e.webp"
-    }
-  },
-  "/media/web/stay-06-2.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "c2d6f58307f94255.webp",
-      "768": "5237647a00c6c6d7.webp"
-    }
-  },
-  "/media/web/stay-06.jpg": {
-    "width": 1088,
-    "renditions": {
-      "384": "06f57d555bead3f7.webp",
-      "768": "b04a49e70f44337c.webp"
-    }
-  },
   "/media/web/studio-v1-desktop.jpg": {
     "width": 1440,
     "renditions": {
@@ -669,6 +459,223 @@
     "width": 390,
     "renditions": {
       "384": "2fda439745b6b1f0.webp"
+    }
+  },
+  "/media/web/lookbook-v2/collection-04-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "4eec9a2030b72726.webp",
+      "768": "4c65428614af5325.webp"
+    }
+  },
+  "/media/web/lookbook-v2/collection-04-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "4475ff2328d43cfa.webp",
+      "768": "66ca6768bffde39d.webp"
+    }
+  },
+  "/media/web/lookbook-v2/collection-04.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "593d72102b81d29c.webp",
+      "768": "3dba3bea09dac4d2.webp"
+    }
+  },
+  "/media/web/lookbook-v2/courtyard-01-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "c1a1f839f0c32160.webp",
+      "768": "db7159ec51883fb2.webp"
+    }
+  },
+  "/media/web/lookbook-v2/courtyard-01-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "86a4a06338ff1de5.webp",
+      "768": "8a610039e5f973bc.webp"
+    }
+  },
+  "/media/web/lookbook-v2/courtyard-01.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "d89d0f1512192860.webp",
+      "768": "6e05f0c3e8d4e4ba.webp"
+    }
+  },
+  "/media/web/lookbook-v2/edition-03-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "06e2cd417eb1d9a4.webp",
+      "768": "5f42f86d9f05d7be.webp"
+    }
+  },
+  "/media/web/lookbook-v2/edition-03-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "b812fcaff91bb857.webp",
+      "768": "11ebd897b5c5d191.webp"
+    }
+  },
+  "/media/web/lookbook-v2/edition-03.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "729ad206f79157a1.webp",
+      "768": "7c93b1de3b86fe6d.webp"
+    }
+  },
+  "/media/web/lookbook-v2/journal-08-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "dec28f2d449ca8f0.webp",
+      "768": "b5d6e095eede6cb8.webp"
+    }
+  },
+  "/media/web/lookbook-v2/journal-08-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "98f5444a1b66ad4d.webp",
+      "768": "da7e64aa8afe4b6d.webp"
+    }
+  },
+  "/media/web/lookbook-v2/journal-08.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "622a72385af32b8d.webp",
+      "768": "74279fb0229daed7.webp"
+    }
+  },
+  "/media/web/lookbook-v2/ledger-07-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "10cc2cd079f1fa5d.webp",
+      "768": "94c320d7cacee8ea.webp"
+    }
+  },
+  "/media/web/lookbook-v2/ledger-07-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "ca8055eeb115b169.webp",
+      "768": "f24303050ba46b5d.webp"
+    }
+  },
+  "/media/web/lookbook-v2/ledger-07.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "00449be8e4323f28.webp",
+      "768": "8095af6b4f682709.webp"
+    }
+  },
+  "/media/web/lookbook-v2/ritual-09-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "789ac6c278354482.webp",
+      "768": "6446e4a4a66c5ff4.webp"
+    }
+  },
+  "/media/web/lookbook-v2/ritual-09-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "5ca9f35111c6cf79.webp",
+      "768": "75c408e883ac3bc5.webp"
+    }
+  },
+  "/media/web/lookbook-v2/ritual-09.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "8bb8513d12880070.webp",
+      "768": "5e862c0cdd249a72.webp"
+    }
+  },
+  "/media/web/lookbook-v2/rooms-02-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "47adc471b71a1cbd.webp",
+      "768": "eb1bd993cf938260.webp"
+    }
+  },
+  "/media/web/lookbook-v2/rooms-02-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "ac2b505452049661.webp",
+      "768": "41ed143bf7648320.webp"
+    }
+  },
+  "/media/web/lookbook-v2/rooms-02.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "dd1d56b5ed86782e.webp",
+      "768": "85d02f2ae1b32029.webp"
+    }
+  },
+  "/media/web/lookbook-v2/sequence-10-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "9fd4b5d8bc23a7bc.webp",
+      "768": "0e2880039b46087f.webp"
+    }
+  },
+  "/media/web/lookbook-v2/sequence-10-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "6d13e513eb21eae4.webp",
+      "768": "f545e8474f179ead.webp"
+    }
+  },
+  "/media/web/lookbook-v2/sequence-10.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "da180158e365d3f7.webp",
+      "768": "59884a9acb2ab68e.webp"
+    }
+  },
+  "/media/web/lookbook-v2/specification-05-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "166e1f3c6717dc6c.webp",
+      "768": "a229c9ff6f6184b6.webp"
+    }
+  },
+  "/media/web/lookbook-v2/specification-05-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "dea71bc7f532368f.webp",
+      "768": "42af1db9de2e4b5e.webp"
+    }
+  },
+  "/media/web/lookbook-v2/specification-05.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "cb4003b2329362ca.webp",
+      "768": "9fbe36c4d6da5ad4.webp"
+    }
+  },
+  "/media/web/lookbook-v2/stay-06-1.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "55fc8961ad2dc336.webp",
+      "768": "67b10b5261309ca1.webp"
+    }
+  },
+  "/media/web/lookbook-v2/stay-06-2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "4960de74b619ab37.webp",
+      "768": "ea6a09b1a432da89.webp"
+    }
+  },
+  "/media/web/lookbook-v2/stay-06.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "884848df22892f91.webp",
+      "768": "b4f5c81e31baee32.webp"
+    }
+  },
+  "/media/web/xiyora-v2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "dbb265364f854d19.webp",
+      "768": "6d3eeda39133b74d.webp"
     }
   }
 }

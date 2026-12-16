@@ -28,7 +28,7 @@ export function GET() {
     "## Website work",
     ...webProjects.map(
       (p) =>
-        link(p.title, webPath(p.slug)) + " " + ("tabs" in p ? "Independent interactive concept." : p.role + "."),
+        link(p.title, webPath(p.slug)) + " " + ("tabs" in p ? "Studio concept, three screens." : p.role + "."),
     ),
     "",
     "## Independent data studies",

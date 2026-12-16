@@ -243,61 +243,6 @@ export const CASE_STUDIES: CaseStudy[] = [
 
   /* ---------------------------------------------------------------- */
   {
-    slug: "sultanah-moon-chair-cinematic-campaign",
-    projectName: "Moon Chair — Cinematic Product Campaign",
-    shortName: "Moon Chair furniture campaign film",
-    client: "Sultanah & Co. Interiors",
-    clientAnonymised: false,
-    sector: "Luxury furniture and interiors",
-    location: "Remote delivery",
-    category: "video",
-    services: ["ai-video-production"],
-    dateRange: "2025",
-    engagementType: "ongoing-support",
-    scope: [
-      "Cinematic product campaign direction",
-      "Workshop and production sequence concepts",
-      "Visual sequencing and transitions",
-      "Short-form social edit",
-    ],
-    summary:
-      "A cinematic campaign built around a single furniture piece, developed to carry a luxury product story from workshop craftsmanship through to showroom setting in short-form.",
-    challenge:
-      "A single product needed to read as a considered object rather than a catalogue item, in a format short enough for social distribution but composed well enough to sit alongside the brand's showroom presentation.",
-    process: [
-      { step: "01", title: "Direction", body: "Product story, sequence order and the intended placement were established before production." },
-      { step: "02", title: "Sequence build", body: "Craftsmanship and production sequences were developed as discrete beats that could be recombined for different cuts." },
-      { step: "03", title: "Edit and pacing", body: "Transitions and pacing were resolved against the short-form format." },
-      { step: "04", title: "Delivery", body: "Delivered in vertical short-form ratio for social and showroom screen use." },
-    ],
-    deliverables: [
-      "Short-form cinematic edit",
-      "Vertical delivery ratio for social placement",
-      "Sequence concepts for reuse across the campaign",
-    ],
-    video: [
-      {
-        src: "/media/video/sultanah-co-moon-chair-cinematic-campaign.mp4",
-        poster: "/media/video/sultanah-co-moon-chair-cinematic-campaign-poster.webp",
-        width: 1080,
-        height: 1350,
-        title: "Moon Chair cinematic campaign",
-        description: "Short-form cinematic product sequence produced for Sultanah & Co. Interiors.",
-      },
-    ],
-    relatedProjects: ["interior-visualisation-studies"],
-    featured: true,
-    order: 2,
-    seo: {
-      title: "Moon Chair Cinematic Furniture Campaign Film",
-      description:
-        "A short-form cinematic product campaign for Sultanah & Co. Interiors, carrying a luxury furniture story from factory floor to showroom setting.",
-      image: "/media/video/sultanah-co-moon-chair-cinematic-campaign-poster.webp",
-    },
-  },
-
-  /* ---------------------------------------------------------------- */
-  {
     slug: "interior-visualisation-studies",
     projectName: "Interior Visualisation — Concept and Material Studies",
     shortName: "Interior visualisation studies",
@@ -364,7 +309,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         description: "Before-and-after interior transformation study exploring material and spatial change.",
       },
     ],
-    relatedProjects: ["bahrain-luxury-interior-cad-package", "sultanah-moon-chair-cinematic-campaign"],
+    relatedProjects: ["bahrain-luxury-interior-cad-package"],
     featured: false,
     order: 3,
     seo: {

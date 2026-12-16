@@ -46,7 +46,7 @@ export const offerDetails = {
     title: "Ecommerce website design",
     heading: "Online shops, built and managed.",
     summary:
-      "We build storefronts and manage product listings, variants and collection updates. Try the sample shops below.",
+      "We build storefronts and manage product listings, variants and collection updates. We also handle catalogue migrations and ongoing store maintenance.",
     scope: [
       "Collection navigation, filters and product catalogue updates",
       "Product pages with selectable variants",
@@ -56,7 +56,7 @@ export const offerDetails = {
     check:
       "We test variants, prices, add and remove actions, empty states and keyboard navigation on the agreed devices.",
     limit:
-      "The demonstration takes no payment. Live checkout, shipping, stock sync, subscriptions and platform work require separate scoping and tests.",
+      "Checkout, shipping, stock sync, subscriptions and platform work require separate scoping and tests.",
     question: "Can we start with one collection?",
     answer:
       "Yes. A pilot collection lets your team check product data and the buying journey before committing to a full catalogue.",

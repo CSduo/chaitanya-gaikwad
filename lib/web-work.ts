@@ -173,53 +173,17 @@ export const canShowConcept = (d: Concept) =>
   (d.images.length === 3 || d.slug === "ledger-07") &&
   d.images.every((id) => Boolean(conceptImage(id)));
 export const concepts = briefs.filter(canShowConcept);
-export const webPath = (slug: string) => "/work/websites/" + slug;
+export const screenId = (slug: string, view = 0) =>
+  slug + (view === 1 || view === 2 ? "-view-" + view : "");
+export const webPath = (slug: string, view = 0) => "/work/websites#" + screenId(slug, view);
+export const screenImage = (slug: string, view = 0) =>
+  "/media/web/lookbook-v2/" + slug + (view ? "-" + view : "") + ".jpg";
 export const builtSites = [...WEBSITES].sort(
   (a, b) => Number(b.slug === "anvikshiki-journal") - Number(a.slug === "anvikshiki-journal"),
 );
 export const webProjects = [...builtSites, ...concepts];
 export type Prototype = (typeof concepts)[number];
 
-/** Standalone interaction studies. No order fulfilment or contact collection. */
-export const webBriefs: Record<string, [string, string]> = {
-  "courtyard-01": [
-    "An architect needs to explain a complex section to a client who first saw the building in a photograph. Three alternative views keep the project and enquiry together.",
-    "Move from the house to the plan and section. Enlarge a drawing or prepare a local note about the selected view.",
-  ],
-  "rooms-02": [
-    "An interiors practice wants the palette of each room to guide the page. The imagery leads and a short caption explains how the light changes.",
-    "Compare the three rooms by time of day. Open the gallery and use the arrow keys to move between images.",
-  ],
-  "edition-03": [
-    "A small digital exhibition needs a catalogue that leaves space around each object. A cobalt ground and a short exhibition note tie the studies together.",
-    "Select a material and open the work at full size. Read the exhibition note and preview an enquiry for that edition.",
-  ],
-  "collection-04": [
-    "A furniture collection needs room for material detail on a narrow screen. The product, presentation option and price stay together as the selected category changes.",
-    "Compare the chair, lamp and table. Change the packaging, add two products to the sample bag and remove one. Prices are illustrative.",
-  ],
-  "specification-05": [
-    "A trade buyer needs to check a dimension before requesting a quotation. The specification follows the selected component and carries a reference code.",
-    "Choose a component, download its sample specification and enter a quantity. The request preview keeps the component name alongside the quantity.",
-  ],
-  "stay-06": [
-    "A small hotel wants guests to see the setting, room and dining offer before asking about a stay. A wide photograph anchors each part of the visit.",
-    "Explore the three views, select an arrival date and check the draft request. There is no connection to room inventory.",
-  ],
-  "ledger-07": [
-    "A reporting practice needs a visitor to understand the measure before requesting a dashboard. Each tab uses a real result from an independent technical study.",
-    "Switch between order timing, stock and a monthly extract. Check the source printed under each chart and preview a question about that measure.",
-  ],
-  "journal-08": [
-    "A short design journal needs a reading path across issues without an infinite feed. Each issue pairs a single scene with a signed observation.",
-    "Choose an issue and use Next issue to follow the sequence. The last entry leads back to the first.",
-  ],
-  "ritual-09": [
-    "A small lifestyle store needs product photography and a clear price before the visitor chooses gift presentation. Warm tones and a simple bag keep the selection visible.",
-    "Switch between the three collections. Add a standard and a gift item, then remove either one. The sample bag clears when you leave.",
-  ],
-  "sequence-10": [
-    "A creative agency wants to show how the initial product frame sets the direction for a campaign. Close-ups, material studies and spatial work sit together.",
-    "Compare the campaign, palette and set. Enlarge each reference and preview a short brief for the selected service.",
-  ],
-};
+export const siteScreen = (slug: string) =>
+  slug === "anvikshiki-journal" ? "/media/web/anvikshiki-desktop.webp" :
+    slug === "export-brand-website" ? "/media/web/xiyora-v2.jpg" : "/media/web/studio-v1-desktop.jpg";

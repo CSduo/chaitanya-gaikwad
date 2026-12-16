@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { creditIds, creatorPath, reading } from "./lib/design-index";
+import { webProjects, webPath } from "./lib/web-work";
 
 const securityHeaders = [
   ...(process.env.VERCEL_ENV === "preview" ? [{key:"X-Robots-Tag",value:"noindex, nofollow"}] : []),
@@ -80,12 +80,18 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
 
-      // Existing bookmarks open the credited example within its portfolio section.
-      ...creditIds.map(id => ({
-        source: "/work/creators/" + reading[id].slug,
-        destination: creatorPath(id),
-        permanent: true,
-      })),
+      // Move every previous website address to its own gallery panel.
+      ...webProjects.flatMap(({ slug }) => [
+        ...[1, 2].map(view => ({
+          source: "/work/websites/" + slug,
+          has: [{ type: "query" as const, key: "view", value: String(view) }],
+          destination: webPath(slug, view),
+          permanent: true as const,
+        })),
+        { source: "/work/websites/" + slug, destination: webPath(slug), permanent: true as const },
+      ]),
+      { source: "/work/sultanah-moon-chair-cinematic-campaign", destination: "/work/films/sultanah-co-moon-chair-cinematic-campaign", permanent: true },
+      { source: "/work/creators/:slug", destination: "/work", permanent: true },
 
       // ---- Legacy path redirects (see REDIRECT_MAP_FINAL.md) ----
       { source: "/cad-automation", destination: "/services/cad-technical-production", permanent: true },
@@ -121,7 +127,6 @@ const nextConfig: NextConfig = {
       { source: "/work/automation", destination: "/services/automation-workflow-systems", permanent: true },
       { source: "/work/video", destination: "/services/ai-video-production", permanent: true },
       { source: "/work/visualisation", destination: "/services/visualisation-image-production", permanent: true },
-      { source: "/work/websites", destination: "/services/website-design-development", permanent: true },
       { source: "/work/research", destination: "/work", permanent: true },
       { source: "/work/saudi-market-entry-lead-intelligence", destination: "/services/b2b-lead-generation", permanent: true },
       { source: "/work/hotel-linen-export-market-programme", destination: "/services/b2b-lead-generation", permanent: true },

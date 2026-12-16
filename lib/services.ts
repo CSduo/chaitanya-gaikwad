@@ -60,7 +60,7 @@ const names: Partial<Record<OfferSlug, string>> = {
 };
 const examples: Partial<Record<OfferSlug, string>> = {
   "visualisation-image-production": "interior-visualisation-studies",
-  "ai-video-production": "sultanah-moon-chair-cinematic-campaign",
+  "ai-video-production": "sultanah-co-moon-chair-cinematic-campaign",
   "cad-technical-production": "bahrain-luxury-interior-cad-package",
   "website-design-development": "anvikshiki-journal",
   "b2b-lead-generation": "laminate-events-in-india",

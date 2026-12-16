@@ -1,4 +1,4 @@
-import { ShopBoard,ShopCredits } from "@/components/work/ShopBoard";
+import { ShopBoard } from "@/components/work/ShopBoard";
 import {AutomationShelf} from "@/components/work/AutomationShelf";
 import Link from "next/link";
 import { PreviewImage } from "@/components/media/PreviewImage";
@@ -79,7 +79,7 @@ export default async function ServicePage({ params }: Props) {
           {web && (
             <div className="mt-2 flex flex-wrap gap-x-5">
               <a className="studio-link" href="#builds">Selected work</a>
-              <a className="studio-link" href="#concepts">Try the concepts</a>
+              <a className="studio-link" href="#concepts">View concepts</a>
               <a className="studio-link" href="#pricing">Prices</a>
             </div>
           )}
@@ -123,7 +123,7 @@ export default async function ServicePage({ params }: Props) {
                   ? "Watch the films"
                   : graphic
                     ? "Open Fold / Field · concept"
-                    : "Try the demo store"}
+                    : "View the store design"}
             </span>
           </Link>
         )}
@@ -168,13 +168,13 @@ export default async function ServicePage({ params }: Props) {
         <section className="studio-section">
           <div className="shop-gallery">
             <h2>{graphic ? "Prints and catalogue layouts" : "Fragrance and homeware"}</h2>
-            {store && <><ShopBoard slug="ritual-09"/><ShopCredits/></>}
+            {store && <ShopBoard slug="ritual-09"/>}
           </div>
           <div className="store-shots grid gap-4 sm:grid-cols-3">
             {(graphic ? [46, 45, 47] : [29, 30, 33]).map((id, i) => {
               const v = conceptImage(id);
               return (
-                <Link key={id} href={webPath(service.evidence) + "?view=" + i}>
+                <Link key={id} href={webPath(service.evidence, i)}>
                   <div className="relative aspect-[4/5] overflow-hidden">
                     <PreviewImage
                       src={v.src}

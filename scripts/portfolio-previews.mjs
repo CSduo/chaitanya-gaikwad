@@ -10,6 +10,7 @@ const widths = {
   cad: [240, 768, 1536],
   visual: [240, 432, 768, 1024],
   web: [384, 768],
+  "web/lookbook-v2": [384, 768],
 };
 await mkdir(folder, { recursive: true });
 for (const group of Object.keys(widths)) {
@@ -17,7 +18,7 @@ for (const group of Object.keys(widths)) {
   for (const name of names) {
     if (group === "cad" && !/^(mb-plan|cl-layout|mbr-plan|tw-plan|sw-joinery-detail|va-site-concept)\.png$/.test(name)) continue;
     if (group === "visual" && !/^collection-.*\.webp$/.test(name)) continue;
-    if (group === "web" && !/\.(jpg|webp)$/.test(name)) continue;
+    if (group.startsWith("web") && !/\.(jpg|webp)$/.test(name)) continue;
     const src = "/media/" + group + "/" + name;
     const data = await readFile("public" + src);
     const original = sharp(data);

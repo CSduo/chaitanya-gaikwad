@@ -2,7 +2,7 @@ import {flows,flowPath} from "@/lib/automations";
 import { languageLinks } from "@/lib/localization";
 import type { MetadataRoute } from "next";
 import { studies, studyUrl } from "@/lib/studies";
-import { webProjects, webPath } from "@/lib/web-work";
+import { concepts, screenImage, siteScreen, builtSites } from "@/lib/web-work";
 import { SITE } from "@/lib/site";
 import { ALL_SERVICES } from "@/lib/services";
 import { SPECIALISMS } from "@/lib/specialisms";
@@ -52,7 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/work/data-technology"), lastModified: lastModified("/work/data-technology") },
     ...studies.map((s) => ({ url: url(studyUrl(s.slug)), lastModified: lastModified("/work/data-technology") })),
     ...flows.map((s) => ({ url: url(flowPath(s.slug)), lastModified: lastModified("/work/automation") })),
-    ...webProjects.map((s) => ({ url: url(webPath(s.slug)), lastModified: lastModified("/work/websites") })),
+    {
+      url: url("/work/websites"),
+      lastModified: lastModified("/work/websites"),
+      images: [...concepts.flatMap(p => p.tabs.map((_, i) => url(screenImage(p.slug, i)))),
+        ...builtSites.map(p => url(siteScreen(p.slug)))],
+    },
     { url: url("/work"), lastModified: lastModified("/work") },
     { url: url("/services"), lastModified: lastModified("/services") },
     { url: url(HIRE_PATH), lastModified: lastModified(HIRE_PATH) },

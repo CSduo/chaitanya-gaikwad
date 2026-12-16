@@ -4,37 +4,34 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import nextConfig from "../next.config";
-import { reading, creditIds, creatorPath } from "../lib/design-index";
+import { concepts, webProjects, webPath, screenImage } from "../lib/web-work";
 import previews from "../lib/preview-sizes.json";
 import sitemap from "../app/sitemap";
 
-test("Old project bookmarks point directly to distinct, credited Work entries", async () => {
+test("One canonical gallery retains individual project bookmarks and every screen", async () => {
   const redirects = await nextConfig.redirects!();
-  const current = new Set<string>();
-  const urls = sitemap().map(item => item.url);
-  for (const id of creditIds) {
-    const work = reading[id];
-    const destination = creatorPath(id);
-    assert.equal(destination, "/work#project-" + work.slug);
-    assert(!current.has(destination));
-    current.add(destination);
-    assert(work.author && work.role && work.name);
-    assert.match(work.url, /^https:\/\/www\.behance\.net\/gallery\/\d+\//);
-    assert.match(work.profile, /^https:\/\/www\.behance\.net\/(?!gallery\/)/);
-    const matching = redirects.filter(rule => rule.source === "/work/creators/" + work.slug);
+  const entries = sitemap();
+  const website = entries.filter(item => item.url.includes("/work/websites"));
+  assert.equal(website.length, 1);
+  assert.equal(website[0].url, "https://xiyato.uk/work/websites");
+  assert.equal(new Set(website[0].images).size, 33);
+  for (const { slug } of webProjects) {
+    const matching = redirects.filter(rule => rule.source === "/work/websites/" + slug && !rule.has);
     assert.equal(matching.length, 1);
-    assert.equal(matching[0].destination, destination);
+    assert.equal(matching[0].destination, webPath(slug));
     assert.equal(matching[0].permanent, true);
   }
-  assert(current.size >= 12);
-  assert(!urls.some(url => url.includes("/work/creators/") || url.includes("#")));
-  assert(urls.includes("https://xiyato.uk/work"));
+  for (const item of concepts) {
+    item.tabs.forEach((_, i) => assert(website[0].images?.includes("https://xiyato.uk" + screenImage(item.slug,i))));
+  }
+  assert(!entries.some(item => /creators|#/.test(item.url)));
+  assert(!readdirSync("public/media").includes("creators"));
 });
 
 test("Responsive media variants keep the full source and match their immutable cache names", () => {
   const included = new Set<string>();
   for (const [src, record] of Object.entries(previews)) {
-    assert.match(src, /^\/media\/(cad|web|visual)\/[\w.-]+$/);
+    assert.match(src, /^\/media\/(cad|web(?:\/lookbook-v2)?|visual)\/[\w.-]+$/);
     const original = readFileSync(join("public",src));
     assert(original.length > 0);
     for (const [w, file] of Object.entries(record.renditions)) {

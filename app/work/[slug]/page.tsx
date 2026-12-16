@@ -398,7 +398,7 @@ export default async function CaseStudyPage({
         </Section>
       ) : null}
 
-      {study.slug === "sultanah-moon-chair-cinematic-campaign" || study.slug === "interior-visualisation-studies" ? (
+      {study.slug === "interior-visualisation-studies" ? (
         <Section tone="surface" bordered>
           <Container width="page">
             <div className="border border-rule bg-paper p-7 lg:p-8">

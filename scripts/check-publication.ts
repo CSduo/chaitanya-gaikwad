@@ -5,16 +5,13 @@ import { ALL_SERVICES } from "../lib/services";
 import { allCaseStudies } from "../lib/case-studies";
 import { WORKBOOKS, VIDEOS } from "../lib/portfolio";
 import { studies } from "../lib/studies";
-import { concepts, webProjects, conceptImage } from "../lib/web-work";
+import { concepts, webProjects, screenImage, conceptImage } from "../lib/web-work";
 import sitemap from "../app/sitemap";
-import plates from "../lib/creator-images.json";
 
-if (process.env.XIYATO_LOCAL_REVIEW !== "yes" || process.env.VERCEL || process.env.CI) {
-  assert(!existsSync(resolve("public/media/creators")), "Private review files cannot ship");
-  assert.equal(Object.keys(plates).length, 0, "Private review manifest cannot ship");
-}
-
-const available = new Set([...studies, ...webProjects, ...allCaseStudies(), ...WORKBOOKS].map((d) => d.slug));
+assert(!existsSync(resolve("public/media/creators")) && !existsSync(resolve("lib/creator-images.json")), "Private review files cannot ship");
+for (const c of concepts)
+  c.tabs.forEach((_, i) => assert(existsSync(resolve("public", screenImage(c.slug, i).slice(1))), c.slug));
+const available = new Set([...studies, ...webProjects, ...allCaseStudies(), ...WORKBOOKS, ...VIDEOS].map((d) => d.slug));
 for (const service of ALL_SERVICES)
   assert(available.has(service.evidence), service.slug + " has no published proof");
 for (const c of concepts)

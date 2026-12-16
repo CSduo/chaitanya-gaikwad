@@ -1,5 +1,5 @@
-import { ShopBoard, ShopCredits } from "@/components/work/ShopBoard";
-import { guestFilms, GuestFilm } from "@/components/work/GuestFilms";
+import { ShopBoard } from "@/components/work/ShopBoard";
+import { ALL_SERVICES } from "@/lib/services";
 import { Rail } from "@/components/work/Rail";
 import { AutomationShelf } from "@/components/work/AutomationShelf";
 import { getServiceWhatsAppHref } from "@/lib/site";
@@ -7,15 +7,12 @@ import { SectionNav } from "@/components/work/SectionNav";
 import { RoomLibrary, ArtLibrary } from "@/components/work/Collections";
 import { getServicePricing } from "@/lib/pricing";
 import { studies as reports } from "@/lib/studies";
-import { ProjectNotes } from "@/components/work/ProjectNotes";
-import type { CitationId } from "@/lib/design-index";
 import Image from "next/image";
 import { PreviewImage } from "@/components/media/PreviewImage";
 import Link from "next/link";
 import { Container, Breadcrumbs, JsonLd } from "@/components/ui/primitives";
-import { ReadingCard, projectImages } from "@/components/work/ReadingCard";
 import { GalleryPlate } from "@/components/work/WorkIndex";
-import { builtSites, concepts, webPath, type Prototype } from "@/lib/web-work";
+import { builtSites, concepts, webPath, siteScreen, type Prototype } from "@/lib/web-work";
 import { StudyLink } from "@/components/services/Report";
 import { hubCaseStudies } from "@/lib/case-studies";
 import {
@@ -52,7 +49,6 @@ const sections = [
   ["automation", "Automation"],
   ["research", "Research"],
 ];
-const webCredits: CitationId[] = ["c0", "c1", "c2", "c15", "c3", "c9", "c11"];
 function Heading({
   title,
   action,
@@ -76,7 +72,7 @@ function Sample({ project }: { project: Prototype }) {
     <Link href={webPath(project.slug)} className="sample-card">
       <span className="sample-photo">
         <PreviewImage
-          src={"/media/web/" + project.slug + ".jpg"}
+          src={"/media/web/lookbook-v2/" + project.slug + ".jpg"}
           alt={project.title + " website preview"}
           fill
           sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
@@ -87,9 +83,9 @@ function Sample({ project }: { project: Prototype }) {
         {[1, 2].map((i) => (
           <PreviewImage
             key={i}
-            src={"/media/web/" + project.slug + "-" + i + ".jpg"}
-            width={544}
-            height={350}
+            src={"/media/web/lookbook-v2/" + project.slug + "-" + i + ".jpg"}
+            width={1500}
+            height={988}
             alt={project.tabs[i] + " page"}
             sizes="(max-width: 700px) 35vw, (max-width: 1024px) 24vw, 232px"
           />
@@ -99,7 +95,7 @@ function Sample({ project }: { project: Prototype }) {
         <b>{project.title}</b>
         <small>Studio concept</small>
       </span>
-      <span className="open-label">Try the website</span>
+      <span className="open-label">View concept</span>
     </Link>
   );
 }
@@ -116,23 +112,13 @@ function WebsiteExamples() {
         ))}
       </div>
       <Rail title="Website examples" className="shelves web-samples">
-        {webCredits
-          .filter((id) => projectImages(id).length > 0)
-          .map((id) => (
-            <ReadingCard id={id} key={id} />
-          ))}
         {builtSites
-          .filter((s) => s.slug !== "export-brand-website")
           .map((s) => (
             <article key={s.slug}>
               <Link href={webPath(s.slug)} className="sample-card">
                 <span className="sample-photo">
                   <PreviewImage
-                    src={
-                      s.slug === "anvikshiki-journal"
-                        ? "/media/web/anvikshiki-mobile.webp"
-                        : "/media/web/studio-v1-desktop.jpg"
-                    }
+                    src={siteScreen(s.slug)}
                     alt={s.title + " website"}
                     fill
                     sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
@@ -140,24 +126,21 @@ function WebsiteExamples() {
                   />
                 </span>
                 <span className="web-extras real-build">
-                  {(s.slug === "anvikshiki-journal"
+                  {s.slug === "export-brand-website" ? (
+                    <span className="export-detail">Product catalogue &amp; trade enquiries</span>
+                  ) : (s.slug === "anvikshiki-journal"
                     ? ["anvikshiki-desktop.webp", "anvikshiki-mobile.webp"]
                     : ["studio-v1-desktop.jpg", "studio-v1-mobile.jpg"]
                   ).map((src, i) => (
-                    <PreviewImage
-                      key={src}
-                      src={"/media/web/" + src}
-                      alt={s.title + (i ? " mobile" : " desktop")}
-                      width={544}
-                      height={350}
-                      sizes="(max-width: 700px) 35vw, (max-width: 1024px) 24vw, 232px"
-                    />
+                    <PreviewImage key={src} src={"/media/web/" + src}
+                      alt={s.title + (i ? " mobile" : " desktop")} width={544} height={350}
+                      sizes="(max-width: 700px) 35vw, (max-width: 1024px) 24vw, 232px" />
                   ))}
                 </span>
                 <span className="sample-line">
                   <b>{s.title}</b>
                 </span>
-                <span className="open-label">See the build</span>
+                <span className="open-label">View website</span>
               </Link>
               {s.liveUrl && (
                 <a
@@ -178,9 +161,9 @@ function WebsiteExamples() {
       <div className="sample-actions">
         <Link
           className="studio-link"
-          href="/work/websites/export-brand-website"
+          href="/work/websites"
         >
-          Export website
+          All websites
         </Link>
         <Link
           className="studio-link"
@@ -224,12 +207,6 @@ export default function WorkPage() {
             action="$10 per image"
           />
           <RoomLibrary />
-          {projectImages("c12").length > 0 && (
-            <div className="max-w-sm">
-              <ReadingCard id="c12" />
-            </div>
-          )}
-          <ProjectNotes area="visualisation" />
         </section>
         <section id="websites" data-service="website-design-development" className="chapter">
           <Heading
@@ -238,7 +215,6 @@ export default function WorkPage() {
             action="Website pricing"
           />
           <WebsiteExamples />
-          <ProjectNotes area="websites" />
         </section>
         <section id="film" data-service="ai-video-production" className="chapter">
           <Heading
@@ -256,11 +232,7 @@ export default function WorkPage() {
                 headingLevel="h3"
               />
             ))}
-            {guestFilms.map((item) => (
-              <GuestFilm key={item.clip.src} item={item} />
-            ))}
           </Rail>
-          <ProjectNotes area="film" />
         </section>
         <section id="cad" data-service="cad-technical-production" className="chapter">
           <Heading
@@ -307,19 +279,12 @@ export default function WorkPage() {
               <ShopBoard key={slug} slug={slug} />
             ))}
           </Rail>
-          <ShopCredits />
-          {projectImages("c14").length > 0 && (
-            <div className="max-w-sm">
-              <ReadingCard id="c14" />
-            </div>
-          )}
           <Link
             className="studio-link mt-3"
             href="/services/ecommerce-development"
           >
             Explore ecommerce
           </Link>
-          <ProjectNotes area="design" />
         </section>
         <section id="data" data-service="data-analytics" className="chapter">
           <Heading
@@ -335,7 +300,6 @@ export default function WorkPage() {
               <StudyLink key={s.slug} slug={s.slug} />
             ))}
           </Rail>
-          <ProjectNotes area="data" />
         </section>
         <section id="automation" data-service="automation-workflow-systems" className="chapter">
           <Heading
@@ -380,6 +344,13 @@ export default function WorkPage() {
             action="Send a brief"
             url="/contact"
           />
+          <nav aria-label="Browse all services" className="work-services">
+            {ALL_SERVICES.map((service) => (
+              <Link key={service.slug} href={"/services/" + service.slug}>
+                {service.name}
+              </Link>
+            ))}
+          </nav>
           <a
             className="studio-button wa-prime"
             href={getServiceWhatsAppHref()}

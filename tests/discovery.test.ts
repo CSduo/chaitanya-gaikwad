@@ -29,7 +29,9 @@ test("Every public rate and evidence route matches the offer and sitemap", async
   }
   assert.equal(webProjects.length, 13);
   assert.equal(studies.length, 7);
-  for (const s of [...studies, ...webProjects]) {
+  assert(canonicals.has(SITE.url + "/work/websites"));
+  for (const project of webProjects) assert(text.includes("/work/websites#" + project.slug));
+  for (const s of studies) {
     assert([...canonicals].some((u) => u.endsWith("/" + s.slug)));
     assert(text.includes("/" + s.slug));
   }

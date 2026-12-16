@@ -8,7 +8,7 @@ export function MobileActionBar() {
   const [territory, setTerritory] = useState<"uk" | "india">("uk");
   const pathname = usePathname();
 
-  if(pathname==="/careers"||pathname==="/contact"||pathname.startsWith("/work/websites/"))return null;
+  if(pathname==="/careers"||pathname==="/contact"||pathname==="/work/websites")return null;
   // Extract service slug if currently viewing a service page
   let serviceSlug: string | undefined;
   if (pathname.startsWith("/services/")) {

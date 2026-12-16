@@ -153,12 +153,10 @@ export function WebsiteGallery({
                     />
                   </span>
                 ) : (
-                  <span className="export-scope mb-3 block">
-                    <small>Export website · Front-end development</small>
-                    <span className="display block text-3xl mt-3">
-                      From product ranges to trade enquiries.
-                    </span>
-                    <span className="studio-link">Explore the build</span>
+                  <span className="mb-3 block overflow-hidden border border-rule">
+                    <PreviewImage width={1500} height={988} src="/media/web/xiyora-v2.jpg"
+                      alt="XIYORA export website with its natural latex collection"
+                      sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px" />
                   </span>
                 )}
                 <h3>{d.title}</h3>
@@ -188,7 +186,7 @@ export function WebsiteGallery({
         <>
           <h2 className="mt-14">Independent concepts</h2>
           <p className="intro">
-            Try the prototypes. Orders and messages stay on this device.
+            Ten original designs, three screens each.
           </p>
           <noscript>
             <style>{".concept-controls{display:none}"}</style>
@@ -213,7 +211,7 @@ export function WebsiteGallery({
             {selected.length} concepts shown
           </p>
           <Rail
-            title="Interactive websites"
+            title="Website concepts"
             className="concept-grid"
             key={category}
           >
@@ -222,7 +220,7 @@ export function WebsiteGallery({
                 <Link key={d.slug} href={webPath(d.slug)}>
                   <span className="sample-photo border border-rule">
                     <PreviewImage
-                      src={"/media/web/" + d.slug + ".jpg"}
+                      src={"/media/web/lookbook-v2/" + d.slug + ".jpg"}
                       alt={d.title + " website preview"}
                       fill
                       sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
@@ -230,7 +228,7 @@ export function WebsiteGallery({
                     />
                   </span>
                   <strong>{d.title}</strong>
-                  <small>{d.sector} · Interactive concept</small>
+                  <small>{d.sector} · Studio concept</small>
                 </Link>
               );
             })}

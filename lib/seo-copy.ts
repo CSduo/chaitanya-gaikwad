@@ -101,7 +101,7 @@ export const ROUTE_SEO = {
   },
   work: {
     metaTitle: "Website, CAD, Film & Data Portfolio",
-    metaDescription: "Explore website builds, store prototypes, CAD drawings, 3D interiors, films and data studies. Inspect the work and request a quote for a similar project.",
+    metaDescription: "Explore website builds, store designs, CAD drawings, 3D interiors, films and data studies. Inspect the work and request a quote for a similar project.",
   },
   services: {
     metaTitle: "Creative, Engineering & Data Services",

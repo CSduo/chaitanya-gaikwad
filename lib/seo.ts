@@ -98,8 +98,7 @@ export const FOUNDER_ID = `${SITE.url}/company/people#founder`;
 
 /**
  * External profiles that verifiably belong to XIYÀTO. Only real third-party
- * profiles belong here, never the site's own URL. Add LinkedIn, Behance,
- * Contra or similar once the owner confirms the exact profile URLs.
+ * profiles belong here, never the site's own URL. Confirm exact profile URLs before publication.
  */
 export const ORGANIZATION_SAME_AS: string[] = ["https://www.instagram.com/xiyato.uk/"];
 
