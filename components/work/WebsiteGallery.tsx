@@ -4,6 +4,7 @@ import { PreviewImage } from "@/components/media/PreviewImage";
 import { useState } from "react";
 import { Lightbox } from "@/components/media/viewers";
 import { builtSites, webPath, concepts } from "@/lib/web-work";
+import { WebShowcasesGrid } from "@/components/work/WebShowcasesGrid";
 
 const journal = [
   {
@@ -178,6 +179,10 @@ export function WebsiteGallery({
                   </a>
                 ),
             )}
+          </div>
+          <div className="mt-10 border-t border-rule pt-8">
+            <p className="label mb-4">UI/UX &amp; website design presentations</p>
+            <WebShowcasesGrid category="website-design-development" columns={2} />
           </div>
         </>
       )}

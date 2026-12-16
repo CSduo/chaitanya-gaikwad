@@ -4,6 +4,8 @@ import { getServicePricing } from "@/lib/pricing";
 import { studies, studyUrl } from "@/lib/studies";
 import { VIDEOS, filmPath } from "@/lib/portfolio";
 import { webProjects, webPath } from "@/lib/web-work";
+import { WEB_SHOWCASES } from "@/lib/web-showcases";
+import { DESIGN_COLLECTIONS } from "@/lib/design-work";
 export const dynamic = "force-static";
 
 const link = (title: string, path: string) => "- [" + title + "](" + SITE.url + path + ")";
@@ -30,6 +32,9 @@ export function GET() {
       (p) =>
         link(p.title, webPath(p.slug)) + " " + ("tabs" in p ? "Studio concept, three screens." : p.role + "."),
     ),
+    ...WEB_SHOWCASES.map(
+      (s) => link(s.title, "/work/websites#" + s.slug) + " " + s.sector + ". " + s.summary,
+    ),
     "",
     "## Independent data studies",
     "These examples are technical demonstrations. Results describe the sample only.",
@@ -37,6 +42,11 @@ export function GET() {
     "",
     "## Films",
     ...VIDEOS.map((f) => link(f.title, filmPath(f.slug)) + " " + f.description),
+    "",
+    "## Editorial & print design",
+    ...DESIGN_COLLECTIONS.map(
+      (c) => link(c.title, "/services/graphic-design#" + c.slug) + " " + c.kind + ". " + c.summary,
+    ),
     "",
     "## Studio and enquiries",
     link("Work", "/work"),

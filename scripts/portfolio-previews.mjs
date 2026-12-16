@@ -13,12 +13,20 @@ const widths = {
   "web/lookbook-v2": [384, 768],
 };
 await mkdir(folder, { recursive: true });
+for (const base of ["web/showcases", "design"]) {
+  const slugs = await readdir(join("public/media", base)).catch(() => []);
+  for (const slug of slugs.sort()) {
+    const s = await stat(join("public/media", base, slug)).catch(() => null);
+    if (s?.isDirectory()) widths[`${base}/${slug}`] = [384, 768];
+  }
+}
 for (const group of Object.keys(widths)) {
   const names = (await readdir("public/media/" + group)).sort();
   for (const name of names) {
     if (group === "cad" && !/^(mb-plan|cl-layout|mbr-plan|tw-plan|sw-joinery-detail|va-site-concept)\.png$/.test(name)) continue;
-    if (group === "visual" && !/^collection-.*\.webp$/.test(name)) continue;
+    if (group === "visual" && !/^(collection-|berlin-|product-headphones-).*\.webp$/.test(name)) continue;
     if (group.startsWith("web") && !/\.(jpg|webp)$/.test(name)) continue;
+    if (group.startsWith("design/") && !/\.webp$/.test(name)) continue;
     const src = "/media/" + group + "/" + name;
     const data = await readFile("public" + src);
     const original = sharp(data);

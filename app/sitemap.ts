@@ -11,6 +11,8 @@ import { publishedLegalPages } from "@/lib/company";
 import { VISUALS } from "@/lib/visuals";
 import { HIRE_PATH, CAD_HIRE_PATH } from "@/lib/hire";
 import { VIDEOS, filmPath, filmSeconds } from "@/lib/portfolio";
+import { WEB_SHOWCASES, allShowcaseScreenImages } from "@/lib/web-showcases";
+import { allDesignPlateImages } from "@/lib/design-work";
 import contentDates from "@/data/content-dates.json";
 
 type ContentGroup = keyof typeof contentDates.groups;
@@ -55,8 +57,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: url("/work/websites"),
       lastModified: lastModified("/work/websites"),
-      images: [...concepts.flatMap(p => p.tabs.map((_, i) => url(screenImage(p.slug, i)))),
-        ...builtSites.map(p => url(siteScreen(p.slug)))],
+      images: [
+        ...concepts.flatMap(p => p.tabs.map((_, i) => url(screenImage(p.slug, i)))),
+        ...builtSites.map(p => url(siteScreen(p.slug))),
+        ...allShowcaseScreenImages().map(url),
+      ],
     },
     { url: url("/work"), lastModified: lastModified("/work") },
     { url: url("/services"), lastModified: lastModified("/services") },
@@ -73,7 +78,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: url(`/services/${s.slug}`),
     lastModified: lastModified("/services/[slug]"),
     // Every image in the 3D gallery: concept studies and the render portfolio.
-    ...(s.slug === "visualisation-image-production" ? { images: VISUALS.map((visual) => url(visual.src)) } : {}),
+    ...(s.slug === "visualisation-image-production"
+      ? { images: VISUALS.map((visual) => url(visual.src)) }
+      : s.slug === "graphic-design"
+        ? { images: allDesignPlateImages().map(url) }
+        : s.slug === "website-design-development" || s.slug === "ecommerce-development"
+          ? {
+              images: WEB_SHOWCASES.filter((w) => w.category === s.slug).flatMap((w) =>
+                w.screens.map((scr) => url(scr.src)),
+              ),
+            }
+          : {}),
   }));
 
   // Each specialism page is its own content group, keyed by its path.

@@ -29,13 +29,33 @@
       ]
     },
     "/work/websites": {
-      "lastModified": "2026-12-16T08:27:56.000Z",
+      "lastModified": "2026-12-16T12:37:05.000Z",
       "sources": [
         "app/work/websites",
         "lib/web-work.ts",
         "components/work/WebsiteGallery.tsx",
+        "components/work/CollaboratorShowcase.tsx",
+        "lib/collaborators.ts",
         "public/media/web/lookbook-v2",
         "lib/portfolio.ts"
+      ]
+    },
+    "/work/network": {
+      "lastModified": "2026-12-16T12:37:05.000Z",
+      "sources": [
+        "app/work/network/page.tsx",
+        "components/work/NetworkBrowser.tsx",
+        "components/work/CollaboratorShowcase.tsx",
+        "lib/collaborators.ts"
+      ]
+    },
+    "/work/network/[slug]": {
+      "lastModified": "2026-12-16T12:37:05.000Z",
+      "sources": [
+        "app/work/network/[slug]",
+        "components/work/CollaboratorShowcase.tsx",
+        "components/work/CollaboratorProjectGallery.tsx",
+        "lib/collaborators.ts"
       ]
     },
     "/": {
@@ -58,11 +78,13 @@
       ]
     },
     "/services": {
-      "lastModified": "2026-12-16T11:27:33.000Z",
+      "lastModified": "2026-12-16T12:37:05.000Z",
       "sources": [
         "app/services/page.tsx",
         "components/home/ServicePreview.tsx",
         "components/services",
+        "components/work/CollaboratorShowcase.tsx",
+        "lib/collaborators.ts",
         "lib/services.ts",
         "lib/offers.ts",
         "lib/specialisms.ts",
@@ -72,7 +94,7 @@
       ]
     },
     "/services/[slug]": {
-      "lastModified": "2026-12-16T11:27:33.000Z",
+      "lastModified": "2026-12-16T12:37:05.000Z",
       "sources": [
         "app/services/[slug]",
         "lib/automations.ts",
@@ -85,6 +107,8 @@
         "components/home/ServicePreview.tsx",
         "components/home/ServiceProof.tsx",
         "components/services",
+        "components/work/CollaboratorShowcase.tsx",
+        "lib/collaborators.ts",
         "lib/services.ts",
         "lib/offers.ts",
         "lib/specialisms.ts",
@@ -146,7 +170,7 @@
       ]
     },
     "/work": {
-      "lastModified": "2026-12-16T08:27:56.000Z",
+      "lastModified": "2026-12-16T12:37:05.000Z",
       "sources": [
         "app/work/page.tsx",
         "lib/services.ts",
@@ -156,6 +180,7 @@
         "lib/web-work.ts",
         "components/work",
         "lib/case-studies.ts",
+        "lib/collaborators.ts",
         "lib/portfolio.ts",
         "lib/visuals.ts",
         "lib/specialisms.ts",
@@ -164,7 +189,7 @@
       ]
     },
     "/work/[slug]": {
-      "lastModified": "2026-12-16T08:23:37.000Z",
+      "lastModified": "2026-12-16T12:37:05.000Z",
       "sources": [
         "app/work/[slug]",
         "components/work",

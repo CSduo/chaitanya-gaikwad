@@ -14,14 +14,11 @@ import Link from "next/link";
 import { Container, Breadcrumbs, JsonLd } from "@/components/ui/primitives";
 import { GalleryPlate } from "@/components/work/WorkIndex";
 import { builtSites, concepts, webPath, siteScreen, type Prototype } from "@/lib/web-work";
+import { WEB_SHOWCASES } from "@/lib/web-showcases";
+import { DesignGallery } from "@/components/work/DesignGallery";
 import { StudyLink } from "@/components/services/Report";
 import { hubCaseStudies } from "@/lib/case-studies";
-import {
-  allVideos,
-  allWorkbooks,
-  CAD_DRAWINGS,
-  CAD_PROJECTS,
-} from "@/lib/portfolio";
+import { allVideos, allWorkbooks, CAD_DRAWINGS, CAD_PROJECTS } from "@/lib/portfolio";
 import { FilmPlayer, filmMeta } from "@/components/work/FilmPlayer";
 import {
   pageMetadata,
@@ -158,6 +155,37 @@ function WebsiteExamples() {
         {concepts.map((c) => (
           <Sample project={c} key={c.slug} />
         ))}
+        {WEB_SHOWCASES.map((s) => (
+          <a key={s.slug} href={`/work/websites#${s.slug}`} className="sample-card">
+            <span className="sample-photo">
+              <PreviewImage
+                src={s.cover.src}
+                alt={s.cover.alt}
+                fill
+                sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
+                className="object-cover object-top"
+              />
+            </span>
+            <span className="web-extras">
+              {s.screens.slice(1, 3).map((scr) => (
+                <PreviewImage
+                  key={scr.src}
+                  src={scr.src}
+                  width={scr.width}
+                  height={scr.height}
+                  alt={scr.alt}
+                  className="object-cover object-top"
+                  sizes="(max-width: 700px) 35vw, (max-width: 1024px) 24vw, 232px"
+                />
+              ))}
+            </span>
+            <span className="sample-line">
+              <b>{s.title}</b>
+              <small>{s.sector} · {s.screens.length} screens</small>
+            </span>
+            <span className="open-label">View presentation</span>
+          </a>
+        ))}
       </Rail>
       <div className="sample-actions">
         <Link
@@ -286,6 +314,13 @@ export default function WorkPage() {
           >
             Explore ecommerce
           </Link>
+          <div className="mt-10 border-t border-rule pt-8">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+              <h3 className="display text-2xl text-ink">Editorial catalogues &amp; print collections</h3>
+              <Link className="studio-link text-xs" href="/services/graphic-design">Graphic design portfolio</Link>
+            </div>
+            <DesignGallery columns={3} />
+          </div>
         </section>
         <section id="data" data-service="data-analytics" className="chapter">
           <Heading

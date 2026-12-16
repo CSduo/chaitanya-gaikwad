@@ -47,6 +47,60 @@
       "1536": "4d806764cc8317cc.webp"
     }
   },
+  "/media/visual/berlin-interior-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "240": "410e23fe40d46da0.webp",
+      "432": "a09b9e2809985360.webp",
+      "768": "93040c9799613b82.webp",
+      "1024": "59725fdf865e9ff7.webp"
+    }
+  },
+  "/media/visual/berlin-interior-02.webp": {
+    "width": 1200,
+    "renditions": {
+      "240": "fc25d1b1d6fba6e6.webp",
+      "432": "2adab8d2c281d64a.webp",
+      "768": "7ba0586195d6e59a.webp",
+      "1024": "60a734e2811c5f88.webp"
+    }
+  },
+  "/media/visual/berlin-interior-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "240": "4071130684f87f49.webp",
+      "432": "183116b94e32901b.webp",
+      "768": "6848a7a373be771a.webp",
+      "1024": "a29036925f007eef.webp"
+    }
+  },
+  "/media/visual/berlin-interior-04.webp": {
+    "width": 1200,
+    "renditions": {
+      "240": "dcaa98fec22d256a.webp",
+      "432": "1e6042e8f30e1432.webp",
+      "768": "a694dc0130334a3f.webp",
+      "1024": "6052f72b3bde6c4a.webp"
+    }
+  },
+  "/media/visual/berlin-interior-05.webp": {
+    "width": 1200,
+    "renditions": {
+      "240": "e174343703868e1e.webp",
+      "432": "077a1fbd2fcc4c31.webp",
+      "768": "c1b72195d9b8b301.webp",
+      "1024": "9ea5500ce7ae09a6.webp"
+    }
+  },
+  "/media/visual/berlin-interior-06.webp": {
+    "width": 1600,
+    "renditions": {
+      "240": "83164f77b12c78dc.webp",
+      "432": "39614513aed6879c.webp",
+      "768": "76b7e765f5414e6b.webp",
+      "1024": "01d2a603f64a2895.webp"
+    }
+  },
   "/media/visual/collection-01-kitchen-north.webp": {
     "width": 1536,
     "renditions": {
@@ -434,6 +488,51 @@
       "1024": "544b6e60bf4e7c40.webp"
     }
   },
+  "/media/visual/product-headphones-01.webp": {
+    "width": 1200,
+    "renditions": {
+      "240": "9459ccf8e8032ab8.webp",
+      "432": "862091796fad71b5.webp",
+      "768": "62ae080a853d1558.webp",
+      "1024": "a7408584e0f635a6.webp"
+    }
+  },
+  "/media/visual/product-headphones-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "240": "b2b825ff005e333d.webp",
+      "432": "064bd7386221d7cf.webp",
+      "768": "54f6e7757f4d920c.webp",
+      "1024": "7c0b45d4015219ff.webp"
+    }
+  },
+  "/media/visual/product-headphones-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "240": "9e8217bff98de94f.webp",
+      "432": "9ff021c6e3e4d840.webp",
+      "768": "3b503f5e58753a47.webp",
+      "1024": "8518f31f504f9115.webp"
+    }
+  },
+  "/media/visual/product-headphones-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "240": "57552169f8c91543.webp",
+      "432": "4026c8d67f45f914.webp",
+      "768": "913f4b690facbf88.webp",
+      "1024": "9287d80898f5dde8.webp"
+    }
+  },
+  "/media/visual/product-headphones-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "240": "3b21e822baf011b3.webp",
+      "432": "fb3357ffd60b00c0.webp",
+      "768": "1201079becc4da4f.webp",
+      "1024": "a2751b79e18a143a.webp"
+    }
+  },
   "/media/web/anvikshiki-desktop.webp": {
     "width": 1600,
     "renditions": {
@@ -459,6 +558,13 @@
     "width": 390,
     "renditions": {
       "384": "2fda439745b6b1f0.webp"
+    }
+  },
+  "/media/web/xiyora-v2.jpg": {
+    "width": 1500,
+    "renditions": {
+      "384": "dbb265364f854d19.webp",
+      "768": "6d3eeda39133b74d.webp"
     }
   },
   "/media/web/lookbook-v2/collection-04-1.jpg": {
@@ -671,11 +777,926 @@
       "768": "b4f5c81e31baee32.webp"
     }
   },
-  "/media/web/xiyora-v2.jpg": {
-    "width": 1500,
+  "/media/web/showcases/aftertrace-fragrance/screen-01.webp": {
+    "width": 1600,
     "renditions": {
-      "384": "dbb265364f854d19.webp",
-      "768": "6d3eeda39133b74d.webp"
+      "384": "9669aa8f9c285c21.webp",
+      "768": "884f35233346ce81.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "53c751cf0ce5f1dd.webp",
+      "768": "0471a40f44e940c3.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "7dae5425d1d1605f.webp",
+      "768": "b14ef8890f7a38f6.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "d5666c7b68b20289.webp",
+      "768": "7e7adeea275dd72e.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "cae941e705d8f7fc.webp",
+      "768": "c6c27676ce694247.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-06.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "9b85d2ecada5e983.webp",
+      "768": "96f149a2a5fc54f4.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-07.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "ad4f3d4e96a2ca36.webp",
+      "768": "ef6e799987ad538d.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-08.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "114f6c068ff27a22.webp",
+      "768": "c6f84f9b874af0ce.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-09.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "c8c56c62e337a211.webp",
+      "768": "ba7ca4a456301797.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-10.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "9b2568bb18d17e87.webp",
+      "768": "ee61a66a10221b9b.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-11.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "160286af818d5dd5.webp",
+      "768": "55cdfa8bf9946dc8.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-12.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "6db453095bc2f5f7.webp",
+      "768": "0f585a251af46eff.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-13.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "aed92d2f96b7784f.webp",
+      "768": "d2f7af83015756ac.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-14.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "2661fc1c8c0049ea.webp",
+      "768": "1495afef5ce92357.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-15.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "6b9621a69569ce63.webp",
+      "768": "4806ea22d6326f02.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-16.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "ed462748be89d150.webp",
+      "768": "d6cb5a6422437e0b.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-17.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "937a9f8f498e07a9.webp",
+      "768": "fa6445fe306ecedd.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-18.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "530bb1a565f4bb05.webp",
+      "768": "0589a66bfef082bb.webp"
+    }
+  },
+  "/media/web/showcases/aftertrace-fragrance/screen-19.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "344bd65652a31fae.webp",
+      "768": "62655a3a64db4f26.webp"
+    }
+  },
+  "/media/web/showcases/antique-exhibition/screen-01.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "b1a79fe7d2657565.webp",
+      "768": "c723db073422e97f.webp"
+    }
+  },
+  "/media/web/showcases/concierge-services/screen-01.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "dad7be6f847bba30.webp",
+      "768": "8419a3fc16dd690a.webp"
+    }
+  },
+  "/media/web/showcases/concierge-services/screen-02.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "e115241c9a70af03.webp",
+      "768": "473bd0c0bd73069d.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "9883a433e70e582f.webp",
+      "768": "2a6867778b1b01ce.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "dabe7ba1a869cefe.webp",
+      "768": "addd7e0b27b6f81f.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "e2654ae981a4a24f.webp",
+      "768": "ce2e4f8a1496f110.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "add51019388caae8.webp",
+      "768": "2ef42a69882c7d98.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "72d5879ca042abc5.webp",
+      "768": "3c367b7c183b897f.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-06.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "21183128fd83df28.webp",
+      "768": "b3cde5001b257613.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-07.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "2a0277c6076ba0d8.webp",
+      "768": "2456f1c245c03e82.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-08.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "e531d7b07540cd45.webp",
+      "768": "471b9564cfe107a0.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-09.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "5a8f12f62fbc9dfb.webp",
+      "768": "c8c5b88ce10f6fac.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-10.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "55f3527892ce4b3f.webp",
+      "768": "5bdff556073485ba.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-11.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "7dc4286983e06dd5.webp",
+      "768": "b3d090ac7309d52c.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-12.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "e8e8c204e6a6bc4d.webp",
+      "768": "f216dcf1eb987792.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-13.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "a41f88730bccc863.webp",
+      "768": "87af7d80d483e330.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-14.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "9bc5d9b0455fd469.webp",
+      "768": "9f10f1e4094ca2ec.webp"
+    }
+  },
+  "/media/web/showcases/coral-studio/screen-15.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "599c9f050a1c798a.webp",
+      "768": "c00a51eda516c9b1.webp"
+    }
+  },
+  "/media/web/showcases/flux-fintech-saas/screen-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "421e683a8f94da36.webp",
+      "768": "795cca7e1189aa0d.webp"
+    }
+  },
+  "/media/web/showcases/flux-fintech-saas/screen-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "8391b9f03ca7a97e.webp",
+      "768": "0b9f99bb5da5d2ca.webp"
+    }
+  },
+  "/media/web/showcases/flux-fintech-saas/screen-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "bd4ff2e3f069cce9.webp",
+      "768": "437bea13e896123f.webp"
+    }
+  },
+  "/media/web/showcases/flux-fintech-saas/screen-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "62fdba19409c14f0.webp",
+      "768": "fbd7710181d0eb87.webp"
+    }
+  },
+  "/media/web/showcases/flux-fintech-saas/screen-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "a00d1610c70f6097.webp",
+      "768": "6243e192f32d18b9.webp"
+    }
+  },
+  "/media/web/showcases/flux-fintech-saas/screen-06.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "415db1e1375078e4.webp",
+      "768": "e807d45f1dcd3d08.webp"
+    }
+  },
+  "/media/web/showcases/flux-fintech-saas/screen-07.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "f40095206a6f14ee.webp",
+      "768": "90db45bdafa9f373.webp"
+    }
+  },
+  "/media/web/showcases/flux-fintech-saas/screen-08.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "4bba41715d8aedea.webp",
+      "768": "d8cb7f1bc9c7e9cd.webp"
+    }
+  },
+  "/media/web/showcases/furnigo-store/screen-01.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "66528291322a78b4.webp",
+      "768": "1f61c6e8d436237e.webp"
+    }
+  },
+  "/media/web/showcases/furnigo-store/screen-02.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "888834434e761e82.webp",
+      "768": "7d101afd652efa11.webp"
+    }
+  },
+  "/media/web/showcases/furnigo-store/screen-03.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "3aee81da2c8dbe70.webp",
+      "768": "832bbaaa790ba926.webp"
+    }
+  },
+  "/media/web/showcases/furnigo-store/screen-04.webp": {
+    "width": 720,
+    "renditions": {
+      "384": "e75d3930b4f3af4b.webp"
+    }
+  },
+  "/media/web/showcases/furnigo-store/screen-05.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "1473dd2982763191.webp",
+      "768": "7ccbf715932952d9.webp"
+    }
+  },
+  "/media/web/showcases/furnigo-store/screen-06.webp": {
+    "width": 720,
+    "renditions": {
+      "384": "735ad0250e8fe1bf.webp"
+    }
+  },
+  "/media/web/showcases/furnigo-store/screen-07.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "93a39b34a79e3c38.webp",
+      "768": "2c692334933de73d.webp"
+    }
+  },
+  "/media/web/showcases/horizon-interiors/screen-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "6a2822458c0c29fb.webp",
+      "768": "565dd80b2490ef31.webp"
+    }
+  },
+  "/media/web/showcases/horizon-interiors/screen-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "b855cc1c89655a03.webp",
+      "768": "aaecb03a170b4eab.webp"
+    }
+  },
+  "/media/web/showcases/horizon-interiors/screen-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "5a5308e4591e9da9.webp",
+      "768": "f002f71c54bd9376.webp"
+    }
+  },
+  "/media/web/showcases/horizon-interiors/screen-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "5d95ee2084563ca5.webp",
+      "768": "847f2651934dc556.webp"
+    }
+  },
+  "/media/web/showcases/horizon-interiors/screen-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "645f35a4f14f35f2.webp",
+      "768": "2a174f4709f42997.webp"
+    }
+  },
+  "/media/web/showcases/horizon-interiors/screen-06.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "44966a2351b94f72.webp",
+      "768": "d7f19bb22ddd0059.webp"
+    }
+  },
+  "/media/web/showcases/horizon-interiors/screen-07.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "031a0c80a2d96262.webp",
+      "768": "72d9d1899832e478.webp"
+    }
+  },
+  "/media/web/showcases/horizon-interiors/screen-08.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "6d7ed22a57562b27.webp",
+      "768": "4bb7a2af78c4df7a.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "f3aa52500b07d04d.webp",
+      "768": "9ebfa22ddd871721.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "a3f51f28fffa0f7b.webp",
+      "768": "f7440742338250e7.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "37a3b19c262e021b.webp",
+      "768": "3bff8c847538717a.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-04.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "584c68e42109626a.webp",
+      "768": "9c27bf81ced7167d.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "52b7ecb9a632f58c.webp",
+      "768": "cf0c8cc5c828344a.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-06.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "96b21c33c4178774.webp",
+      "768": "9564ce3046effb4c.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-07.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "3b8fc4dfc2c80cf2.webp",
+      "768": "526ae2f066ab3eda.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-08.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "705ca8c33921eb09.webp",
+      "768": "764991eb5c6f8bf0.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-09.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "f4e8ed2af1aaf630.webp",
+      "768": "441f4184de0f5ab1.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-10.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "a07d67da0d723d39.webp",
+      "768": "567e75fda60bbd1e.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-11.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "6e94dfd5b89bb492.webp",
+      "768": "4f7a8f9e59d7547c.webp"
+    }
+  },
+  "/media/web/showcases/la-forme-furniture/screen-12.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "7d1a4f09694347c8.webp",
+      "768": "c3c656377b3f4853.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "710f3819a918cf82.webp",
+      "768": "118a49555c635364.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "bacfcc949d8bd913.webp",
+      "768": "5e58d9ba096b8d81.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "358c1cb72630a782.webp",
+      "768": "aa2927c9e92e5129.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "8f02502b2f922d52.webp",
+      "768": "23f514e3ea8c5e7d.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "aa611e93221b8fa7.webp",
+      "768": "c2966b68504ed19a.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-06.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "394439051fa8ca4a.webp",
+      "768": "b774a64137d02261.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-07.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "8ec618a8d1d57176.webp",
+      "768": "20359f2c52d3f934.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-08.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "d6c2bc18d1afd888.webp",
+      "768": "e8da5b1f5b5a8341.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-09.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "c1b6ffd39f83eb4c.webp",
+      "768": "247eccd96fbc11bb.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-10.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "31f6cd721a0f35fc.webp",
+      "768": "12dda8f276ae0a99.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-11.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "9ee8f0eb130f00b7.webp",
+      "768": "f4da95c385bb717b.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-12.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "0dd413b092e59b52.webp",
+      "768": "ecfe6d63c764a8c5.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-13.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "083c72bab60e3b8c.webp",
+      "768": "bda9a148574709e5.webp"
+    }
+  },
+  "/media/web/showcases/lessence-perfumery/screen-14.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "5424f312c9529e47.webp",
+      "768": "5b2b20f4b66203f1.webp"
+    }
+  },
+  "/media/web/showcases/noma-interiors/screen-01.webp": {
+    "width": 808,
+    "renditions": {
+      "384": "9b79a16f246a3bfb.webp",
+      "768": "10e5eb4c3cf70a31.webp"
+    }
+  },
+  "/media/web/showcases/noma-interiors/screen-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "f149526bf5588725.webp",
+      "768": "42261d884a0f69f1.webp"
+    }
+  },
+  "/media/web/showcases/noma-interiors/screen-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "601c510d588a8135.webp",
+      "768": "513274fc0ab41146.webp"
+    }
+  },
+  "/media/web/showcases/noma-interiors/screen-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "7c8976a6a6b42c83.webp",
+      "768": "7f6997a792ea3a8a.webp"
+    }
+  },
+  "/media/web/showcases/noma-interiors/screen-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "5a1058845125292e.webp",
+      "768": "cb8a2142ab956cc6.webp"
+    }
+  },
+  "/media/web/showcases/noma-interiors/screen-06.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "fff2dec0272b7262.webp",
+      "768": "3ee4591183e2af43.webp"
+    }
+  },
+  "/media/web/showcases/noma-interiors/screen-07.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "65cb0c0e14d53275.webp",
+      "768": "3e27956afc6e119c.webp"
+    }
+  },
+  "/media/design/fashion-editorial-book/plate-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "885663d5dc34a935.webp",
+      "768": "170406a41618a568.webp"
+    }
+  },
+  "/media/design/fashion-editorial-book/plate-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "dd44601434e8d735.webp",
+      "768": "1f764b08b382b0f8.webp"
+    }
+  },
+  "/media/design/fashion-editorial-book/plate-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "745ac956d02c830c.webp",
+      "768": "061b36524fbac36d.webp"
+    }
+  },
+  "/media/design/freight-magazine-issue-04/plate-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "aebbe66f7170ebf2.webp",
+      "768": "0b4e27c5860d5608.webp"
+    }
+  },
+  "/media/design/freight-magazine-issue-04/plate-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "0fcddc74bac86b2e.webp",
+      "768": "653defb39339443c.webp"
+    }
+  },
+  "/media/design/freight-magazine-issue-04/plate-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "561afd57823d0c1f.webp",
+      "768": "e32c557a85aa594e.webp"
+    }
+  },
+  "/media/design/freight-magazine-issue-04/plate-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "f1e1338c20bb198b.webp",
+      "768": "d70849c9c41eb79c.webp"
+    }
+  },
+  "/media/design/heritage-hardcover-book/plate-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "bc8811516c86f624.webp",
+      "768": "ef69f0172eb05fa0.webp"
+    }
+  },
+  "/media/design/heritage-hardcover-book/plate-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "a32ee3f521544f8f.webp",
+      "768": "b8b7e987864c93d4.webp"
+    }
+  },
+  "/media/design/heritage-hardcover-book/plate-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "e5305837fc36b14e.webp",
+      "768": "bfe723a6765340ce.webp"
+    }
+  },
+  "/media/design/heritage-hardcover-book/plate-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "2687e2b768ba54cb.webp",
+      "768": "98e1c3f5500df90b.webp"
+    }
+  },
+  "/media/design/heritage-hardcover-book/plate-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "cc117dc7a4a48222.webp",
+      "768": "20ebbb9069e344e8.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "78899232383a4f6f.webp",
+      "768": "f70ceff8f03bb890.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "3d6b35165d08cf7a.webp",
+      "768": "97a119ae7b40810a.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "cc8195165a3c628d.webp",
+      "768": "952941bae7cfeee2.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "a7c2dc4464609d37.webp",
+      "768": "7927776d58b2c2bf.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-05.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "dc516532afc737bc.webp",
+      "768": "7e7337941269906f.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-06.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "99bc5f81889d5a4f.webp",
+      "768": "aea371d2b92021ad.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-07.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "78f0b04787dcf380.webp",
+      "768": "1ba057d5fd10afc1.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-08.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "30a798dc96b01b58.webp",
+      "768": "d3567d5dec25dc3d.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-09.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "042b12ddb545261c.webp",
+      "768": "dbd7dea9103acaa6.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-10.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "12aeac59770b0855.webp",
+      "768": "9b416ba1c087319e.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-11.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "eafc52466bfe9c13.webp",
+      "768": "b0954dd4e3080fac.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-12.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "dee87b6dad4ae727.webp",
+      "768": "2284e9a245137061.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-13.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "fd9213f72c8f6896.webp",
+      "768": "785d0d91c795d726.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-14.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "bc5b042db7a39e73.webp",
+      "768": "46f9de1f9eb16153.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-15.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "83c7069fcce6954e.webp",
+      "768": "727f999b60e45618.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-16.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "dab7377da49ebbbd.webp",
+      "768": "f5d0f0926fc62eba.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-17.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "ea8afceb7acc229e.webp",
+      "768": "68c44c05b7147823.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-18.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "a3a29253174dbc2e.webp",
+      "768": "8d40a0fa3e4998b3.webp"
+    }
+  },
+  "/media/design/marine-art-catalogue/plate-19.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "0c682fec9b6d38b0.webp",
+      "768": "103ca3485957b20d.webp"
+    }
+  },
+  "/media/design/typographic-poster-series/plate-01.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "6d542725e4ff886e.webp",
+      "768": "940a4e68b95ca218.webp"
+    }
+  },
+  "/media/design/typographic-poster-series/plate-02.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "1d37db0cb405dafa.webp",
+      "768": "18dc496e6deb8a95.webp"
+    }
+  },
+  "/media/design/typographic-poster-series/plate-03.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "c6894315b1e5cf31.webp",
+      "768": "fcde019efc3d48cc.webp"
+    }
+  },
+  "/media/design/typographic-poster-series/plate-04.webp": {
+    "width": 1280,
+    "renditions": {
+      "384": "d179d29bb0a49116.webp",
+      "768": "5d99d235c748b66d.webp"
+    }
+  },
+  "/media/design/venice-art-catalogue/plate-01.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "0cc1fa999f92cd88.webp",
+      "768": "1888ea12bc27a5d9.webp"
+    }
+  },
+  "/media/design/venice-art-catalogue/plate-02.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "b5b0d3c791b1f9d3.webp",
+      "768": "672bd50fe76c1a04.webp"
+    }
+  },
+  "/media/design/venice-art-catalogue/plate-03.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "0bdc5914f9738b02.webp",
+      "768": "909167d2e9450091.webp"
+    }
+  },
+  "/media/design/venice-art-catalogue/plate-04.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "a8f5b2102eb5ff05.webp",
+      "768": "b3e16427267237cf.webp"
     }
   }
 }

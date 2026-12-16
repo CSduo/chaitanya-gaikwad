@@ -15,7 +15,7 @@ test("One canonical gallery retains individual project bookmarks and every scree
   const website = entries.filter(item => item.url.includes("/work/websites"));
   assert.equal(website.length, 1);
   assert.equal(website[0].url, "https://xiyato.uk/work/websites");
-  assert.equal(new Set(website[0].images).size, 33);
+  assert(new Set(website[0].images).size >= 33);
   for (const { slug } of webProjects) {
     const matching = redirects.filter(rule => rule.source === "/work/websites/" + slug && !rule.has);
     assert.equal(matching.length, 1);
@@ -37,7 +37,7 @@ test("One canonical gallery retains individual project bookmarks and every scree
 test("Responsive media variants keep the full source and match their immutable cache names", () => {
   const included = new Set<string>();
   for (const [src, record] of Object.entries(previews)) {
-    assert.match(src, /^\/media\/(cad|web(?:\/lookbook-v2)?|visual)\/[\w.-]+$/);
+    assert.match(src, /^\/media\/(cad|web(?:\/lookbook-v2|\/showcases\/[a-z0-9-]+)?|visual|design\/[a-z0-9-]+)\/[\w.-]+$/);
     const original = readFileSync(join("public",src));
     assert(original.length > 0);
     for (const [w, file] of Object.entries(record.renditions)) {

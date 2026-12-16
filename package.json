@@ -16,7 +16,7 @@
     "test:career": "tsx tests/career-and-enquiry-flows.test.mjs",
     "test:bing": "tsx tests/bing-search-infrastructure.test.mjs",
     "submit:indexnow": "tsx scripts/submit-indexnow.ts",
-    "test:seo": "tsx tests/portfolio-quality.test.ts && tsx tests/discovery.test.ts && tsx tests/workflow-samples.test.ts && tsx tests/seo-automation.test.mjs && tsx tests/information-architecture.test.mjs && tsx tests/visualisation-content.test.mjs",
+    "test:seo": "tsx tests/portfolio-quality.test.ts && tsx tests/discovery.test.ts && tsx tests/workflow-samples.test.ts && tsx tests/seo-automation.test.mjs && tsx tests/information-architecture.test.mjs && tsx tests/visualisation-content.test.mjs && tsx tests/portfolio-expansion.test.ts",
     "seo:audit": "tsx scripts/seo-audit.ts",
     "seo:audit:live": "tsx scripts/seo-audit.ts --live",
     "submit:google": "tsx scripts/submit-google-sitemap.ts",

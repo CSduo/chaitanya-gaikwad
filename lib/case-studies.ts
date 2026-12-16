@@ -34,12 +34,12 @@ export const WORK_CATEGORIES: { slug: WorkCategory; label: string; blurb: string
   {
     slug: "visualisation",
     label: "Visualisation",
-    blurb: "Forty-one published images across interiors, product and furniture, retail, workspace, hospitality and architectural subjects.",
+    blurb: "Fifty-two published renders across interiors, product CGI and furniture, retail, workspace, hospitality and architectural subjects.",
   },
   {
     slug: "video",
     label: "Video",
-    blurb: "Seven short films across furniture, interiors and hospitality, including a studio concept.",
+    blurb: "Thirteen short films across furniture campaigns, 3D product CGI, interior transformations and interactive web motion reels.",
   },
   {
     slug: "automation",

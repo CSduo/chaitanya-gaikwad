@@ -122,7 +122,7 @@ test("visualization collection leads with kitchens and artwork while retaining t
   const concepts = VISUALS.filter((item) => item.collection === "studio-concepts");
   const archive = VISUALS.filter((item) => !item.collection);
   assert.equal(concepts.length, 43);
-  assert.equal(archive.length, 41);
+  assert.equal(archive.length, 52);
   assert.deepEqual(VISUALS.slice(0, concepts.length), concepts);
   assert.ok(VISUALS[0].src.includes("kitchen"));
   assert.ok(featuredVisuals(8).some((item) => item.group === "artwork"));

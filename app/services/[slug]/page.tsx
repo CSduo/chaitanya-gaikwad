@@ -9,6 +9,8 @@ import { StudyLink } from "@/components/services/Report";
 import { ServiceProof } from "@/components/home/ServiceProof";
 import { WebsiteGallery, WebViewer } from "@/components/work/WebsiteGallery";
 import { HireLinks } from "@/components/services/HireLinks";
+import { DesignGallery } from "@/components/work/DesignGallery";
+import { WebShowcasesGrid } from "@/components/work/WebShowcasesGrid";
 import { RelatedWork } from "@/components/work/cards";
 import { caseStudiesForService } from "@/lib/case-studies";
 import { offerDetails, type OfferSlug } from "@/lib/offers";
@@ -202,6 +204,19 @@ export default async function ServicePage({ params }: Props) {
               ? "Digital artwork, type and catalogue layout."
               : "Choose a category and presentation, then add or remove an item. No payment is taken."}
           </p>
+          <div className="mt-10 border-t border-rule pt-8">
+            {graphic ? (
+              <>
+                <h3 className="display mb-5 text-2xl text-ink">Editorial catalogues, books &amp; print collections</h3>
+                <DesignGallery columns={3} />
+              </>
+            ) : (
+              <>
+                <h3 className="display mb-5 text-2xl text-ink">Ecommerce storefront builds</h3>
+                <WebShowcasesGrid category="ecommerce-development" columns={2} />
+              </>
+            )}
+          </div>
           <Link
             className="studio-link"
             href={store ? "/services/graphic-design" : "/services/ecommerce-development"}

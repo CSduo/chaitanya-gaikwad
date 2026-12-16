@@ -6,6 +6,8 @@ import Image from "next/image";
 import { Container } from "@/components/ui/primitives";
 import { ImageGrid, VideoGallery, type LightboxItem } from "@/components/media/viewers";
 import { allVideos, allWebsites } from "@/lib/portfolio";
+import { WEB_SHOWCASES } from "@/lib/web-showcases";
+import { PreviewImage } from "@/components/media/PreviewImage";
 import { VISUALS, featuredVisuals, activeVisualGroups, type VisualGroup } from "@/lib/visuals";
 import type { Service } from "@/lib/services";
 import { getServicePricing } from "@/lib/pricing";
@@ -331,7 +333,34 @@ export function WebsiteSection({ service }: { service: Service }) {
             </a>
           ))}
         </div>
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {WEB_SHOWCASES.slice(0, 6).map((s) => (
+            <Link key={s.slug} href={`/work/websites#${s.slug}`} className="group flex min-w-0 flex-col overflow-hidden border border-rule bg-white transition-colors hover:border-ink/40">
+              <span className="relative aspect-[16/10] w-full overflow-hidden border-b border-rule bg-neutral-950">
+                <PreviewImage
+                  src={s.cover.src}
+                  alt={s.cover.alt}
+                  fill
+                  sizes="(min-width: 1024px) 220px, 44vw"
+                  className="object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+                />
+              </span>
+              <span className="p-2.5 sm:p-3">
+                <span className="block truncate font-mono text-[9px] uppercase tracking-[0.06em] text-ink-muted">{s.sector}</span>
+                <span className="mt-1 block truncate text-xs font-medium text-ink group-hover:underline">{s.title}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
+      <Link
+        href="/work/websites"
+        className="group mt-1 inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-ink transition-colors hover:text-accent"
+      >
+        <span className="underline decoration-rule-strong underline-offset-4">
+          Explore all 23 website showcases
+        </span>
+      </Link>
     </Chapter>
   );
 }

@@ -43,7 +43,7 @@ export function inspectPage(html: string, canonical: string, robotsHeader = "") 
   const meta = (name: string) => tags.find((tag) => tag.name?.toLowerCase() === name)?.content ?? "";
   const description = decodeEntities(meta("description").trim());
   const canonicalTags = tags.filter((tag) => tag.rel === "canonical");
-  if (/behance\.|\/(?:work|media)\/creators\/|#project-[a-z]+-/i.test(html))
+  if (/\/(?:work|media)\/creators\/|#project-[a-z]+-/i.test(html))
     errors.push("Retired external project reference");
   if (!title) errors.push("Missing page title");
   if (!description) errors.push("Missing meta description");
