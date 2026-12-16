@@ -21,8 +21,8 @@ if (!process.env.XIYATO_TSX_RUNNER && !process.execArgv.some((a) => a.includes("
 const { POST: indexNowPost } = await import("../app/api/indexnow/route");
 const { GET: keyRouteGet } = await import("../app/[key]/route");
 const { default: robots } = await import("../app/robots");
-const { default: sitemap } = await import("../app/sitemap");
-const { chunkUrls, discoverCanonicalUrls, submitBatch } = await import("../scripts/submit-indexnow");
+await import("../app/sitemap");
+const { chunkUrls } = await import("../scripts/submit-indexnow");
 
 console.log("\n================================================================");
 console.log("XIYÀTO ADVERSARIAL EMPIRICAL STRESS TEST SUITE (INFRASTRUCTURE)");

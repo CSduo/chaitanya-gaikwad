@@ -7,16 +7,14 @@ import { describe, it, expect, beforeEach, registry } from "./harness/test-frame
 import {
   DISCIPLINE_THEMES,
   getDisciplineTheme,
-  HAPTIC_PATTERNS,
   triggerHaptic,
   CapabilitiesCarouselModel,
   LeadIntelligencePanelModel,
   CadDraftingRailStageModel,
   CadInspectionModalModel,
   HomepageAssemblyModel,
-  SAMPLE_REGION_RECORDS,
 } from "./harness/component-models.mjs";
-import { globalHaptics, globalMotion, globalViewport, globalCLS } from "./harness/dom-simulator.mjs";
+import { globalHaptics, globalMotion, globalViewport } from "./harness/dom-simulator.mjs";
 import { HOME_CHAPTERS as SERVICES } from "../../lib/services.ts";
 import { CAD_DRAWINGS, CAD_PROJECTS, WORKBOOKS } from "../../lib/portfolio.ts";
 

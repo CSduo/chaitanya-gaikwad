@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { validateEnquiry, formatEnquiry, DISCIPLINE_OPTIONS, SERVICE_OPTIONS } from '../lib/enquiry.ts';
+import { validateEnquiry, DISCIPLINE_OPTIONS, SERVICE_OPTIONS } from '../lib/enquiry.ts';
 import { CONTACT_CHANNELS, publishedChannels } from '../lib/site.ts';
 
 console.log('\n================================================================');

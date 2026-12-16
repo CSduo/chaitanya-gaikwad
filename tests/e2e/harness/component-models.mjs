@@ -149,7 +149,7 @@ export function triggerHaptic(type = "light", haptics = globalHaptics, motion = 
   const pattern = HAPTIC_PATTERNS[type] ?? type;
   try {
     return haptics.vibrate(pattern);
-  } catch (_err) {
+  } catch {
     return false; // Graceful non-throwing fallback
   }
 }

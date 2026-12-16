@@ -23,8 +23,7 @@ a[href^="https://wa.me/"]:before,
 a[href^="https://api.whatsapp.com/"]:before {
   content: "";
   display: block;
-  background: #fff url(/brand/whatsapp-black.svg) center / 83% 83% no-repeat;
-  border-radius: 50%;
+  background: transparent url(/brand/whatsapp-outline.svg) center / contain no-repeat;
   width: 20px;
   height: 20px;
   flex: none;

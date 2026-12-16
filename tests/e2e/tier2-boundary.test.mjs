@@ -35,7 +35,7 @@ describe("Tier 2 — Feature 1: Thematic Tokens Boundary & Corner Cases", () => 
   });
 
   it("T2.1.3: All theme class definitions contain valid non-empty CSS strings", () => {
-    for (const [key, theme] of Object.entries(DISCIPLINE_THEMES)) {
+    for (const theme of Object.values(DISCIPLINE_THEMES)) {
       expect(typeof theme.classes.sectionWrapper).toBe("string");
       expect(theme.classes.sectionWrapper.length).toBeGreaterThan(5);
       expect(theme.classes.sectionWrapper).not.toContain("undefined");

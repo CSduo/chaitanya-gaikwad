@@ -11,11 +11,9 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { performance } from "node:perf_hooks";
 
 // Dynamically import TypeScript modules using strip-types runtime
 import {
-  DISCIPLINE_THEMES,
   DISCIPLINE_THEMES_BY_SERVICE,
   normalizeDisciplineSlug,
   getDisciplineTheme,
@@ -26,10 +24,6 @@ import {
 import {
   HAPTIC_PATTERNS,
   TACTILE_CLASSES,
-  TACTILE_TOUCH,
-  TACTILE_BUTTON,
-  TACTILE_CARD,
-  TACTILE_TAB,
   isHapticsSupported,
   isReducedMotionPreferred,
   triggerHaptic,
@@ -85,14 +79,6 @@ const EXPECTED_SHORT_SLUGS = [
   "automation",
 ];
 
-const EXPECTED_SERVICE_SLUGS = [
-  "cad-technical-production",
-  "growth-marketing-b2b",
-  "visualisation-image-production",
-  "video-ai-film-editing",
-  "website-design-development",
-  "automation-workflow-systems",
-];
 
 // 1.1 Test all primary short slugs
 for (const slug of EXPECTED_SHORT_SLUGS) {

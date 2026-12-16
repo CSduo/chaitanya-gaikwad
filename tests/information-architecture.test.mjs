@@ -20,7 +20,6 @@ import { CONTENT_SOURCES } from "../scripts/generate-content-dates.mjs";
 import { collectionPageSchema } from "../lib/seo.ts";
 import { ROUTE_SEO } from "../lib/seo-copy.ts";
 import { HOME_COPY } from "../lib/home-copy.ts";
-import { getCaseStudy } from "../lib/case-studies.ts";
 
 // Default exports of CommonJS-compiled TypeScript arrive wrapped when imported from .mjs.
 const unwrap = (mod) => (typeof mod.default === "object" && mod.default?.default !== undefined ? mod.default.default : mod.default);

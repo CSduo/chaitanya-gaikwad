@@ -126,7 +126,6 @@ export class LayoutShiftTracker {
   }
 
   recordShift(elementId, previousBounds, newBounds) {
-    const area = previousBounds.width * previousBounds.height;
     const deltaY = Math.abs(newBounds.top - previousBounds.top);
     const deltaX = Math.abs(newBounds.left - previousBounds.left);
     const impactFraction = (deltaY + deltaX) / 1000;

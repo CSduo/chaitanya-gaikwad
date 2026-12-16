@@ -10,7 +10,6 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   DISCIPLINE_THEMES,
-  DISCIPLINE_THEMES_BY_SERVICE,
   normalizeDisciplineSlug,
   getDisciplineTheme,
   getDisciplineThemeByServiceSlug,
@@ -179,7 +178,7 @@ for (const input of adversarialInputs) {
   try {
     const slug = normalizeDisciplineSlug(input.val);
     const theme = getDisciplineTheme(input.val);
-    const serviceTheme = getDisciplineThemeByServiceSlug(input.val);
+    getDisciplineThemeByServiceSlug(input.val);
     const classes = getThemeClasses(input.val);
 
     // Validate returned token structure

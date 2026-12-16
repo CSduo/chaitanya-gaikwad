@@ -8,8 +8,6 @@
 import { describe, it, expect, beforeEach, registry } from "./harness/test-framework.mjs";
 import {
   DISCIPLINE_THEMES,
-  getDisciplineTheme,
-  triggerHaptic,
   CapabilitiesCarouselModel,
   LeadIntelligencePanelModel,
   CadDraftingRailStageModel,

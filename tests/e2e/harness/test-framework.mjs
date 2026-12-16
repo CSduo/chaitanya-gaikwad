@@ -318,7 +318,6 @@ class TestSuiteRegistry {
     for (const test of suite.tests) {
       reporter.onTestStart(test.name);
       const startTime = performance.now();
-      let error = null;
 
       try {
         for (const be of suite.beforeEachFns) {
@@ -387,7 +386,7 @@ export const defaultReporter = {
   onSuiteStart(name) {
     console.log(`\n${colors.bold}${colors.blue}▶ Suite: ${name}${colors.reset}`);
   },
-  onTestStart(_name) {},
+  onTestStart() {},
   onTestPass(name, duration) {
     console.log(`  ${colors.green}✔${colors.reset} ${name} ${colors.dim}(${duration}ms)${colors.reset}`);
   },
