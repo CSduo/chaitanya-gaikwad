@@ -66,6 +66,7 @@ export const CONTENT_SOURCES = {
   ],
   "/services/[slug]": [
     "app/services/[slug]",
+    "lib/game-models.ts", "public/media/game-models",
     "lib/automations.ts", "components/work/AutomationShelf.tsx", "components/services/Studio.tsx",
     "lib/studies.ts","data/proof","lib/web-work.ts","lib/web-showcases.ts","lib/design-work.ts","components/work/WebsiteGallery.tsx","components/work/WebShowcasesGrid.tsx","components/work/DesignGallery.tsx",
     "components/home/ServicePreview.tsx",

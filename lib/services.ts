@@ -40,6 +40,7 @@ const sequence: OfferSlug[] = [
   "automation-workflow-systems",
   "graphic-design",
   "ecommerce-development",
+  "3d-modeling-for-games",
   "data-analytics",
   "data-processing",
   "data-engineering",
@@ -66,6 +67,7 @@ const examples: Partial<Record<OfferSlug, string>> = {
   "b2b-lead-generation": "laminate-events-in-india",
   "graphic-design": "edition-03",
   "ecommerce-development": "collection-04",
+  "3d-modeling-for-games": "nullstrike",
 };
 const reviewedEvidence = new Set([
   ...Object.values(examples),

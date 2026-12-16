@@ -22,6 +22,28 @@ export const offerDetails = {
     action: "Get a website quote",
     prompt: "Which pages, domain, CMS or store features do you need?",
   },
+  "3d-modeling-for-games": {
+    title: "3D Modeling for Games",
+    heading: "3D Modeling for Games",
+    summary:
+      "We build props, vehicles and scenery in Blender to match your art style and triangle budget.",
+    scope: [
+      "Editable Blender files with named parts and pivots set for placement",
+      "UV layouts, materials and texture maps at the agreed resolution",
+      "FBX or GLB exports with triangle counts and import notes",
+    ],
+    input:
+      "Share a reference image, asset list and target engine. Include the platform, camera distance, scale and any limits on triangles or texture size.",
+    check:
+      "We review the silhouette at gameplay distance, inspect the mesh and UVs, then reimport the export to check scale, normals and materials.",
+    limit:
+      "We quote by asset count, detail and texture work. Tell us if you need collision meshes, extra levels of detail or testing in your engine.",
+    question: "Can we try one prop before commissioning a set?",
+    answer:
+      "Yes. Start with one representative prop. Review it in your scene, then use the approved proportions, materials and export settings for the rest of the set.",
+    action: "Get a quote",
+    prompt: "Which assets do you need? Include your game engine, platform, art style and target triangle count.",
+  },
   "graphic-design": {
     title: "Graphic design & product campaigns",
     heading: "One collection, from catalogue to campaign.",

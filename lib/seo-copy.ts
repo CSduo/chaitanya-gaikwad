@@ -17,6 +17,13 @@ export type RouteSeo = {
 };
 
 export const SERVICE_SEO: Record<string, RouteSeo> = {
+  "3d-modeling-for-games": {
+    metaTitle: "3D Modeling for Games in Blender | XIYÀTO",
+    metaDescription: "Explore Blender game props and vehicles, compare wireframes and levels of detail, and request a quote for custom 3D models in FBX or GLB.",
+    searchIntent: "Who can model game props and vehicles in Blender to a specific triangle budget?",
+    primaryKeywords: ["3D modeling for games", "Blender game assets"],
+    secondaryKeywords: ["game prop modeling", "vehicle modeling", "low poly modeling"],
+  },
   "cad-technical-production": {
     metaTitle: "CAD Drafting Services for Architecture & Interiors | XIYÀTO",
     metaDescription: "CAD drafting for architects and fit-out teams. Send marked PDFs or sketches and receive editable DWG files and plotted sheets for approval.",

@@ -205,6 +205,7 @@ function organizationNode() {
     },
     knowsAbout: [
       "3D architectural visualisation and rendering",
+      "3D modeling for games in Blender",
       "Interior and product rendering",
       "Interior visualisation for designers and architects",
       "Furniture and product CGI",
@@ -323,7 +324,9 @@ export function serviceSchema(input: {
           ? "Operations, finance, reporting and software teams"
           : service?.slug === "website-design-development"
             ? "International studios, publishers and B2B companies across Europe and the Middle East"
-            : "Architectural practices, interior studios, developers, luxury brands",
+            : service?.slug === "3d-modeling-for-games"
+              ? "Game studios, independent developers and art teams"
+              : "Architectural practices, interior studios, developers, luxury brands",
     },
     areaServed: countries(input.areaServed),
   };
