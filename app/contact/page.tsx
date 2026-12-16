@@ -48,8 +48,8 @@ function Direct() {
         hello@xiyato.uk
       </a>
       {DIRECT_CHANNELS.map((c, i) => (
-        <div key={c.id} className="flex flex-wrap gap-x-4 items-center">
-          <a href={i ? WHATSAPP.india.tel : WHATSAPP.uk.tel} className="text-sm">
+        <div key={c.id} className="flex flex-wrap gap-x-4 gap-y-1 items-center my-3">
+          <a href={i ? WHATSAPP.india.tel : WHATSAPP.uk.tel} className="inline-flex min-h-11 items-center text-sm">
             {c.value}
           </a>
           <a href={c.href} className="studio-link">

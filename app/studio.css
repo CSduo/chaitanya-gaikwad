@@ -783,3 +783,5 @@ html {
 .sample-flow strong{display:block;margin-top:5px;font-size:1.15rem;line-height:1.35;font-weight:500}
 .workflow-rail .flow-print{margin:0}
 .workflow-rail a:hover h3{color:var(--color-accent)}
+
+.directory a .export-scope :is(small,.studio-link,.display) {color:#fff;opacity:1}
