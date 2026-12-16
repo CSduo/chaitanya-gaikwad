@@ -27,7 +27,7 @@ export function ReadingCard({ id }: { id: CitationId }) {
         </span>
 
         {images.length > 1 && (
-          <span className="web-extras">
+          <span className="web-extras guest-build">
             {images
               .filter((im) => im !== front && !/\.(mp4|gif)$/i.test(im.src))
               .slice(0, 2)

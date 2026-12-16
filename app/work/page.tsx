@@ -86,20 +86,18 @@ function Sample({ project }: { project: Prototype }) {
           className="object-contain"
         />
       </span>
-      {["ritual-09", "collection-04", "edition-03"].includes(project.slug) && (
-        <span className="web-extras">
-          {[1, 2].map((i) => (
-            <Image
-              key={i}
-              src={"/media/web/" + project.slug + "-" + i + ".jpg"}
-              width={540}
-              height={365}
-              alt={project.tabs[i] + " page"}
-              unoptimized
-            />
-          ))}
-        </span>
-      )}
+      <span className="web-extras">
+        {[1, 2].map((i) => (
+          <Image
+            key={i}
+            src={"/media/web/" + project.slug + "-" + i + ".jpg"}
+            width={544}
+            height={350}
+            alt={project.tabs[i] + " page"}
+            unoptimized
+          />
+        ))}
+      </span>
       <span className="sample-line">
         <b>{project.title}</b>
         <small>Studio concept</small>
@@ -115,7 +113,7 @@ function WebsiteExamples() {
       <div className="sample-actions web-prices">
         {prices.map((p) => (
           <a key={p.id} href={p.href} rel="noreferrer" target="_blank">
-            {p.id === "web-build" ? "New website" : "Redesign"} from{" "}
+            {p.id === "web-build" ? "New site" : "Redesign"} from{" "}
             {"$" + p.amount}
           </a>
         ))}
@@ -143,6 +141,21 @@ function WebsiteExamples() {
                     unoptimized
                     className="object-cover object-top"
                   />
+                </span>
+                <span className="web-extras real-build">
+                  {(s.slug === "anvikshiki-journal"
+                    ? ["anvikshiki-desktop.webp", "anvikshiki-mobile.webp"]
+                    : ["studio-v1-desktop.jpg", "studio-v1-mobile.jpg"]
+                  ).map((src, i) => (
+                    <Image
+                      key={src}
+                      src={"/media/web/" + src}
+                      alt={s.title + (i ? " mobile" : " desktop")}
+                      width={544}
+                      height={350}
+                      unoptimized
+                    />
+                  ))}
                 </span>
                 <span className="sample-line">
                   <b>{s.title}</b>

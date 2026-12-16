@@ -37,7 +37,7 @@ export function Footer() {
     <footer className="site-end border-t border-rule bg-paper">
       <div className="mx-auto w-full max-w-(--container-wide) px-5 sm:px-8 lg:px-12">
         {/* ---- Band 1: brand ---- */}
-        <div className="flex flex-col gap-2 pt-5 sm:flex-row sm:items-start sm:justify-between sm:pb-4">
+        <div className="flex flex-col gap-2 pt-5 lg:flex-row lg:items-start lg:justify-between lg:pb-4">
           <div className="max-w-md">
             <div className="flex items-center gap-3.5">
               <Image

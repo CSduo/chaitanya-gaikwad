@@ -23,7 +23,8 @@ a[href^="https://wa.me/"]:before,
 a[href^="https://api.whatsapp.com/"]:before {
   content: "";
   display: block;
-  background: url(/brand/whatsapp.svg) center/contain no-repeat;
+  background: #fff url(/brand/whatsapp-black.svg) center / 83% 83% no-repeat;
+  border-radius: 50%;
   width: 20px;
   height: 20px;
   flex: none;
@@ -32,7 +33,7 @@ a[href^="https://wa.me/"] :is(span, div) {
   color: inherit !important;
 }
 a[href^="https://wa.me/"]:is(:hover, :focus-visible) {
-  background: #202020 !important;
+  background: #000 !important;
   box-shadow: 0 0 0 2px #bbb;
 }
 a[href^="https://wa.me/"]:active {
@@ -904,4 +905,139 @@ body .work-index .chapter .shop-boards .shop-title small {
 }
 body .work-index .chapter .shop-boards .shop-title .studio-link {
   margin: 0;
+}
+
+.site-end details:not([open]) > :not(summary) {
+  display: none;
+}
+.site-end details,
+.site-end ul,
+.site-end a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.site-end .end-links,
+.site-end .end-address {
+  min-width: 0;
+}
+.site-end summary {
+  min-width: 0;
+}
+body .work-index nav[aria-label="Breadcrumb"],
+.interior-edition nav[aria-label="Breadcrumb"] {
+  margin-bottom: 6px;
+}
+body .work-index .web-samples .web-extras {
+  display: grid;
+}
+body .work-index .web-samples .sample-photo {
+  aspect-ratio: 1.5;
+}
+body .work-index .web-samples .sample-card .sample-photo img {
+  object-position: top center;
+}
+body .work-index .web-samples .sample-card .sample-photo {
+  background: #fafafa;
+}
+body .work-index .web-samples .sample-card .sample-photo:has(.object-contain) {
+  aspect-ratio: 1.5;
+}
+body .work-index .web-samples .sample-card .sample-photo img.object-contain {
+  object-position: center;
+}
+body .work-index .web-samples article .sample-card {
+  display: inline;
+}
+body .work-index .web-samples article .visit-link {
+  margin-left: 14px;
+}
+body .work-index .web-samples .reading-card .web-extras {
+  display: grid;
+}
+body .work-index .web-prices a {
+  align-self: stretch;
+}
+body .work-index .web-prices a[href^="https://wa.me/"] {
+  border: 1px solid #000;
+}
+body .work-index .jump a:not([aria-current]):is(:focus, :visited, :hover) {
+  color: #222;
+}
+body .work-index .jump a[aria-current] {
+  color: #000;
+}
+@media (max-width: 650px) {
+  body .site-end .end-legal ul {
+    gap: 0;
+  }
+  body .site-end details summary {
+    min-height: 40px;
+  }
+  .work-index .web-prices a[href^="https://wa.me/"] {
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+
+  body .work-index .web-samples .sample-photo,
+  body .work-index .web-samples .reading-picture {
+    aspect-ratio: 1.44;
+  }
+  .work-index .sample-actions a[href^="https://wa.me/"]:before {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.site-end > div > div:first-child details {
+  flex-shrink: 0;
+}
+body .work-index .web-samples .web-extras img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: contain;
+}
+body .work-index .web-samples .web-extras {
+  height: auto;
+}
+@media (min-width: 1024px) {
+  .site-end > div > div:first-child details {
+    max-width: 32%;
+  }
+}
+@media (max-width: 395px) {
+  .work-index .sample-actions.web-prices a[href^="https://wa.me/"] {
+    font-size: 0.73rem;
+    padding: 8px 5px;
+  }
+}
+
+body .work-index .web-extras:is(.real-build, .guest-build) img {
+  object-fit: cover;
+  object-position: center 35%;
+}
+body .work-index .web-extras.real-build img:first-child {
+  object-position: center 62%;
+}
+body .work-index .web-extras.real-build img:last-child {
+  object-position: center 75%;
+}
+body .work-index .reading-card .web-extras img {
+  height: auto;
+  aspect-ratio: 1.6;
+  width: 100%;
+}
+body .work-index .reading-card h3 {
+  letter-spacing: 0;
+}
+body .work-index .reading-card .reading-picture {
+  aspect-ratio: 1.5;
+}
+body .work-index .reading-card .reading-picture img {
+  object-position: 50% 35%;
+}
+body .work-index .sample-actions .studio-link,
+body .work-index .open-label {
+  color: #141414;
 }
