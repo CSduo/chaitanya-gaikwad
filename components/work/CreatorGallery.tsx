@@ -69,6 +69,26 @@ export function CreatorGallery({ items }: { items: LightboxItem[] }) {
           </figure>
         ))}
       </Rail>
+      {stills.length > 1 && (
+        <div className="project-thumbs" aria-label="All images">
+          {stills.map((im, i) => (
+            <button
+              type="button"
+              key={im.src}
+              aria-label={"Enlarge image " + (i + 1)}
+              onClick={() => focus(i)}
+            >
+              <Image
+                src={im.src}
+                alt={im.alt}
+                width={im.width}
+                height={im.height}
+                unoptimized
+              />
+            </button>
+          ))}
+        </div>
+      )}
       {films.length > 0 && (
         <section className="video-plates">
           <h2>Project films</h2>

@@ -53,7 +53,7 @@ function Direct() {
             {c.value}
           </a>
           <a href={c.href} className="studio-link">
-            WhatsApp · {c.label} ↗
+            WhatsApp · {c.label}
           </a>
         </div>
       ))}

@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/primitives";
 import { Trail } from "@/components/services/Studio";
 import { StudyLink } from "@/components/services/Report";
-import { StudyFilter } from "@/components/services/StudyFilter";
+import { Rail } from "@/components/work/Rail";
 import { studies } from "@/lib/studies";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
@@ -21,19 +21,15 @@ export default function Examples() {
         ]}
       />
       <p className="label">Data &amp; Technology</p>
-      <h1>Checks you can inspect.</h1>
-      <p className="intro">
-        Independent studies, synthetic examples and tests of our own site. Each report identifies the source,
-        method and limits.
-      </p>
-      <Link className="studio-link" href="/data-technology">
-        All data services →
-      </Link>
-      <StudyFilter records={studies.map(({ industry, type }) => ({ industry, type }))}>
-        {studies.map((s) => (
-          <StudyLink key={s.slug} slug={s.slug} />
-        ))}
-      </StudyFilter>
+      <h1>Data studies</h1>
+      <p className="mb-4 text-sm">One dataset check and a findings report from $50.</p>
+      <Rail title="Data studies" className="data-picks">
+        {studies.map((s) => <StudyLink key={s.slug} slug={s.slug} />)}
+      </Rail>
+      <div className="sample-actions">
+        <Link className="studio-button" href="/contact?service=data-analytics">Request a data check</Link>
+        <Link className="studio-link" href="/data-technology">All data services</Link>
+      </div>
     </Container>
   );
 }

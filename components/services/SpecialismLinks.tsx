@@ -14,7 +14,7 @@ export function SpecialismLinks({ specialisms }: { specialisms: Specialism[] }) 
               className="inline-flex min-h-[44px] items-center gap-2 underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent"
             >
               {s.name}
-              <span aria-hidden="true">&rarr;</span>
+
             </Link>
           </h3>
           <p className="mt-1 text-sm leading-relaxed text-ink-muted">{s.summary}</p>

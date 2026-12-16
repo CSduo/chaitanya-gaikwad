@@ -28,10 +28,10 @@ export default function Division() {
           </p>
           <div className="quote-row">
             <Link href="#services" className="studio-button">
-              Find a service ↓
+              Find a service
             </Link>
             <Link className="studio-link" href="/work/data-technology">
-              All studies →
+              All studies
             </Link>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function Division() {
           agree access, retention, tools and acceptance checks before handling records.
         </p>
         <Link className="studio-link" href="/contact">
-          Discuss a pilot →
+          Discuss a pilot
         </Link>
       </section>
     </Container>

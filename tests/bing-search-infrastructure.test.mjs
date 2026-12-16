@@ -461,7 +461,7 @@ test('Organization, WebSite, Person and Service form one linked entity graph', (
   assert.equal(site['@id'], 'https://xiyato.uk/#website');
   assert.deepEqual(site.publisher, { '@id': 'https://xiyato.uk/#organization' });
 
-  const person = personSchema({ name: 'Chaitanya Gaikwad', role: 'Founder', path: '/company/people' });
+  const person = personSchema({ name: 'Xiyato Saanvi', role: 'Founder', path: '/company/people' });
   assert.equal(person['@id'], org.founder['@id'], 'Founder reference and Person page must share one @id');
   assert.equal(person.jobTitle, org.founder.jobTitle, 'Founder jobTitle must match the people page');
   assert.equal(person.worksFor['@id'], org['@id']);
@@ -483,7 +483,7 @@ test('Schema.org entities strictly adhere to zero-fabrication standards', () => 
   // No unverified address
   assert.equal(schema.address, undefined, 'Must not include an unverified address');
   // Verified founder only
-  assert.equal(schema.founder?.name, 'Chaitanya Gaikwad');
+  assert.equal(schema.founder?.name, 'Xiyato Saanvi');
   // sameAs lists real external profiles only, never the site itself
   assert.ok(schema.sameAs?.includes('https://www.instagram.com/xiyato.uk/'));
   assert.ok(schema.sameAs.every((u) => !u.startsWith('https://xiyato.uk')), 'sameAs must not reference the site itself');

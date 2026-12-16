@@ -54,5 +54,5 @@ export default async function Archive({params}:{params:Promise<{slug:string}>}){
  <p className="label">Archive · Redacted sample · {w.region}</p><h1>{w.title}</h1><p className="intro">{w.summary}</p>
  <p className="my-6 text-sm">Review the structure and fields. This archived sample does not establish current contact details or purchasing intent.</p>
  <DataViewer title={w.title} dataUrl={w.dataUrl} downloadUrl={w.downloadUrl}/>
- <Link href="/services/b2b-lead-generation" className="studio-link mt-8">Scope a current prospect list →</Link></Container>
+ <Link href="/services/b2b-lead-generation" className="studio-link mt-8">Scope a current prospect list</Link></Container>
 }

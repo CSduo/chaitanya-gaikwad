@@ -251,7 +251,7 @@ export function DataScene({ active }: { active: boolean }) {
             114 records · 22 research fields
           </span>
           <span className="inline-flex items-center gap-1 rounded-xs bg-paper-deep px-2 py-0.5 font-mono text-[0.5625rem] font-medium text-accent border border-rule">
-            <span>⇄</span>
+
             <span>Scroll horizontally</span>
           </span>
         </div>

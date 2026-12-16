@@ -1,4 +1,4 @@
-import Image from "next/image";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container, JsonLd } from "@/components/ui/primitives";
@@ -6,7 +6,7 @@ import { Quote, Trail } from "@/components/services/Studio";
 import { Report } from "@/components/services/Report";
 import { WebViewer } from "@/components/work/WebsiteGallery";
 import { PrototypeView } from "@/components/work/Prototypes";
-import { conceptImage, webProjects, webPath, webBriefs } from "@/lib/web-work";
+import { webProjects, webPath, webBriefs } from "@/lib/web-work";
 import { pageMetadata, caseStudySchema } from "@/lib/seo";
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -94,14 +94,6 @@ export default async function WebCase({ params }: Props) {
         <div className="web-lead mt-8">
           {p.slug === "export-brand-website" ? (
             <div>
-              <Image
-                src={conceptImage(38).src}
-                width={1536}
-                height={1024}
-                alt="Studio illustration of a material collection"
-                unoptimized
-              />
-              <small>Studio illustration</small>
               <div className="export-scope">
                 <small>Export website · Studio archive</small>
                 <h2>From product range to trade enquiry.</h2>
@@ -131,14 +123,15 @@ export default async function WebCase({ params }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Visit website ↗
+                Visit website
               </a>
             )}
           </div>
         </div>
       )}
       <section className="studio-section">
-        <h2>Thinking about a similar project?</h2>
+        <h2>Plan your website</h2>
+        <p className="mb-4">Redesign from $250 · New website from $500</p>
         <Quote
           slug={
             ["collection-04", "ritual-09"].includes(p.slug)
@@ -153,7 +146,7 @@ export default async function WebCase({ params }: Props) {
           className="studio-link mt-4"
           href="/services/website-design-development#builds"
         >
-          ← Website portfolio
+          Website portfolio
         </Link>
       </section>
     </Container>

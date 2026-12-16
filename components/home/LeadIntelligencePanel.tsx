@@ -168,7 +168,7 @@ export function LeadIntelligencePanel() {
                 className={`inline-flex min-h-[44px] items-center gap-1 text-[0.6875rem] font-medium text-ink hover:text-accent ${TACTILE_CLASSES.buttonSubtle}`}
               >
                 <span>Preview</span>
-                <span aria-hidden="true">↓</span>
+
               </button>
 
               <span className="font-mono text-[0.5625rem] text-ink-faint">
@@ -185,7 +185,7 @@ export function LeadIntelligencePanel() {
           className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-medium text-ink transition-colors hover:text-accent"
         >
           <span>Explore market intelligence &amp; research</span>
-          <span aria-hidden="true">&rarr;</span>
+
         </Link>
       </div>
 
@@ -285,7 +285,7 @@ export function LeadIntelligencePanel() {
                   href={RESEARCH_SERVICE_HREF}
                   className="rounded-xs bg-ink px-4 py-2 font-mono text-xs text-paper hover:bg-accent transition-colors"
                 >
-                  Explore market research &rarr;
+                  Explore market research
                 </Link>
               </div>
             </div>

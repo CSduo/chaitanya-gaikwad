@@ -16,7 +16,7 @@ export const flows = [
     steps: ["Read the request", "Check its intent", "Pick an inbox"],
     role: "AI can suggest the intent when the wording is unclear. A reviewer handles mixed requests.",
     limit: "Nothing is rejected or sent automatically.",
-    colour: "#134539",
+    colour: "#115349",
   },
   {
     slug: "lead-cleanup",
@@ -31,7 +31,7 @@ export const flows = [
     steps: ["Trim and normalise", "Compare addresses", "Flag the match"],
     role: "AI can flag similar company names for review. Exact address checks stay deterministic.",
     limit: "Sample register contains studio@example.org. No record is merged.",
-    colour: "#3e4662",
+    colour: "#2f457f",
   },
   {
     slug: "reply-drafts",
@@ -46,7 +46,7 @@ export const flows = [
     steps: ["Read the brief", "Find the gap", "Prepare a draft"],
     role: "AI can draft a reply in the buyer’s language from an approved template. The account owner checks dates and tone.",
     limit: "The demo uses fixed English templates. Every draft needs approval.",
-    colour: "#7a3f30",
+    colour: "#9b4027",
   },
   {
     slug: "lead-reminders",
@@ -62,7 +62,7 @@ export const flows = [
     role: "AI can summarise earlier correspondence for the account owner. Your CRM remains the source of dates and permissions.",
     limit:
       "The sample review date is 12 May. No reminder or promotional message is sent.",
-    colour: "#675635",
+    colour: "#604385",
   },
   {
     slug: "invoice-review",
@@ -77,7 +77,7 @@ export const flows = [
     steps: ["Read reference", "Compare total", "Flag exceptions"],
     role: "AI can extract a proposed order number from a document. A person checks uncertain fields before matching.",
     limit: "PO-08 totals USD 1,250. This example never approves a payment.",
-    colour: "#23475c",
+    colour: "#125477",
   },
   {
     slug: "report-refresh",
@@ -93,7 +93,7 @@ export const flows = [
     role: "AI can draft a short explanation of validated figures. The release rule checks the actual source dates first.",
     limit:
       "This sample covers a five-day week. The calendar and holiday rules depend on the business.",
-    colour: "#50374a",
+    colour: "#733243",
   },
 ] as const;
 export type Flow = (typeof flows)[number];

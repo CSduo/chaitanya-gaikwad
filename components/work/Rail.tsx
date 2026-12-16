@@ -170,6 +170,9 @@ export function Rail({
       )}
       <div
         ref={track}
+        role="group"
+        aria-label={title + " slides"}
+        tabIndex={max > 0 && !auto ? 0 : undefined}
         onScroll={measure}
         onPointerDown={() => setManual(false)}
         onWheel={(e) => {

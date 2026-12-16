@@ -44,7 +44,7 @@ export default function Hire() {
       </p>
       <div className="quote-row mb-9">
         <Link className="studio-button" href="/contact?service=visualisation-image-production">
-          Request a render quote ↗
+          Request a render quote
         </Link>
         <span>From USD ${price.amount} per image</span>
       </div>

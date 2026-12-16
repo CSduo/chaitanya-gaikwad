@@ -44,11 +44,11 @@ export const offerDetails = {
   },
   "ecommerce-development": {
     title: "Ecommerce website design",
-    heading: "From collection to product detail.",
+    heading: "Online shops, built and managed.",
     summary:
-      "Help shoppers compare a collection, choose a finish and review their basket. Start with a working storefront prototype.",
+      "We build storefronts and manage product listings, variants and collection updates. Try the sample shops below.",
     scope: [
-      "Collection navigation and filters",
+      "Collection navigation, filters and product catalogue updates",
       "Product pages with selectable variants",
       "Basket flow and a mobile usability review",
     ],

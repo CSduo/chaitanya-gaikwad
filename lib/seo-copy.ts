@@ -112,8 +112,8 @@ export const ROUTE_SEO = {
     metaDescription: "Meet the founder of XIYÀTO. Remote design, technical drawing and data projects with a UK contact line and production in India.",
   },
   people: {
-    metaTitle: "Founder, Chaitanya Gaikwad",
-    metaDescription: "Chaitanya Gaikwad founded XIYÀTO and leads production in every discipline. Scoping, quality checks and client contact sit with him directly.",
+    metaTitle: "Founder, Xiyato Saanvi",
+    metaDescription: "Xiyato Saanvi founded XIYÀTO and leads production in every discipline. Learn how we agree the scope, check files and review handover with you.",
   },
   careers: {
     metaTitle: "Careers & Talent Network",

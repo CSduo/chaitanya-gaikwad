@@ -1,13 +1,11 @@
 import { getServiceWhatsAppHref } from "@/lib/site";
-import { Rail } from "@/components/work/Rail";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Container, Breadcrumbs, JsonLd } from "@/components/ui/primitives";
 import { creditIds, reading, creatorPath } from "@/lib/design-index";
 import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 import { CreatorGallery } from "@/components/work/CreatorGallery";
-import { projectImages, ReadingCard } from "@/components/work/ReadingCard";
-import { conceptImage } from "@/lib/web-work";
+import { projectImages } from "@/components/work/ReadingCard";
 import "@/components/work/WorkIndex.css";
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -33,15 +31,6 @@ export default async function Profile({ params }: Props) {
   if (!key) notFound();
   const p = reading[key],
     images = projectImages(key);
-  const fallback = conceptImage(p.cover);
-  const items = images.length
-    ? images
-    : [
-        {
-          ...fallback,
-          alt: "XIYÀTO editorial illustration. Original project images are unavailable.",
-        },
-      ];
   const service =
     key === "c11"
       ? "data-analytics"
@@ -68,17 +57,6 @@ export default async function Profile({ params }: Props) {
     { name: "Work", path: "/work" },
     { name: p.author, path: creatorPath(key) },
   ];
-  const more = creditIds.filter(
-    (id) => id !== key && projectImages(id).length > 0,
-  );
-  const choices = more.length ? more : creditIds.filter((id) => id !== key);
-  const related = choices
-    .sort(
-      (a, b) =>
-        Number(reading[b].section === p.section) -
-        Number(reading[a].section === p.section),
-    )
-    .slice(0, 2);
   return (
     <Container width="page" className="creator-profile pt-6">
       <JsonLd data={breadcrumbSchema(trail)} />
@@ -103,7 +81,7 @@ export default async function Profile({ params }: Props) {
           </a>
           {!images.length && (
             <p className="credit-notice">
-              Cover by XIYÀTO. The original artwork is unavailable here.
+              See the original project on the creator’s site.
             </p>
           )}
           <div>
@@ -143,14 +121,12 @@ export default async function Profile({ params }: Props) {
           </div>
         </div>
       </header>
-      <CreatorGallery
-        items={items.map((image) => ({
+      {images.length > 0 && <CreatorGallery
+        items={images.map((image) => ({
           ...image,
-          title: images.length
-            ? p.name + " · " + p.author
-            : "XIYÀTO illustration",
+          title: p.name + " · " + p.author,
         }))}
-      />
+      />}
       <p className="creator-description">{p.note}</p>
       <div className="creator-end">
         <Link className="studio-link" href={"/work#" + p.section}>
@@ -160,12 +136,6 @@ export default async function Profile({ params }: Props) {
           Brief XIYÀTO
         </Link>
       </div>
-      <h2>More to explore</h2>
-      <Rail title="More creators" className="related-credits">
-        {related.map((id) => (
-          <ReadingCard key={id} id={id} />
-        ))}
-      </Rail>
     </Container>
   );
 }

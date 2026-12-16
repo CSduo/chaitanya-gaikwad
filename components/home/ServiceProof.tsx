@@ -142,11 +142,7 @@ function CadProof() {
                     onClick={(e) => e.stopPropagation()}
                     className="inline-flex items-center gap-1 text-[11px] font-mono text-ink hover:text-accent font-medium transition-colors"
                   >
-                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
+
                     <span>Vector PDF</span>
                   </a>
                 )}
@@ -267,7 +263,7 @@ function AutomationProof() {
       <div id="research" className="scroll-mt-16 rounded-lg border border-rule p-6">
         <h3 className="display text-2xl text-ink">Start with a well-structured input.</h3>
         <p className="mb-3 mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">The workflow above illustrates a possible enquiry process. Your tools, permissions and review rules define the actual build. If you also need target-market data, our research service can help prepare the inputs.</p>
-        <Link href="/work#research" className="inline-flex min-h-[44px] items-center text-sm underline decoration-rule-strong underline-offset-4 hover:text-accent">Explore market research →</Link>
+        <Link href="/work#research" className="inline-flex min-h-[44px] items-center text-sm underline decoration-rule-strong underline-offset-4 hover:text-accent">Explore market research</Link>
       </div>
     </div>
   );

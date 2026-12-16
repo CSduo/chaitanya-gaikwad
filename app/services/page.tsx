@@ -23,8 +23,8 @@ export default function Services() {
           <p className="label">Studio services</p>
           <h1>What are you working on?</h1>
           <div className="filter-list">
-            <a href="#creative">Creative &amp; Engineering ↓</a>
-            <a href="#data">Data &amp; Technology ↓</a>
+            <a href="#creative">Creative &amp; Engineering</a>
+            <a href="#data">Data &amp; Technology</a>
           </div>
         </div>
         <Image
@@ -44,7 +44,7 @@ export default function Services() {
       <section id="data" className="studio-section">
         <h2>Data &amp; Technology</h2>
         <Link className="studio-link mb-5" href="/data-technology">
-          Explore the division →
+          Explore the division
         </Link>
         <Directory division="data" />
       </section>
@@ -53,14 +53,14 @@ export default function Services() {
         <div className="filter-list mb-6">
           {SPECIALISMS.map((d) => (
             <Link key={d.path} href={d.path}>
-              {d.name} ↗
+              {d.name}
             </Link>
           ))}
         </div>
         <HireLinks />
       </section>
       <Link className="studio-button mt-10" href="/contact">
-        Send a project brief ↗
+        Send a project brief
       </Link>
     </Container>
   );

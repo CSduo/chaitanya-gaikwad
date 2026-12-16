@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { reading, creatorPath, type CitationId } from "@/lib/design-index";
-import { conceptImage } from "@/lib/web-work";
 import plates from "@/lib/creator-images.json";
 
 type Plate = { src: string; width: number; height: number; alt: string };
@@ -12,7 +11,8 @@ export function projectImages(id: CitationId): Plate[] {
 export function ReadingCard({ id }: { id: CitationId }) {
   const item = reading[id];
   const images = projectImages(id);
-  const front = images[0] ?? conceptImage(item.cover);
+  const front = images.find((image) => !/\.(mp4|gif)$/i.test(image.src));
+  if (!front) return null;
   return (
     <article className={"reading-card " + id}>
       <Link href={creatorPath(id)} prefetch={false} className="reading-art">
@@ -24,12 +24,27 @@ export function ReadingCard({ id }: { id: CitationId }) {
             unoptimized
             className="object-cover"
           />
-          {!images.length && (
-            <span className="illustration">XIYÀTO illustration</span>
-          )}
         </span>
-        <span className="reading-meta">{item.category}</span>
+
+        {images.length > 1 && (
+          <span className="web-extras">
+            {images
+              .filter((im) => im !== front && !/\.(mp4|gif)$/i.test(im.src))
+              .slice(0, 2)
+              .map((im) => (
+                <Image
+                  key={im.src}
+                  src={im.src}
+                  alt={im.alt}
+                  width={im.width}
+                  height={im.height}
+                  unoptimized
+                />
+              ))}
+          </span>
+        )}
         <h3>{item.name}</h3>
+        <span className="open-label">Open project</span>
       </Link>
       <p>
         By{" "}

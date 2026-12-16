@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Lightbox } from "@/components/media/viewers";
-import { builtSites, webPath, concepts, conceptImage } from "@/lib/web-work";
+import { builtSites, webPath, concepts } from "@/lib/web-work";
 
 const journal = [
   {
@@ -153,18 +153,12 @@ export function WebsiteGallery({
                     />
                   </span>
                 ) : (
-                  <span className="block mb-3 relative">
-                    <Image
-                      width={1440}
-                      height={900}
-                      className="aspect-[16/10] object-cover"
-                      src={conceptImage(38).src}
-                      alt="Studio illustration of a materials range"
-                      unoptimized
-                    />
-                    <small className="absolute bottom-3 left-3 bg-white px-3 py-1 text-black">
-                      Studio illustration
-                    </small>
+                  <span className="export-scope mb-3 block">
+                    <small>Export website · Front-end development</small>
+                    <span className="display block text-3xl mt-3">
+                      From product ranges to trade enquiries.
+                    </span>
+                    <span className="studio-link">Explore the build</span>
                   </span>
                 )}
                 <h3>{d.title}</h3>
@@ -224,40 +218,16 @@ export function WebsiteGallery({
             key={category}
           >
             {selected.map((d) => {
-              const v = conceptImage(d.images[0]);
               return (
                 <Link key={d.slug} href={webPath(d.slug)}>
-                  <span
-                    className={"folio-preview folio-" + d.slug.slice(-2)}
-                    aria-hidden="true"
-                  >
-                    <span className="folio-top">
-                      <b>{d.title}</b>
-                      <span>{d.tabs.join("　 /　 ")}</span>
-                    </span>
-                    <span className="folio-body">
-                      <span className="folio-text">
-                        {d.intro}
-                        <span>{d.tabs[0]}</span>
-                      </span>
-                      <span className="relative block min-w-0 overflow-hidden">
-                        {v ? (
-                          <Image
-                            src={v.src}
-                            alt={v.alt}
-                            fill
-                            className="object-cover"
-                            unoptimized
-                          />
-                        ) : (
-                          <span className="data-poster">
-                            8,710 <small>on time</small>
-                            <br />
-                            2,473 <small>late</small>
-                          </span>
-                        )}
-                      </span>
-                    </span>
+                  <span className="sample-photo border border-rule">
+                    <Image
+                      src={"/media/web/" + d.slug + ".jpg"}
+                      alt={d.title + " website preview"}
+                      fill
+                      unoptimized
+                      className="object-contain"
+                    />
                   </span>
                   <strong>{d.title}</strong>
                   <small>{d.sector} · Interactive concept</small>

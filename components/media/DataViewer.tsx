@@ -269,7 +269,7 @@ export function DataViewer({
             disabled={safePage === 0}
             className="min-h-[44px] px-3 text-sm text-ink transition-colors hover:text-accent disabled:cursor-not-allowed disabled:text-ink-faint"
           >
-            &larr; Previous
+            Previous
           </button>
           <span className="meta whitespace-nowrap">
             Page {safePage + 1} of {pageCount}
@@ -280,7 +280,7 @@ export function DataViewer({
             disabled={safePage >= pageCount - 1}
             className="min-h-[44px] px-3 text-sm text-ink transition-colors hover:text-accent disabled:cursor-not-allowed disabled:text-ink-faint"
           >
-            Next &rarr;
+            Next
           </button>
         </div>
 

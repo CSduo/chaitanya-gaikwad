@@ -222,7 +222,7 @@ export function CadInspectionModal({
         </div>
 
         {/* Floating Zoom Navigation Controls Pill */}
-        <aside 
+        <aside
           aria-label="Zoom controls"
           className="absolute bottom-6 right-6 z-20 flex items-center gap-1 rounded-full bg-neutral-950/90 p-1.5 border border-white/15 shadow-xl backdrop-blur-md"
         >
@@ -271,39 +271,31 @@ export function CadInspectionModal({
               aria-label="Download high-resolution vector PDF"
               className="flex h-8 items-center gap-1.5 px-3 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-medium hover:bg-amber-500/30 transition-colors"
             >
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
+
               <span>PDF</span>
             </a>
           )}
         </aside>
 
-        {/* Previous / Next Floating Arrows */}
+        {/* Previous / Next controls */}
         {drawings.length > 1 && (
           <>
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous drawing"
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-neutral-950/80 border border-white/15 text-white/80 hover:bg-white/20 hover:text-white transition-all shadow-xl"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 flex h-11 px-3 text-xs items-center justify-center rounded-md bg-neutral-950/80 border border-white/15 text-white/80 hover:bg-white/20 hover:text-white transition-all shadow-xl"
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
+              Previous
             </button>
 
             <button
               type="button"
               onClick={handleNext}
               aria-label="Next drawing"
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-neutral-950/80 border border-white/15 text-white/80 hover:bg-white/20 hover:text-white transition-all shadow-xl"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex h-11 px-3 text-xs items-center justify-center rounded-md bg-neutral-950/80 border border-white/15 text-white/80 hover:bg-white/20 hover:text-white transition-all shadow-xl"
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
+              Next
             </button>
           </>
         )}

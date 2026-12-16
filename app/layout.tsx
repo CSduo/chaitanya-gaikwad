@@ -12,6 +12,7 @@ import { TrackingScripts } from "@/components/analytics/TrackingScripts";
 import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import "./globals.css";
 import "./studio.css";
+import "./mobile-portfolio.css";
 
 // The same Latin WOFF2s as the studio's Google Fonts build. OFL files are in app/fonts.
 const plexSans = localFont({
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
   },
   description: SITE.defaultDescription,
   applicationName: SITE.name,
-  authors: [{ name: "Chaitanya Gaikwad", url: "https://xiyato.uk/company/people" }],
+  authors: [{ name: "Xiyato Saanvi", url: "https://xiyato.uk/company/people" }],
   creator: "XIYÀTO",
   publisher: "XIYÀTO",
   category: "Business & Creative Production Services",

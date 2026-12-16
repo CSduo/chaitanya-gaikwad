@@ -95,6 +95,14 @@ function Form() {
     document.getElementsByName(first)[0]?.focus();
     trackEvent("project_form_error", { reason: "validation", service_id: data.service });
   }
+  function emailDraft() {
+    const payload: EnquiryPayload = { ...data, consent, kind:"project" };
+    const issues=validateEnquiry(payload);
+    if(hasErrors(issues)){invalid(issues);return}
+    const body=formatEnquiry(payload)+(file ? "\nFile to attach manually: "+file.name+" ("+Math.ceil(file.size/1024)+" KB)" : "");
+    const subject="Project enquiry · "+(offer?.title || "Multiple services");
+    window.location.assign("mailto:hello@xiyato.uk?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body));
+  }
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy) return;
@@ -206,11 +214,11 @@ function Form() {
         </p>
         <div className="filter-list" data-service={data.service}>
           <a href={result.wa} target="_blank" rel="noreferrer">
-            WhatsApp ↗
+            WhatsApp
           </a>
           <a href={result.mail}>Email</a>
           <a href={result.gmail} target="_blank" rel="noreferrer">
-            Gmail ↗
+            Gmail
           </a>
           <button
             onClick={async () => {
@@ -339,9 +347,13 @@ function Form() {
           </>
         }
       />
+      <div className="flex flex-wrap gap-3 items-center">
       <button type="submit" className="studio-button" disabled={busy}>
         {busy ? "Sending…" : "Send enquiry"}
       </button>
+        <button type="button" className="studio-link" disabled={busy} onClick={emailDraft}>Open in email app</button>
+      </div>
+      <p className="text-xs text-ink-muted">Your email app opens a draft with the details above. Attach any files there before sending.</p>
     </form>
   );
 }

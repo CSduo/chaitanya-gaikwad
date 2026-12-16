@@ -11,7 +11,7 @@ import type { Service } from "@/lib/services";
 import { getServicePricing } from "@/lib/pricing";
 import { CadDraftingRail } from "./CadDraftingRail";
 import { LeadIntelligencePanel } from "./LeadIntelligencePanel";
-import { ServicePreview } from "./ServicePreview";
+import { AutomationShelf } from "@/components/work/AutomationShelf";
 
 /* ------------------------------------------------------------------ */
 /* Shared chapter shell with Bespoke Atmospheric Tones                 */
@@ -25,7 +25,7 @@ const CHAPTER_SUMMARIES: Partial<Record<Service["slug"], string>> = {
   "website-design-development": "Responsive websites that make your brand credible and your next enquiry easy.",
   "cad-technical-production": "Shop drawings, joinery details and coordinated DWG sets, ready for your team's review.",
   "b2b-lead-generation": "Focused buyer research, useful Excel datasets and marketing support for your next commercial conversation.",
-  "automation-workflow-systems": "Connect your tools, simplify handoffs and keep the next action moving.",
+  "automation-workflow-systems": "Route enquiries, check invoices or refresh a report. Try six sample workflows.",
 };
 
 function ChapterHeader({
@@ -340,59 +340,10 @@ export function WebsiteSection({ service }: { service: Service }) {
 /* 06 — AUTOMATION & WORKFLOW SYSTEMS                                */
 /* ------------------------------------------------------------------ */
 
-const AUTOMATION_PILLARS = [
-  {
-    num: "01",
-    title: "Connect your tools",
-    desc: "Bring forms, spreadsheets, inboxes and CRM records into a workflow shaped around the way your team works.",
-  },
-  {
-    num: "02",
-    title: "Keep people in control",
-    desc: "Use explicit rules, review points and useful notifications so the next action is clear and exceptions reach a person.",
-  },
-  {
-    num: "03",
-    title: "Make time for useful work",
-    desc: "Reduce repeated copying, missed handoffs and manual follow-up with a system your team can understand and maintain.",
-  },
-];
-
 export function AutomationSection({ service }: { service: Service }) {
   return (
-    <Chapter service={service} tone="cyber">
-      <div className="mb-6"><ServicePreview slug={service.slug} /></div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {AUTOMATION_PILLARS.map((p) => (
-          <div
-            key={p.num}
-            className="rounded-lg border border-zinc-800/90 bg-[#171717] p-5 shadow-2xs"
-          >
-            <span className="font-mono text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-zinc-400">
-              {p.num} · Workflow
-            </span>
-            <h4 className="mt-2 text-sm font-semibold text-slate-100">{p.title}</h4>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">{p.desc}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-zinc-800/80 bg-[#171717] p-4 sm:p-5">
-        <div>
-          <p className="text-sm font-semibold text-slate-100">
-            Turn a repeated task into a reliable workflow.
-          </p>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Start with one handoff, one integration or one follow-up campaign. Build from what works.
-          </p>
-        </div>
-        <a
-          href={getServicePricing(service.slug)[0]?.href ?? "/contact?service=automation-workflow-systems"}
-          className="inline-flex min-h-[38px] items-center rounded-xs bg-white px-4 text-xs font-semibold text-black transition-colors hover:bg-zinc-200"
-        >
-          Scope your workflow
-        </a>
-      </div>
+    <Chapter service={service} tone="light">
+      <AutomationShelf />
     </Chapter>
   );
 }

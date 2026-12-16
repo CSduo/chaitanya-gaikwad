@@ -82,7 +82,7 @@ export function ProductionTrack() {
                 className="font-mono text-[0.625rem] text-ink-faint transition-opacity duration-500"
                 style={{ opacity: on ? 1 : 0, transitionDelay: `${i * 260 + 300}ms` }}
               >
-                {i < STAGES.length - 1 ? "→" : "■"}
+                {i < STAGES.length - 1 ? "" : "■"}
               </span>
             </div>
 

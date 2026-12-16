@@ -37,8 +37,8 @@ export function ServicesCarousel({ services }: { services: Service[] }) {
       <p className="font-mono text-[10px] text-ink-muted">{activePage * 3 + 1}–{Math.min((activePage + 1) * 3, services.length)} / {services.length} services</p>
       <div className="flex items-center gap-1">
         <button type="button" onClick={() => setPauseOverride(!paused)} aria-label={paused ? "Resume automatic service rotation" : "Pause automatic service rotation"} aria-pressed={paused} className="min-h-11 px-3 text-xs text-ink">{paused ? "Play" : "Pause"}</button>
-        <button type="button" onClick={() => navigate(-1)} aria-label="Previous service group" className={styles.controlButton}>←</button>
-        <button type="button" onClick={() => navigate(1)} aria-label="Next service group" className={styles.controlButton}>→</button>
+        <button type="button" onClick={() => navigate(-1)} aria-label="Previous service group" className={styles.controlButton}>Previous</button>
+        <button type="button" onClick={() => navigate(1)} aria-label="Next service group" className={styles.controlButton}>Next</button>
       </div>
     </div>
     <div className={styles.track} aria-live={paused ? "polite" : "off"}>

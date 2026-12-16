@@ -20,14 +20,14 @@ export default function Company() {
           <p className="label">About XIYÀTO</p>
           <h1>One brief, one point of contact.</h1>
           <p className="intro">
-            XIYÀTO is an independent studio led by Chaitanya Gaikwad. We work remotely with design practices,
+            XIYÀTO is an independent studio led by Xiyato Saanvi. We work remotely with design practices,
             brands and operations teams, from a single drawing to an ongoing production schedule.
           </p>
           <Link href="/company/people" className="studio-link mr-5">
-            Meet the founder →
+            Meet the founder
           </Link>
           <Link className="studio-link" href="/company/locations">
-            Where we work →
+            Where we work
           </Link>
         </div>
         <figure>
@@ -46,14 +46,14 @@ export default function Company() {
         <h2>Two ways we can help.</h2>
         <div className="directory">
           <Link href="/services#creative">
-            <h3>Creative &amp; Engineering ↗</h3>
+            <h3>Creative &amp; Engineering</h3>
             <p>
               Turn a concept into drawings, renders and film, or present the finished collection through a website
               and campaign artwork.
             </p>
           </Link>
           <Link href="/data-technology">
-            <h3>Data &amp; Technology ↗</h3>
+            <h3>Data &amp; Technology</h3>
             <p>
               Clean records, move files into SQL or check a report against the original transactions. Review a
               demonstration before you commit.
@@ -68,7 +68,7 @@ export default function Company() {
           check formats, document assumptions and flag anything your team still needs to approve.
         </p>
         <Link className="studio-button mt-6" href="/contact">
-          Send a brief ↗
+          Send a brief
         </Link>
       </section>
     </Container>

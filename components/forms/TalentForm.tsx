@@ -248,7 +248,7 @@ export function TalentForm() {
           }}
           className="mt-8 min-h-[44px] text-xs font-medium text-ink underline decoration-rule-strong underline-offset-4 hover:text-accent"
         >
-          &larr; Register another specialist profile
+          Register another specialist profile
         </button>
       </div>
     );

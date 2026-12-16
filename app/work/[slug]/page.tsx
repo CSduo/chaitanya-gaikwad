@@ -1,3 +1,4 @@
+import { RoomLibrary } from "@/components/work/Collections";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,21 +14,18 @@ import {
   JsonLd,
 } from "@/components/ui/primitives";
 import { ProjectCTA } from "@/components/site/ProjectCTA";
-import { RelatedWork, RelatedServices } from "@/components/work/cards";
 import { Gallery, LazyVideo } from "@/components/work/media";
 import { FilmPlayer } from "@/components/work/FilmPlayer";
 import { filmBySrc } from "@/lib/portfolio";
 import {
   CASE_STUDIES,
   getCaseStudy,
-  relatedCaseStudies,
   clientLabel,
   caseStudyBreadcrumbTrail,
   WORK_CATEGORIES,
   ENGAGEMENT_LABELS,
   type SchemaTable,
 } from "@/lib/case-studies";
-import { ALL_SERVICES } from "@/lib/services";
 import { pageMetadata, caseStudySchema, breadcrumbSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -121,10 +119,19 @@ export default async function CaseStudyPage({
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
+  if(slug==="interior-visualisation-studies"){
+    const trail=[{name:"Home",path:"/"},{name:"Work",path:"/work"},{name:"Interiors",path:"/work/"+slug}];
+    return <Container width="page" className="interior-edition">
+      <JsonLd data={breadcrumbSchema(trail)}/>
+      <JsonLd data={caseStudySchema({name: study.projectName,description:study.seo.description,path:"/work/"+slug,image:study.seo.image})}/>
+      <Breadcrumbs trail={trail}/>
+      <header><h1>Interiors</h1><strong>$10 per image</strong></header>
+      <RoomLibrary expanded/>
+      <Link className="studio-link" href="/work">Back to the portfolio</Link>
+    </Container>
+  }
   const category = WORK_CATEGORIES.find((c) => c.slug === study.category);
   const client = clientLabel(study);
-  const related = relatedCaseStudies(study, 2);
-  const relatedServices = ALL_SERVICES.filter((s) => study.services.includes(s.slug));
   const trail = caseStudyBreadcrumbTrail(study);
 
   /* Metadata cells — only those with real values. */
@@ -373,28 +380,6 @@ export default async function CaseStudyPage({
           ) : null}
         </>
       )}
-
-      {/* 13 — Related capabilities + 14 — Related projects */}
-      <Section bordered>
-        <Container width="page">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <Eyebrow>Capabilities used</Eyebrow>
-              <div className="mt-5">
-                <RelatedServices services={relatedServices} />
-              </div>
-            </div>
-            {related.length > 0 ? (
-              <div className="lg:col-span-8">
-                <Eyebrow>Related work</Eyebrow>
-                <div className="mt-5">
-                  <RelatedWork studies={related} />
-                </div>
-              </div>
-            ) : null}
-          </div>
-        </Container>
-      </Section>
 
       {/* Specialist Production Service Connection */}
       {study.slug === "bahrain-luxury-interior-cad-package" ? (

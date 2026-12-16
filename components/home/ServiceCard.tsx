@@ -21,7 +21,7 @@ const CARD_WORDS: Record<string, string> = {
 
 function ResearchArtwork() {
   return <div className={styles.researchArt} aria-hidden="true">
-    <div className={styles.workbookHeading}><span>PROSPECT RESEARCH</span><span>↗</span></div>
+    <div className={styles.workbookHeading}><span>PROSPECT RESEARCH</span></div>
     <div className={styles.workbookGrid}>
       <span>ACCOUNT</span><span>MARKET</span><span>RESEARCH</span>
       {["Design studio", "Hospitality group", "Furniture brand", "Interior practice", "Retail group"].map((label, index) =>
@@ -39,7 +39,7 @@ function WorkflowArtwork() {
     {[
       { x: 60, y: 48, label: "CAPTURE", icon: "+" },
       { x: 204, y: 124, label: "QUALIFY", icon: "◇" },
-      { x: 334, y: 218, label: "ROUTE", icon: "↗" },
+      { x: 334, y: 218, label: "ROUTE", icon: "+" },
     ].map((node) => <g key={node.label}>
       <rect x={node.x} y={node.y} width="96" height="68" rx="6" fill="#142725" stroke="currentColor" strokeOpacity=".6" />
       <text x={node.x + 48} y={node.y + 31} textAnchor="middle" fill="currentColor" fontSize="25">{node.icon}</text>
@@ -95,7 +95,7 @@ export function ServiceCard({ service, onInteract }: { service: Service; onInter
       <p className={styles.summary}>{service.summary}</p>
       <p className={styles.price}>{price?.label ?? "CAD packages · scoped quote"}</p>
       {prices.slice(1).map(tier => <a key={tier.id} href={tier.href} target="_blank" rel="noopener noreferrer" className={styles.secondaryPrice}>{tier.name} from ${tier.amount}</a>)}
-      <a href={price?.href ?? getServiceWhatsAppHref(service.slug)} target="_blank" rel="noopener noreferrer" className={styles.cta}><span>{price?.cta ?? "Get a CAD Quote"}</span><span aria-hidden="true">↗</span></a>
+      <a href={price?.href ?? getServiceWhatsAppHref(service.slug)} target="_blank" rel="noopener noreferrer" className={styles.cta}><span>{price?.cta ?? "Get a CAD Quote"}</span></a>
     </div>
 
     {isFilm ? <>

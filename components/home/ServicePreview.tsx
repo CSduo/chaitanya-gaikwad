@@ -88,9 +88,9 @@ function MarketingPreview({ compact }: { compact: boolean }) {
 }
 
 const WORKFLOW_STAGES = [
-  { label: "Capture", type: "Trigger", icon: "↙", title: "A new enquiry arrives.", description: "Collect a website form, inbox message or approved data source in one place." },
+  { label: "Capture", type: "Trigger", icon: "", title: "A new enquiry arrives.", description: "Collect a website form, inbox message or approved data source in one place." },
   { label: "Qualify", type: "Condition", icon: "◇", title: "Give every enquiry a clear next step.", description: "Check the brief against your rules, flag missing information and remove duplicate entries." },
-  { label: "Route", type: "Action", icon: "⇄", title: "Put the brief in the right hands.", description: "Create a CRM record and assign the right owner with the context they need." },
+  { label: "Route", type: "Action", icon: "", title: "Put the brief in the right hands.", description: "Create a CRM record and assign the right owner with the context they need." },
   { label: "Follow up", type: "Action", icon: "04", title: "Keep the next action moving.", description: "Schedule the agreed follow-up or create a reminder for your team to review." },
 ];
 

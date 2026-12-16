@@ -136,6 +136,7 @@ export function formatEnquiry(payload: EnquiryPayload): string {
           ["Portfolio", payload.portfolio],
         ];
 
+  rows.push(["Consent to contact",payload.consent ? "Yes" : "No"]);
   const lines = rows
     .filter(([, v]) => Boolean(v && String(v).trim()))
     .map(([k, v]) => `${k}: ${v}`);

@@ -1,3 +1,4 @@
+import { ShopBoard,ShopCredits } from "@/components/work/ShopBoard";
 import {AutomationShelf} from "@/components/work/AutomationShelf";
 import Link from "next/link";
 import Image from "next/image";
@@ -77,9 +78,9 @@ export default async function ServicePage({ params }: Props) {
           <Quote slug={slug} />
           {web && (
             <div className="mt-2 flex flex-wrap gap-x-5">
-              <a className="studio-link" href="#builds">Selected work ↓</a>
-              <a className="studio-link" href="#concepts">Try the concepts ↓</a>
-              <a className="studio-link" href="#pricing">Prices ↓</a>
+              <a className="studio-link" href="#builds">Selected work</a>
+              <a className="studio-link" href="#concepts">Try the concepts</a>
+              <a className="studio-link" href="#pricing">Prices</a>
             </div>
           )}
         </div>
@@ -89,15 +90,15 @@ export default async function ServicePage({ params }: Props) {
           <div>
             <WebViewer />
             <Link className="studio-link mt-3" href={webPath("anvikshiki-journal")}>
-              Anvikshiki Journal · See the build →
+              Anvikshiki Journal · See the build
             </Link>
           </div>
-        ) : render ? null : slug === "b2b-lead-generation" ? (
+        ) : store ? <ShopBoard slug="collection-04"/> : graphic ? <ShopBoard slug="edition-03"/> : render ? null : slug === "b2b-lead-generation" ? (
           <div className="export-scope">
             <small>Redacted archive</small>
             <h2>How we organise a buyer list.</h2>
             <Link href="/work#research" className="studio-link">
-              Review the samples →
+              Review the samples
             </Link>
           </div>
         ) : (
@@ -117,12 +118,12 @@ export default async function ServicePage({ params }: Props) {
             />
             <span className="studio-link">
               {cad
-                ? "Browse and enlarge the sheets ↓"
+                ? "Browse and enlarge the sheets"
                 : film
-                  ? "Watch the films ↓"
+                  ? "Watch the films"
                   : graphic
-                    ? "Open Fold / Field · concept ↗"
-                    : "Try the demo store ↗"}
+                    ? "Open Fold / Field · concept"
+                    : "Try the demo store"}
             </span>
           </Link>
         )}
@@ -155,7 +156,7 @@ export default async function ServicePage({ params }: Props) {
             <div className="filter-list mb-8">
               {CAD_PROJECTS.filter((p) => p.pdfDownload).map((p) => (
                 <a key={p.id} href={p.pdfDownload} download>
-                  {p.title.split(" — ")[0]} · PDF ↓
+                  {p.title.split(" — ")[0]} · PDF
                 </a>
               ))}
             </div>
@@ -165,8 +166,11 @@ export default async function ServicePage({ params }: Props) {
       )}
       {(graphic || store) && (
         <section className="studio-section">
-          <h2>{graphic ? "A gallery identity in three parts." : "A collection you can try."}</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="shop-gallery">
+            <h2>{graphic ? "Prints and catalogue layouts" : "Fragrance and homeware"}</h2>
+            {store && <><ShopBoard slug="ritual-09"/><ShopCredits/></>}
+          </div>
+          <div className="store-shots grid gap-4 sm:grid-cols-3">
             {(graphic ? [46, 45, 47] : [29, 30, 33]).map((id, i) => {
               const v = conceptImage(id);
               return (
@@ -186,7 +190,7 @@ export default async function ServicePage({ params }: Props) {
                     )}
                   </div>
                   <span className="studio-link">
-                    {(graphic ? ["Cobalt", "Relief", "Ink"] : ["Seating", "Lighting", "Tables"])[i]} ↗
+                    {(graphic ? ["Cobalt", "Relief", "Ink"] : ["Seating", "Lighting", "Tables"])[i]}
                   </span>
                 </Link>
               );
@@ -202,7 +206,7 @@ export default async function ServicePage({ params }: Props) {
             className="studio-link"
             href={store ? "/services/graphic-design" : "/services/ecommerce-development"}
           >
-            {store ? "Product graphics" : "Storefront design"} →
+            {store ? "Product graphics" : "Storefront design"}
           </Link>
         </section>
       )}
@@ -222,10 +226,10 @@ export default async function ServicePage({ params }: Props) {
                 <p className="mb-5 text-sm text-ink-muted">{p.note}</p>
                 <div className="mt-auto flex flex-wrap gap-x-6">
                   <Link className="studio-link" href={"/contact?service=" + slug + "&type=" + p.id}>
-                    {p.cta} →
+                    {p.cta}
                   </Link>
                   <a data-service={slug} className="studio-button wa-prime" href={p.href} target="_blank" rel="noreferrer">
-                    WhatsApp ↗
+                    WhatsApp
                   </a>
                 </div>
               </article>
@@ -263,7 +267,7 @@ export default async function ServicePage({ params }: Props) {
             <Link href="/services/ecommerce-development">Ecommerce</Link>
             {["UI design", "Migration", "Maintenance"].map((t) => (
               <Link key={t} href={"/contact?service=" + slug + "&type=" + encodeURIComponent(t)}>
-                {t} ↗
+                {t}
               </Link>
             ))}
           </div>
@@ -276,21 +280,21 @@ export default async function ServicePage({ params }: Props) {
               tools.
             </p>
             <Link className="studio-link mr-5" href="/work/data-technology">
-              More data studies →
+              More data studies
             </Link>
             <Link className="studio-link" href="/data-technology">
-              All data services →
+              All data services
             </Link>
           </>
         )}
         {cad && (
           <Link href={CAD_HIRE_PATH} className="studio-link">
-            Arrange extra drafting capacity →
+            Arrange extra drafting capacity
           </Link>
         )}
         {links.map((l) => (
           <Link className="studio-link mr-4" key={l.path} href={l.path}>
-            {l.name} →
+            {l.name}
           </Link>
         ))}
       </section>

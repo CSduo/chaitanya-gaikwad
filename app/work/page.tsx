@@ -1,14 +1,24 @@
-import {Rail} from "@/components/work/Rail";
-import {AutomationShelf} from "@/components/work/AutomationShelf";
-import {getServiceWhatsAppHref} from "@/lib/site";
-import { HIRE_PATH } from "@/lib/hire";
+import { ShopBoard, ShopCredits } from "@/components/work/ShopBoard";
+import { guestFilms, GuestFilm } from "@/components/work/GuestFilms";
+import { Rail } from "@/components/work/Rail";
+import { AutomationShelf } from "@/components/work/AutomationShelf";
+import { getServiceWhatsAppHref } from "@/lib/site";
+import { SectionNav } from "@/components/work/SectionNav";
+import { RoomLibrary, ArtLibrary } from "@/components/work/Collections";
+import { getServicePricing } from "@/lib/pricing";
+import { studies as reports } from "@/lib/studies";
+import {
+  creditIds,
+  reading,
+  creatorPath,
+  type CitationId,
+} from "@/lib/design-index";
 import Image from "next/image";
 import Link from "next/link";
 import { Container, Breadcrumbs, JsonLd } from "@/components/ui/primitives";
-import { ReadingCard } from "@/components/work/ReadingCard";
+import { ReadingCard, projectImages } from "@/components/work/ReadingCard";
 import { GalleryPlate } from "@/components/work/WorkIndex";
-import { WebsiteGallery } from "@/components/work/WebsiteGallery";
-import { conceptImage, webPath } from "@/lib/web-work";
+import { builtSites, concepts, webPath, type Prototype } from "@/lib/web-work";
 import { StudyLink } from "@/components/services/Report";
 import { hubCaseStudies } from "@/lib/case-studies";
 import {
@@ -16,7 +26,6 @@ import {
   allWorkbooks,
   CAD_DRAWINGS,
   CAD_PROJECTS,
-
 } from "@/lib/portfolio";
 import { FilmPlayer, filmMeta } from "@/components/work/FilmPlayer";
 import {
@@ -36,17 +45,17 @@ const trail = [
   { name: "Home", path: "/" },
   { name: "Work", path: "/work" },
 ];
-const renderingSupport = { href: HIRE_PATH, label: "Book studio capacity" };
 const sections = [
   ["visualisation", "Interiors"],
   ["websites", "Websites"],
   ["film", "Film"],
   ["cad", "CAD"],
   ["design", "Graphics & shops"],
-  ["data", "Data & technology"],
+  ["data", "Data"],
   ["automation", "Automation"],
   ["research", "Research"],
 ];
+const webCredits: CitationId[] = ["c0", "c1", "c2", "c15", "c3", "c9", "c11"];
 function Heading({
   title,
   action,
@@ -59,53 +68,124 @@ function Heading({
   return (
     <div className="chapter-head">
       <h2>{title}</h2>
-      <Link href={url} className="studio-link">
+      <Link className="studio-link" href={url}>
         {action}
       </Link>
     </div>
   );
 }
-function OwnCard({
-  slug,
-  title,
-  n,
-}: {
-  slug: string;
-  title: string;
-  n: number;
-}) {
-  const v = conceptImage(n);
-  const service =
-    slug === "edition-03" ? "graphic-design" : slug === "specification-05" ? "website-design-development" : "ecommerce-development";
+function Sample({ project }: { project: Prototype }) {
   return (
-    <article className="own-card">
-      <Link href={webPath(slug)}>
-        <span>
-          <Image
-            src={v.src}
-            alt={v.alt}
-            fill
-            unoptimized
-            className="object-cover"
-          />
+    <Link href={webPath(project.slug)} className="sample-card">
+      <span className="sample-photo">
+        <Image
+          src={"/media/web/" + project.slug + ".jpg"}
+          alt={project.title + " website preview"}
+          fill
+          unoptimized
+          className="object-contain"
+        />
+      </span>
+      {["ritual-09", "collection-04", "edition-03"].includes(project.slug) && (
+        <span className="web-extras">
+          {[1, 2].map((i) => (
+            <Image
+              key={i}
+              src={"/media/web/" + project.slug + "-" + i + ".jpg"}
+              width={540}
+              height={365}
+              alt={project.tabs[i] + " page"}
+              unoptimized
+            />
+          ))}
         </span>
-        <h3>{title}</h3>
-      </Link>
-      <p className="byline">XIYÀTO · Interactive concept</p>
-      <Link
-        className="studio-link"
-        href={"/contact?service=" + service + "&project=" + slug}
-      >
-        Discuss a similar project
-      </Link>
-    </article>
+      )}
+      <span className="sample-line">
+        <b>{project.title}</b>
+        <small>Studio concept</small>
+      </span>
+      <span className="open-label">Try the website</span>
+    </Link>
+  );
+}
+function WebsiteExamples() {
+  const prices = getServicePricing("website-design-development");
+  return (
+    <>
+      <div className="sample-actions web-prices">
+        {prices.map((p) => (
+          <a key={p.id} href={p.href} rel="noreferrer" target="_blank">
+            {p.id === "web-build" ? "New website" : "Redesign"} from{" "}
+            {"$" + p.amount}
+          </a>
+        ))}
+      </div>
+      <Rail title="Website examples" className="shelves web-samples">
+        {webCredits
+          .filter((id) => projectImages(id).length > 0)
+          .map((id) => (
+            <ReadingCard id={id} key={id} />
+          ))}
+        {builtSites
+          .filter((s) => s.slug !== "export-brand-website")
+          .map((s) => (
+            <article key={s.slug}>
+              <Link href={webPath(s.slug)} className="sample-card">
+                <span className="sample-photo">
+                  <Image
+                    src={
+                      s.slug === "anvikshiki-journal"
+                        ? "/media/web/anvikshiki-mobile.webp"
+                        : "/media/web/studio-v1-desktop.jpg"
+                    }
+                    alt={s.title + " website"}
+                    fill
+                    unoptimized
+                    className="object-cover object-top"
+                  />
+                </span>
+                <span className="sample-line">
+                  <b>{s.title}</b>
+                </span>
+                <span className="open-label">See the build</span>
+              </Link>
+              {s.liveUrl && (
+                <a
+                  href={s.liveUrl}
+                  target="_blank"
+                  className="visit-link"
+                  rel="noreferrer"
+                >
+                  Visit website
+                </a>
+              )}
+            </article>
+          ))}
+        {concepts.map((c) => (
+          <Sample project={c} key={c.slug} />
+        ))}
+      </Rail>
+      <div className="sample-actions">
+        <Link
+          className="studio-link"
+          href="/work/websites/export-brand-website"
+        >
+          Export website
+        </Link>
+        <Link
+          className="studio-link"
+          href="/contact?service=website-design-development"
+        >
+          Send your brief
+        </Link>
+      </div>
+    </>
   );
 }
 export default function WorkPage() {
-  const studies = hubCaseStudies();
   const videos = allVideos();
-  const sheets = CAD_PROJECTS.map((project) =>
-    CAD_DRAWINGS.find((d) => d.project === project.id && d.role === "output"),
+  const sheets = CAD_PROJECTS.map((p) =>
+    CAD_DRAWINGS.find((d) => d.project === p.id && d.role === "output"),
   ).filter((d) => d !== undefined);
   return (
     <>
@@ -115,162 +195,90 @@ export default function WorkPage() {
           name: ROUTE_SEO.work.metaTitle,
           description: ROUTE_SEO.work.metaDescription,
           path: "/work",
-          items: studies.map((s) => ({
+          items: hubCaseStudies().map((s) => ({
             name: s.projectName,
             path: "/work/" + s.slug,
           })),
         })}
       />
-      <Container width="page" className="work-index pt-6">
+      <Container width="page" className="work-index pt-4">
         <Breadcrumbs trail={trail} />
         <header className="mast">
           <h1>Selected work</h1>
-          <p>
-            Studio projects and independent work we admire.
-          </p>
         </header>
-        <nav className="jump" aria-label="Portfolio sections">
-          {sections.map(([id, title]) => (
-            <a key={id} href={"#" + id}>
-              {title}
-            </a>
-          ))}
-        </nav>
+        <SectionNav items={sections} />
         <section id="visualisation" className="opening">
-          <GalleryPlate
-            items={[16, 13, 25, 20].map(conceptImage)}
-            heading="Rooms in changing light"
-            description="A brushed steel island catches the daylight. Switch rooms to compare how timber, coloured walls and glass change the mood."
-            href="/work/interior-visualisation-studies"
-            action="Read the interior study"
-            first
+          <Heading
+            title="Interiors"
+            url="/work/interior-visualisation-studies"
+            action="$10 per image"
           />
-          <Rail title="Interior studies" className="room-strip">
-            <GalleryPlate
-              items={[15, 17, 22, 27].map(conceptImage)}
-              heading="A coastal stay"
-              description="Four hospitality studies, from an early morning bedroom to a roof terrace at dusk."
-              href="/services/visualisation-image-production#gallery"
-              action="Open the render library"
-            />
-            <ReadingCard id="c12" />
-          </Rail>
-          <div className="quote-row">
-            <Link
-              className="studio-button"
-              href="/contact?service=visualisation-image-production"
-            >
-              Request a render quote
-            </Link>
-            <Link
-              className="studio-link"
-              href="/services/visualisation/interior-rendering"
-            >
-              Interior rendering
-            </Link>
-            <Link className="studio-link" href={renderingSupport.href}>{renderingSupport.label}</Link>
-          </div>
+          <RoomLibrary />
+          {projectImages("c12").length > 0 && (
+            <div className="max-w-sm">
+              <ReadingCard id="c12" />
+            </div>
+          )}
         </section>
         <section id="websites" className="chapter">
           <Heading
             title="Websites"
             url="/services/website-design-development#pricing"
-            action="Compare redesign and build prices"
+            action="Website pricing"
           />
-          <WebsiteGallery compact />
-          <Rail title="Website designers" className="web-strip">
-            <ReadingCard id="c0" />
-            <ReadingCard id="c1" />
-            <ReadingCard id="c2" />
-            <ReadingCard id="c15" />
-          </Rail>
-          <div className="quote-row">
-            <Link
-              className="studio-button"
-              href="/services/website-design-development#concepts"
-            >
-              Try ten interactive concepts
-            </Link>
-            <Link
-              className="studio-link"
-              href="/contact?service=website-design-development"
-            >
-              Request a website quote
-            </Link>
-          </div>
+          <WebsiteExamples />
         </section>
         <section id="film" className="chapter">
           <Heading
-            title="In motion"
-            url="/services/ai-video-production"
-            action="Plan a film"
+            title="Films"
+            url="/services/ai-video-production#films"
+            action="Film production"
           />
           <Rail title="Films" className="film-strip">
-            {videos.slice(0, 2).map((v) => (
-              <FilmPlayer film={v}
+            {videos.map((v) => (
+              <FilmPlayer
+                film={v}
                 key={v.slug}
+                description=""
                 meta={filmMeta(v)}
                 headingLevel="h3"
               />
             ))}
-            <ReadingCard id="c8" />
-            {videos.slice(2).map((v) => (
-              <FilmPlayer film={v}
-                key={v.slug}
-                meta={filmMeta(v)}
-                headingLevel="h3"
-              />
+            {guestFilms.map((item) => (
+              <GuestFilm key={item.clip.src} item={item} />
             ))}
-            <div className="paper-links">
-              <Link href="/work/sultanah-moon-chair-cinematic-campaign">
-                Behind the Moon Chair film
-              </Link>
-              <Link href="/services/ai-video-production#films">
-                All seven films
-              </Link>
-            </div>
           </Rail>
         </section>
         <section id="cad" className="chapter">
           <Heading
             title="Drawing sets"
             url="/services/cad-technical-production#drawings"
-            action="Inspect all drawing sets"
+            action="See all sheets"
           />
           <div className="pair">
             <GalleryPlate
               items={sheets}
               technical
-              heading="From plan to detail"
-              description="Select a sheet, then enlarge it to check the dimensions, annotations and material notes."
+              heading="Plan to detail"
+              description="Tap a sheet to inspect the drawing."
               href="/work/bahrain-luxury-interior-cad-package"
-              action="Read the Bahrain case study"
+              action="Bahrain case study"
             />
-            <div>
-              <div className="paper-links">
-                {CAD_PROJECTS.map((p, i) => (
-                  <Link
-                    href={
-                      p.pdfDownload ||
-                      "/services/cad-technical-production#drawings"
-                    }
-                    key={p.id}
-                  >
-                    <span>
-                      {String(i + 1).padStart(2, "0")}　{p.title}
-                    </span>
-                    <span className="label">
-                      {p.pdfDownload ? "PDF" : "View"}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href="/contact?service=cad-technical-production"
-                className="studio-button mt-6"
-              >
-                Request a CAD quote
-              </Link>
+            <div className="paper-links">
+              {CAD_PROJECTS.map((p) => (
+                <Link
+                  key={p.id}
+                  href={
+                    p.pdfDownload ||
+                    "/services/cad-technical-production#drawings"
+                  }
+                >
+                  <span>{p.title}</span>
+                  <span className="label">
+                    {p.pdfDownload ? "PDF" : "View"}
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -278,80 +286,101 @@ export default function WorkPage() {
           <Heading
             title="Graphics & shops"
             url="/services/graphic-design"
-            action="Explore graphic design"
+            action="Graphic design"
           />
-          <Rail title="Graphics and shops">
-            <OwnCard n={46} title="Fold / Field" slug="edition-03" />
-            <ReadingCard id="c14" />
-            <OwnCard n={29} title="Object Nº 04" slug="collection-04" />
-            <ReadingCard id="c3" />
-            <OwnCard n={34} title="Ritual / 09" slug="ritual-09" />
-            <ReadingCard id="c9" />
-            <ReadingCard id="c6" />
-            <ReadingCard id="c10" />
-            <OwnCard n={37} title="Series 05" slug="specification-05" />
+          <ArtLibrary />
+          <Rail title="Graphics and shops" className="shop-boards">
+            {["collection-04", "ritual-09", "edition-03"].map((slug) => (
+              <ShopBoard key={slug} slug={slug} />
+            ))}
           </Rail>
+          <ShopCredits />
+          {projectImages("c14").length > 0 && (
+            <div className="max-w-sm">
+              <ReadingCard id="c14" />
+            </div>
+          )}
           <Link
-            className="studio-link mt-5"
+            className="studio-link mt-3"
             href="/services/ecommerce-development"
           >
-            Explore ecommerce development
+            Explore ecommerce
           </Link>
         </section>
         <section id="data" className="chapter">
           <Heading
-            title="Data & technology"
+            title="Data studies"
             url="/work/data-technology"
-            action="Filter all seven studies"
+            action="All seven studies"
           />
-          <p className="folio-intro">
-            Reconcile a payment, check an inventory migration or trace a late
-            order. Each studio study gives the source, calculation and
-            exceptions.
+          <p className="text-sm mb-2">
+            One dataset check and a findings report from $50.
           </p>
           <Rail title="Data studies" className="data-picks">
-            {[
-              "order-flow",
-              "invoice-matching",
-              "stock-migration",
-              "retail-quality",
-            ].map((slug) => (
-              <StudyLink slug={slug} key={slug} />
+            {reports.map((s) => (
+              <StudyLink key={s.slug} slug={s.slug} />
             ))}
-            {["monthly-report","steel-faults","form-regression"].map(slug=><StudyLink slug={slug} key={slug} />)}
-            <ReadingCard id="c11" />
           </Rail>
         </section>
         <section id="automation" className="chapter">
-<Heading title="Automation" url="/services/automation-workflow-systems" action="Discuss a workflow"/>
-<AutomationShelf/>
-</section>
-<section id="research" className="chapter">
+          <Heading
+            title="Automation"
+            url="/services/automation-workflow-systems"
+            action="Plan a workflow"
+          />
+          <AutomationShelf />
+        </section>
+        <section id="research" className="chapter">
           <Heading
             title="Research workbooks"
             url="/services/b2b-lead-generation"
-            action="Request buyer research"
+            action="Buyer research"
           />
-          <p className="folio-intro">
-            Redacted samples show the columns and the handover format.
-          </p>
           <Rail title="Research workbooks" className="research-list">
             {allWorkbooks().map((w) => (
               <Link key={w.slug} href={"/work/research/" + w.slug}>
-                <Image src={"/media/research/"+w.slug+".svg"} width={920} height={512} alt={"Preview of the "+w.region+" research workbook structure"} unoptimized />
+                <Image
+                  src={"/media/research/" + w.slug + ".svg"}
+                  width={920}
+                  height={512}
+                  alt={
+                    "Preview of the " +
+                    w.region +
+                    " research workbook structure"
+                  }
+                  unoptimized
+                />
                 <h3>{w.title}</h3>
-                <p>{w.region} · {w.sheetCount} {w.sheetCount===1?"sheet":"sheets"}</p>
+                <p>
+                  {w.region} · {w.sheetCount}{" "}
+                  {w.sheetCount === 1 ? "sheet" : "sheets"}
+                </p>
               </Link>
             ))}
           </Rail>
         </section>
+        <details className="references">
+          <summary>Independent designers &amp; project credits</summary>
+          {creditIds.map((id) => (
+            <Link href={creatorPath(id)} key={id}>
+              {reading[id].name} · {reading[id].author}
+            </Link>
+          ))}
+        </details>
         <section className="chapter">
           <Heading
-            title="Have a project in mind?"
-            action="Send a project brief"
+            title="Start a project"
+            action="Send a brief"
             url="/contact"
           />
-          <a className="studio-button wa-prime" href={getServiceWhatsAppHref()} rel="noreferrer" target="_blank">Discuss it on WhatsApp</a>
+          <a
+            className="studio-button wa-prime"
+            href={getServiceWhatsAppHref()}
+            rel="noreferrer"
+            target="_blank"
+          >
+            Discuss it on WhatsApp
+          </a>
         </section>
       </Container>
     </>

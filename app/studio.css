@@ -767,7 +767,7 @@ html {
 }
 
 .studio-button.wa-prime{background:#08583f;color:#fff;text-decoration:none;gap:10px}
-.studio-button.wa-prime:before{content:"";height:13px;width:16px;border:1.5px solid;border-radius:6px 6px 6px 1px;display:inline-block;flex:none}
+
 .studio-button.wa-prime:hover,.studio-button.wa-prime:focus-visible{background:#023c2a;color:#fff}
 .live-links{display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid #ddd;padding:12px 0}
 .live-links a{font-size:.9rem;display:inline-flex;min-height:40px;align-items:center;text-decoration:underline;text-underline-offset:5px}

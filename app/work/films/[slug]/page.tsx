@@ -101,14 +101,14 @@ export default async function FilmPage({ params }: { params: Promise<{ slug: str
                   href={SERVICE_PATH}
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-xs bg-ink px-6 text-sm font-semibold text-paper transition-colors hover:bg-accent"
                 >
-                  AI video production <span aria-hidden="true">&rarr;</span>
+                  AI video production
                 </Link>
                 {caseStudy ? (
                   <Link
                     href={`/work/${caseStudy.slug}`}
                     className="inline-flex min-h-[48px] items-center gap-2 rounded-xs border border-rule-strong px-6 text-sm font-semibold text-ink transition-colors hover:border-ink"
                   >
-                    Read the case study <span aria-hidden="true">&rarr;</span>
+                    Read the case study
                   </Link>
                 ) : null}
               </div>
@@ -137,7 +137,7 @@ export default async function FilmPage({ params }: { params: Promise<{ slug: str
                 screens.
               </p>
               <Link href={SERVICE_PATH} className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink underline decoration-rule-strong underline-offset-4 hover:text-accent">
-                See the AI video production service <span aria-hidden="true">&rarr;</span>
+                See the AI video production service
               </Link>
             </div>
           </div>

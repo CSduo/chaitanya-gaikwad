@@ -156,7 +156,7 @@ export function Gallery({ images }: { images: MediaItem[] }) {
                 onClick={() => step(-1)}
                 className="min-h-[44px] px-3 text-sm text-paper/80 transition-colors hover:text-paper"
               >
-                &larr; Previous
+                Previous
               </button>
               <p className="hidden max-w-md truncate text-xs text-paper/60 sm:block">
                 {current.caption ?? current.alt}
@@ -166,7 +166,7 @@ export function Gallery({ images }: { images: MediaItem[] }) {
                 onClick={() => step(1)}
                 className="min-h-[44px] px-3 text-sm text-paper/80 transition-colors hover:text-paper"
               >
-                Next &rarr;
+                Next
               </button>
             </div>
           ) : null}

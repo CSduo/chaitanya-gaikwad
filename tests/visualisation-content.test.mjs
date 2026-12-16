@@ -58,7 +58,7 @@ test("/guides does not 404: it forwards to the guide until a guides index exists
   assert.equal(rule.permanent, false, "temporary, so a later /guides hub is not shadowed by a cached 308");
 });
 
-test("the hire page and guide are linked from the header, footer, /services, the 3D page and /work", () => {
+test("the hire page and guide are linked from the header, footer, /services, the 3D page while Work leads with renders", () => {
   const services = PRIMARY_NAV.find((item) => item.label === "Services");
   assert.ok(services?.children?.some((c) => c.href === HIRE_PATH), "header Services menu must link the hire page");
   const footer = source("components/site/Footer.tsx");
@@ -70,7 +70,10 @@ test("the hire page and guide are linked from the header, footer, /services, the
   assert.match(source("app/services/page.tsx"), /<HireLinks \/>/);
   const servicePage = source("app/services/[slug]/page.tsx");
   assert.match(servicePage, /service\.slug === "visualisation-image-production" \? \(\s*<Section id="hire"/);
-  assert.match(source("app/work/page.tsx"), /href: HIRE_PATH/);
+  const work = source("app/work/page.tsx");
+  assert.doesNotMatch(work, /HIRE_PATH|Book studio capacity|Request a render quote/);
+  assert.match(work, /<RoomLibrary\s*\/>/);
+  assert.match(work, /\$10 per image/);
   // The pages link each other, the 3D service, /work and the contact form with the visualisation service preselected.
   const hire = source("app/hire-a-3d-visualiser/page.tsx");
   for (const needle of ["GUIDE_PATH", "/services/visualisation-image-production", "/work", "/contact?service=visualisation-image-production"]) {
@@ -140,7 +143,7 @@ test("films are real <video preload=\"none\"> elements whose VideoObject carries
   const proof = source("components/home/ServiceProof.tsx");
   assert.ok(!proof.includes("VideoGallery"), "the video service gallery must not be click-to-load");
   assert.match(proof, /<FilmPlayer film=\{film\}/);
-  assert.match(source("app/work/page.tsx"), /<FilmPlayer film=\{v\}/);
+  assert.match(source("app/work/page.tsx"), /<FilmPlayer\s+film=\{v\}/);
   assert.match(source("app/work/[slug]/page.tsx"), /filmBySrc\(v\.src\)/);
 });
 

@@ -141,7 +141,7 @@ function founderNode() {
   return {
     "@type": "Person",
     "@id": FOUNDER_ID,
-    name: person?.name ?? "Chaitanya Gaikwad",
+    name: person?.name ?? "Xiyato Saanvi",
     // Same role string as the /company/people page renders.
     jobTitle: person?.role ?? "Founder",
     url: absoluteUrl("/company/people"),

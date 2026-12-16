@@ -74,7 +74,7 @@ export default async function Study({ params }: Props) {
           <p>
             {s.url ? (
               <a className="underline underline-offset-4" href={s.url}>
-                {s.source} ↗
+                {s.source}
               </a>
             ) : (
               s.source
@@ -92,10 +92,11 @@ export default async function Study({ params }: Props) {
         </section>
       </div>
       <section className="studio-section">
-        <h2>Apply this to your project.</h2>
+        <h2>Discuss a similar study</h2>
+        <p className="mb-3">A first check of one dataset starts at $50. We quote separately for integrations and ongoing reporting.</p>
         {related.map((d) => (
           <Link key={d.slug} className="studio-link mr-6" href={"/services/" + d.slug}>
-            {d.name} →
+            {d.name}
           </Link>
         ))}
         <Quote slug={related[0].slug} project={s.slug} />

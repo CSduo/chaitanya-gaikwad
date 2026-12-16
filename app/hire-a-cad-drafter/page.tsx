@@ -72,13 +72,13 @@ export default function HireCadDrafterPage() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[50px] items-center gap-2 rounded-xs bg-[#1f7a4d] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#17603c]"
                 >
-                  Message us on WhatsApp <span aria-hidden="true">↗</span>
+                  Message us on WhatsApp
                 </a>
                 <Link
                   href={CONTACT_HREF}
                   className="inline-flex min-h-[50px] items-center gap-2 rounded-xs bg-ink px-6 text-sm font-semibold text-paper transition-colors hover:bg-accent"
                 >
-                  Send your drawings <span aria-hidden="true">→</span>
+                  Send your drawings
                 </Link>
               </div>
             </div>
@@ -127,7 +127,7 @@ export default function HireCadDrafterPage() {
               <Eyebrow>Deliverables</Eyebrow>
               <h2 className="display mt-5 text-3xl">What you receive.</h2>
               <Link href={SERVICE_PATH} className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink underline decoration-rule-strong underline-offset-4 hover:text-accent">
-                Full CAD drafting service <span aria-hidden="true">→</span>
+                Full CAD drafting service
               </Link>
             </div>
             <div className="lg:col-span-8">

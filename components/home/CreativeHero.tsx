@@ -60,7 +60,7 @@ export function CreativeHero() {
         <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4 border-t border-white/20 pt-5 sm:mt-9 lg:grid-cols-[1fr_1fr_1fr_1fr_1.35fr]">
           {FEATURED_SERVICES.map(({ slug, label }) => {
             const price = getServicePricing(slug)[label === "New website" ? 1 : 0];
-            return <a key={label} href={price.href} target="_blank" rel="noopener noreferrer" className="group min-w-0" data-service={slug}>
+            return <a key={label} href={price.href} target="_blank" rel="noopener noreferrer" className="group min-w-0 hero-rate" data-service={slug}>
               <span className="block text-[11px] text-zinc-300">{label} </span>
               <span className="mt-1 block text-[9px] text-zinc-400">From USD</span>
               <span className="font-mono text-xl text-white sm:text-2xl">${price.amount}<span className="ml-1 text-[10px] text-zinc-400">/ {price.unit}</span></span><span className="sr-only"> Enquire on WhatsApp</span>

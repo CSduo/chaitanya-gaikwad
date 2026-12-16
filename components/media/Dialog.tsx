@@ -165,7 +165,7 @@ export function DialogNav({
         onClick={onPrev}
         className="inline-flex min-h-[44px] items-center px-3 text-sm text-paper/80 transition-colors hover:text-paper"
       >
-        &larr; <span className="ml-2 hidden sm:inline">Previous</span>
+        Previous
       </button>
       <p className="min-w-0 flex-1 truncate text-center text-sm text-paper/70">
         {caption ? <span className="hidden sm:inline">{caption} · </span> : null}
@@ -178,7 +178,7 @@ export function DialogNav({
         onClick={onNext}
         className="inline-flex min-h-[44px] items-center px-3 text-sm text-paper/80 transition-colors hover:text-paper"
       >
-        <span className="mr-2 hidden sm:inline">Next</span> &rarr;
+        Next
       </button>
     </div>
   );

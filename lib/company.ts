@@ -26,8 +26,8 @@ export type Person = {
 
 export const PEOPLE: Person[] = [
   {
-    slug: "chaitanya-gaikwad",
-    name: "Chaitanya Gaikwad",
+    slug: "xiyato-saanvi",
+    name: "Xiyato Saanvi",
     role: "Founder",
     type: "founder",
     disciplines: [
@@ -39,18 +39,10 @@ export const PEOPLE: Person[] = [
       "Website design & development",
     ],
     biography: [
-      "Chaitanya Gaikwad founded XIYÀTO to bring the drawings, imagery and websites for a project under one brief.",
-      "He agrees the scope, coordinates production and reviews the handover. Independent specialists join when a project calls for their skills.",
+      "Xiyato Saanvi founded XIYÀTO to bring the drawings, imagery and websites for a project under one brief.",
+      "The studio agrees the scope, coordinates production and reviews the handover. Independent specialists join when a project calls for their skills.",
     ],
     responsibilities: ["Agree the brief and review dates", "Coordinate production", "Check final files and manage handover"],
-    image: {
-      // Supplied portrait, cropped to 4:5 with no retouching. A 1:1 derivative
-      // sits alongside it at /media/people/founder-1x1.jpg for compact contexts.
-      src: "/media/people/founder-4x5.jpg",
-      width: 1000,
-      height: 1250,
-      alt: "Chaitanya Gaikwad, founder of XIYÀTO, in a head-and-shoulders portrait facing the camera, wearing an open patterned shirt over a dark collared top against a plain pale wall.",
-    },
     visible: true,
     order: 1,
   },

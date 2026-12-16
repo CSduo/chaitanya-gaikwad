@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Trail } from "@/components/services/Studio";
@@ -22,8 +21,8 @@ export default function People() {
           ["People", "/company/people"],
         ]}
       />
-      <JsonLd data={personSchema({ name: p.name, role: p.role, path: "/company/people", image: p.image?.src })} />
-      <div className="studio-split">
+      <JsonLd data={personSchema({ name: p.name, role: p.role, path: "/company/people" })} />
+      <div className="max-w-2xl">
         <div>
           <p className="label">{p.role}</p>
           <h1>{p.name}</h1>
@@ -33,27 +32,18 @@ export default function People() {
             </p>
           ))}
           <Link className="studio-link" href="/contact">
-            Discuss a project →
+            Discuss a project
           </Link>
         </div>
-        {p.image && (
-          <Image
-            {...p.image}
-            alt={p.image.alt}
-            sizes="(min-width:768px) 460px,92vw"
-            loading="eager"
-            className="max-w-md w-full mx-auto"
-          />
-        )}
       </div>
       <section className="studio-section">
         <h2>Who reviews your work?</h2>
         <p className="intro">
-          Chaitanya reviews production files with you. Your project lead signs off on design decisions,
+          Xiyato Saanvi reviews production files with you. Your project lead signs off on design decisions,
           measurements and commercial rules before the files go into use.
         </p>
         <Link className="studio-link" href="/work">
-          Browse studio work →
+          Browse studio work
         </Link>
       </section>
     </Container>

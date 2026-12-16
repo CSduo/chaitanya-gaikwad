@@ -73,7 +73,7 @@ export function Specialist({
               Flag distributors separately. Exclude unrelated retail outlets.
             </p>
             <Link href="/work/research/electronics-middle-east-selected-leads" className="studio-link mt-4">
-              See a redacted Gulf sample →
+              See a redacted Gulf sample
             </Link>
           </div>
         ) : (
@@ -95,7 +95,7 @@ export function Specialist({
         ))}
       </div>
       <Link className="studio-link" href={"/services/" + spec.parent}>
-        See {parent.name.toLowerCase()} scope →
+        See {parent.name.toLowerCase()} scope
       </Link>
     </Container>
   );
