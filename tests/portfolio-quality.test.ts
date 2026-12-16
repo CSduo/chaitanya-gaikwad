@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import nextConfig from "../next.config";
 import { concepts, webProjects, webPath, screenImage } from "../lib/web-work";
+import { WORKBOOKS } from "../lib/portfolio";
 import previews from "../lib/preview-sizes.json";
 import sitemap from "../app/sitemap";
 
@@ -23,6 +24,11 @@ test("One canonical gallery retains individual project bookmarks and every scree
   }
   for (const item of concepts) {
     item.tabs.forEach((_, i) => assert(website[0].images?.includes("https://xiyato.uk" + screenImage(item.slug,i))));
+  }
+  for (const item of WORKBOOKS) {
+    const rule = redirects.find(r => r.source === "/work/research/" + item.slug);
+    assert.equal(rule?.destination, "/work#sample-" + item.slug);
+    assert.equal(rule?.permanent, true);
   }
   assert(!entries.some(item => /creators|#/.test(item.url)));
   assert(!readdirSync("public/media").includes("creators"));

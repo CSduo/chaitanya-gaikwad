@@ -185,6 +185,8 @@ export type Workbook = {
   order: number;
 };
 
+export const workbookPath = (slug: string) => "/work#sample-" + slug;
+
 export const WORKBOOKS: Workbook[] = [
   {
     slug: "cleaned-premium-fabric-import-buyer-shortlist",

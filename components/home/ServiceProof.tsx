@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ImageGrid, type LightboxItem } from "@/components/media/viewers";
 import { FilmPlayer, filmMeta } from "@/components/work/FilmPlayer";
-import { CAD_DRAWINGS, CAD_PROJECTS, WORKBOOKS, allVideos, allWebsites } from "@/lib/portfolio";
+import { CAD_DRAWINGS, CAD_PROJECTS, WORKBOOKS, workbookPath, allVideos, allWebsites } from "@/lib/portfolio";
 import { VISUALS, activeVisualGroups, isConceptVisual, type VisualGroup } from "@/lib/visuals";
 import type { ServiceSlug } from "@/lib/services";
 import { CadInspectionModal } from "@/components/work/CadInspectionModal";
@@ -221,7 +221,7 @@ function GrowthProof() {
           <p className="label">{w.region}</p>
           <h3 className="display mt-3 text-lg leading-snug">
             <a
-              href={`/work#sample-${w.slug}`}
+              href={workbookPath(w.slug)}
               className="inline-flex min-h-[44px] items-center transition-colors after:absolute after:inset-0 hover:text-accent"
             >
               {w.title}

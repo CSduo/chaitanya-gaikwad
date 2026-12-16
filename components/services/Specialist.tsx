@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { workbookPath } from "@/lib/portfolio";
 import { Breadcrumbs, Container, JsonLd } from "@/components/ui/primitives";
 import { getSpecialism, specialismBreadcrumbTrail } from "@/lib/specialisms";
 import { breadcrumbSchema, serviceSchema } from "@/lib/seo";
@@ -72,7 +73,7 @@ export function Specialist({
               Include a practice with a relevant fit-out portfolio and a documented role in specifying materials.
               Flag distributors separately. Exclude unrelated retail outlets.
             </p>
-            <a href="/work#sample-electronics-middle-east-selected-leads" className="studio-link mt-4">
+            <a href={workbookPath("electronics-middle-east-selected-leads")} className="studio-link mt-4">
               See a redacted Gulf sample
             </a>
           </div>

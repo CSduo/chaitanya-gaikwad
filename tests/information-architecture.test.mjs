@@ -79,12 +79,18 @@ test("/work is a real, indexable hub: no redirect, in the sitemap with a content
   assert.equal(PRIMARY_NAV.find((item) => item.label === "Work")?.href, "/work");
 });
 
-test("every legacy /work/<category> URL redirects in one hop instead of 404ing", () => {
-  // Category slugs were once paths under /work; none is a case study, so each needs a rule.
+test("work categories resolve as a gallery or a direct permanent redirect", () => {
+  // Website examples now share one indexable page.
   const caseStudySlugs = new Set(allCaseStudies().map((c) => c.slug));
   for (const { slug } of WORK_CATEGORIES) {
     assert.ok(!caseStudySlugs.has(slug), `${slug} collides with a case study`);
     const rule = pathRules.find((r) => r.source === `/work/${slug}`);
+    if (slug === "websites") {
+      assert.equal(rule, undefined);
+      assert.ok(sitemapUrls.has("https://xiyato.uk/work/websites"));
+      assert.ok(existsSync(join("app", "work", "websites", "page.tsx")));
+      continue;
+    }
     assert.ok(rule, `/work/${slug} has no redirect and would 404`);
     assert.equal(rule.permanent, true);
     assert.ok(!redirects(rule.destination), `/work/${slug} -> ${rule.destination} is a second hop`);

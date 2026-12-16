@@ -1,4 +1,4 @@
-import { WORKBOOKS } from "./lib/portfolio";
+import { WORKBOOKS, workbookPath } from "./lib/portfolio";
 import type { NextConfig } from "next";
 import { webProjects, webPath } from "./lib/web-work";
 
@@ -83,7 +83,7 @@ const nextConfig: NextConfig = {
 
       ...WORKBOOKS.map(({ slug }) => ({
         source: "/work/research/" + slug,
-        destination: "/work#sample-" + slug,
+        destination: workbookPath(slug),
         permanent: true as const,
       })),
       // Move every previous website address to its own gallery panel.
@@ -136,7 +136,7 @@ const nextConfig: NextConfig = {
       { source: "/work/research", destination: "/work", permanent: true },
       { source: "/work/saudi-market-entry-lead-intelligence", destination: "/services/b2b-lead-generation", permanent: true },
       { source: "/work/hotel-linen-export-market-programme", destination: "/services/b2b-lead-generation", permanent: true },
-      { source: "/work/automotive-showroom-target-mapping", destination: "/work/research/automotive-showroom-lead-intelligence", permanent: true },
+      { source: "/work/automotive-showroom-target-mapping", destination: "/work#sample-automotive-showroom-lead-intelligence", permanent: true },
 
       // ---- Retired research workbook (removed Aug 2026; returned 404 with no redirect) ----
       { source: "/work/research/saudi-riyadh-jeddah-55-lead-intelligence", destination: "/services/growth/middle-east-market-intelligence", permanent: true },

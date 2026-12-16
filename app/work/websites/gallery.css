@@ -1,4 +1,5 @@
 .site-book {padding-bottom:48px;--book-rule:#dfdfdf}
+.site-book nav[aria-label="Breadcrumb"] {margin:0 0 12px}
 .site-book header,.book-title,.book-actions,.book-rates,.book-offers {display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap}
 .site-book header,.book-title {justify-content:space-between}
 .site-book header {margin:16px 0 0;border-bottom:1px solid var(--book-rule);padding-bottom:14px}
@@ -42,7 +43,7 @@
   .book-rates {gap:10px}
   .site-book .book-rates a {font-size:clamp(11px,3.3vw,13px)}
   .book-rates a,.book-offers a {font-size:13px}
-  .book-project,.view-marker {scroll-margin-top:175px}
+  .book-project,.view-marker {scroll-margin-top:210px}
   .book-title {padding:12px 0}
   .book-title p {font-size:12px}
   .screen-set {grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px}
