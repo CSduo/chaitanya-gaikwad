@@ -1,3 +1,6 @@
+import "@/components/services/GameModelGallery.css";
+import { GameModelGallery } from "@/components/services/GameModelGallery";
+import { GAME_SERVICE, radio, spacecraft } from "@/lib/game-models";
 import { ShopBoard } from "@/components/work/ShopBoard";
 import {AutomationShelf} from "@/components/work/AutomationShelf";
 import Link from "next/link";
@@ -34,7 +37,10 @@ export async function generateMetadata({ params }: Props) {
   const service = getService(slug);
   if (!service) return {};
   const seo = SERVICE_SEO[slug];
-  return pageMetadata({ title: seo.metaTitle, description: seo.metaDescription, path: "/services/" + slug });
+  return pageMetadata({
+    title: seo.metaTitle, description: seo.metaDescription, path: "/services/" + slug,
+    image: slug === GAME_SERVICE ? spacecraft.views[0].src : undefined,
+  });
 }
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
@@ -44,6 +50,7 @@ export default async function ServicePage({ params }: Props) {
   const answers = serviceAnswers[slug] ?? d;
   const data = "study" in d;
   if (data && !findStudy(d.study)) notFound();
+  const games = slug === GAME_SERVICE;
   const web = slug === "website-design-development",
     cad = slug === "cad-technical-production",
     render = slug === "visualisation-image-production",
@@ -74,6 +81,24 @@ export default async function ServicePage({ params }: Props) {
               ]
         }
       />
+      {games ? (
+        <header className="model-intro">
+          <div>
+            <p className="label">Creative &amp; Engineering</p>
+            <h1>{d.heading}</h1>
+            <p className="intro">{d.summary}</p>
+          </div>
+          <GameModelGallery model={spacecraft} />
+          <div>
+            <Quote slug={slug} />
+            <div className="mt-4 text-sm leading-relaxed text-ink-muted">
+              <p>Nullstrike · Two levels of detail, one material per model and 2K textures.</p>
+              <p>16,812 triangles up close · 7,406 at a distance</p>
+              <a href="#harbour-radio" className="studio-link mt-2">See the radio prop</a>
+            </div>
+          </div>
+        </header>
+      ) : (
       <header className={render ? "flex flex-wrap items-end justify-between gap-x-12 gap-y-4" : "studio-split"}>
         <div>
           <p className="label">{data ? "Data & Technology" : "Creative & Engineering"}</p>
@@ -142,6 +167,7 @@ export default async function ServicePage({ params }: Props) {
           </a>
         )}
       </header>
+      )}
       {(slug==="b2b-lead-generation"||slug==="automation-workflow-systems")&&<section className="studio-section" id="workflows"><h2>{slug==="b2b-lead-generation"?"From enquiry to follow-up":"What can you automate?"}</h2><p className="intro">Try a sample. AI can suggest a category or draft a reply. Your team reviews it before anything is sent.</p><AutomationShelf/></section>}
       {web && (
         <section className="studio-section !mt-8 !pt-6">
@@ -162,6 +188,20 @@ export default async function ServicePage({ params }: Props) {
           />
           <figcaption className="label mt-3">{visual.title}</figcaption>
         </figure>
+      )}
+      {games && (
+        <section className="studio-section studio-split">
+          <div>
+            <p className="label mb-3">Prop study · 7,176 triangles</p>
+            <h2>Harbour Radio</h2>
+            <p className="intro">
+              The orange tuning dial stands out across a room. Up close, the speaker
+              grille and handle cast their own shadows. Switch to the wireframe
+              to see how those parts are built.
+            </p>
+          </div>
+          <GameModelGallery model={radio} />
+        </section>
       )}
       {(cad || render || film) && (
         <section className="studio-section">

@@ -4,7 +4,9 @@ import { VISUALS, featuredVisuals } from "../lib/visuals.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ALL_SERVICES, SERVICES, SECONDARY_SERVICES, getService, serviceAnchor } from "../lib/services.ts";
-import { PRIMARY_NAV } from "../lib/site.ts";
+import { GAME_SERVICE, gameModels } from "../lib/game-models.ts";
+import { SERVICE_OPTIONS } from "../lib/enquiry.ts";
+import { PRIMARY_NAV, getServiceWhatsAppHref } from "../lib/site.ts";
 import { SERVICE_SEO } from "../lib/seo-copy.ts";
 import { PRICING_TIERS, PRICING_NOTE, getServicePricing, getPricingWhatsAppHref } from "../lib/pricing.ts";
 import sitemapModule from "../app/sitemap.ts";
@@ -34,8 +36,8 @@ test("existing six services keep their order within the expanded catalogue", () 
 
 test("two divisions replace general research and retain B2B list building", () => {
  assert.equal(SECONDARY_SERVICES.length,0);
- assert.equal(ALL_SERVICES.length,15);
- assert.equal(new Set(ALL_SERVICES.map(s=>s.slug)).size,15);
+ assert.equal(ALL_SERVICES.length,16);
+ assert.equal(new Set(ALL_SERVICES.map(s=>s.slug)).size,16);
  assert.equal(ALL_SERVICES.filter(s=>s.division==="data").length,8);
  assert.equal(getService("market-intelligence-research"),undefined);
  assert.ok(getService("b2b-lead-generation"));
@@ -51,6 +53,21 @@ test("every service keeps its canonical sitemap entry and distinct metadata", ()
     titles.add(SERVICE_SEO[service.slug].metaTitle);
   }
   assert.equal(titles.size, ALL_SERVICES.length);
+});
+
+test("game modeling has Blender proof, image discovery and a scoped enquiry", () => {
+  const game = getService(GAME_SERVICE);
+  assert.equal(game.name, "3D Modeling for Games");
+  assert.equal(game.division, "creative");
+  assert.match(game.summary, /Blender/);
+  assert.ok(gameModels.some(m => m.slug === game.evidence));
+  const page = sitemap().find(entry => entry.url.endsWith("/services/" + GAME_SERVICE));
+  const views = gameModels.flatMap(m => m.views);
+  assert.ok(views.length >= 19);
+  assert.deepEqual(page.images, views.map(view => "https://xiyato.uk" + view.src));
+  assert.ok(SERVICE_OPTIONS.some(s => s.value === GAME_SERVICE && s.label === game.name));
+  assert.match(new URL(getServiceWhatsAppHref(GAME_SERVICE)).searchParams.get("text"), /Blender/);
+  assert.deepEqual(getServicePricing(GAME_SERVICE), []);
 });
 
 test("automation is independent and legacy aliases still resolve", async () => {
@@ -133,7 +150,7 @@ test("visualization collection leads with kitchens and artwork while retaining t
 
 test("service carousel rotates complete groups without skipping or repeating services", () => {
   const groups = groupServices(SERVICES);
-  assert.equal(groups.length,5);
+  assert.deepEqual(groups.map(group => group.length), [3, 3, 3, 3, 3, 1]);
   assert.deepEqual(groups.flat(),SERVICES);
   assert.equal(CAROUSEL_INTERVAL_MS, 5000);
   assert.deepEqual(groupServices([]), []);

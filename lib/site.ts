@@ -45,6 +45,9 @@ export const SERVICE_WHATSAPP_MESSAGES: Record<string, string> = {
   "automation-workflow-systems":
     "Hello XIYÀTO, I would like to discuss a custom automation or workflow integration.",
 
+  "3d-modeling-for-games":
+    "Hello XIYÀTO, please quote for 3D modeling in Blender. We need [assets] for [engine and platform]. Our target is [triangles per model] by [date].",
+
   // Legacy route fallbacks
   "growth-marketing-b2b":
     "Hello XIYÀTO, I would like to discuss targeted B2B lead generation.",

@@ -265,6 +265,11 @@ export default function HomePage() {
       {/* ============================================================
           06 — FINAL PROJECT CTA
          ============================================================ */}
+      <Container width="page" className="py-5">
+        <Link className="studio-link" href="/services/3d-modeling-for-games">
+          3D Modeling for Games in Blender
+        </Link>
+      </Container>
       <ProjectCTA compact />
     </>
   );

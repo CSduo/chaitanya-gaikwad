@@ -9,6 +9,12 @@ export const serviceAnswers: Partial<Record<OfferSlug, Answers>> = {
     limit: "Redesigns start at USD 250 and new websites at USD 500. The quote lists the pages, functionality, review rounds and launch support. Tell us if you need a store, a migration or ongoing maintenance. Hosting, domain registration, subscriptions and paid plugins are separate.",
     answer: "Yes. We list the pages people already visit, match each to its new address and test the redirects on a preview. Together we check important links, forms and downloads. Before switching over, we agree how to restore the previous version if a launch check fails.",
   },
+  "3d-modeling-for-games": {
+    input: "Tell us what the player sees and how close the camera gets. Share a reference you can use, the asset list, game engine, target platform and unit scale. Include any limits on triangles, texture resolution or materials so we can plan the Blender model around your scene.",
+    check: "We check the silhouette at gameplay distance before adding fine detail. We inspect the mesh and UV layout, then reimport the export to check scale, pivots, normals and materials. Your artist can review the model in context before we repeat those choices across a set.",
+    limit: "Asset count, modelling detail and texture work shape the quote. A prop seen across a room needs a different budget from one the player can inspect up close. Tell us if you also need collision meshes, extra levels of detail or testing in your engine.",
+    answer: "Yes. Choose a prop that represents the surfaces, scale and level of detail you need. Once you have tried the export in your scene, we can use the approved proportions, material treatment and export settings as a reference for the remaining assets.",
+  },
   "graphic-design": {
     input: "Send the product photos or artwork you can use, your brand files and the approved product names. Tell us where the designs will appear. A catalogue for a trade show, a shop banner and a mobile ad each need a different crop and amount of text.",
     check: "We start with one layout at its actual display or print size. You can judge the headline, product detail and call to action before we adapt it for other formats. We check names, prices and image crops against your approved list on every export.",

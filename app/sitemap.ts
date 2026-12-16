@@ -4,6 +4,7 @@ import type { MetadataRoute } from "next";
 import { studies, studyUrl } from "@/lib/studies";
 import { siteScreen, builtSites } from "@/lib/web-work";
 import { SITE } from "@/lib/site";
+import { GAME_SERVICE, gameModels } from "@/lib/game-models";
 import { ALL_SERVICES } from "@/lib/services";
 import { SPECIALISMS } from "@/lib/specialisms";
 import { allCaseStudies } from "@/lib/case-studies";
@@ -81,6 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const services: MetadataRoute.Sitemap = ALL_SERVICES.map((s) => ({
     url: url(`/services/${s.slug}`),
     lastModified: lastModified("/services/[slug]"),
+    ...(s.slug === GAME_SERVICE ? { images: gameModels.flatMap(model => model.views.map(view => url(view.src))) } : {}),
     // Every image in the 3D gallery: concept studies and the render portfolio.
     ...(s.slug === "visualisation-image-production"
       ? { images: VISUALS.map((visual) => url(visual.src)) }
