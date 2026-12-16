@@ -40,8 +40,9 @@ export function CapabilityShowcase({
             </div>
             {/* All points in one horizontal band: a grid on larger screens, a swipe row on phones. */}
             <ul
+              tabIndex={0}
               aria-label={`${group.title}: what is included`}
-              className="mt-5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto rounded-sm border border-rule bg-paper-deep p-3 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3"
+              className="mt-5 flex focus-visible:outline-2 focus-visible:outline-offset-4 snap-x snap-mandatory gap-2.5 overflow-x-auto rounded-sm border border-rule bg-paper-deep p-3 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3"
             >
               {group.items.map((item) => (
                 <li

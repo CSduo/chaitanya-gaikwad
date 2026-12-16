@@ -26,6 +26,7 @@ export function Rail({
   const track = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const [max, setMax] = useState(0);
+  const [measured, setMeasured] = useState(false);
   const [manual, setManual] = useState<boolean | null>(null);
   const [visible, setVisible] = useState(false);
   const [hover, setHover] = useState(false);
@@ -37,6 +38,8 @@ export function Rail({
     const stride =
       el.firstElementChild.getBoundingClientRect().width +
       parseFloat(getComputedStyle(el).columnGap || "0");
+    if (!Number.isFinite(stride) || stride <= 0 || !el.clientWidth) return;
+    setMeasured(true);
     const end = Math.max(
       0,
       Math.ceil((el.scrollWidth - el.clientWidth - 2) / stride),
@@ -128,7 +131,7 @@ export function Rail({
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocusCapture={(e) => {
-        if (!(e.target as Element).closest("[data-rotate]")) setManual(false);
+        if (!(e.target as Element).closest("[data-rotate]") || (e.target as Element).matches(":focus-visible")) setManual(false);
       }}
       onKeyDown={(e) => {
         if (
@@ -144,6 +147,7 @@ export function Rail({
         }
       }}
     >
+      {!measured && <div aria-hidden="true" className="rail-nav rail-placeholder" />}
       {max > 0 && (
         <div className="rail-nav">
           <span aria-live={rolling ? "off" : "polite"}>

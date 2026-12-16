@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { creditIds, creatorPath, reading } from "./lib/design-index";
 
 const securityHeaders = [
   ...(process.env.VERCEL_ENV === "preview" ? [{key:"X-Robots-Tag",value:"noindex, nofollow"}] : []),
@@ -39,6 +40,7 @@ const hostPattern = (host: string) => host.replaceAll(".", "\\.");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  turbopack: { root: process.cwd() },
 
   images: {
     formats: ["image/avif", "image/webp"],
@@ -75,6 +77,13 @@ const nextConfig: NextConfig = {
         source: "/:path((?!api(?:/|$)).*)",
         has: [{ type: "host" as const, value: hostPattern(host) }],
         destination: "https://xiyato.uk/:path",
+        permanent: true,
+      })),
+
+      // Existing bookmarks open the credited example within its portfolio section.
+      ...creditIds.map(id => ({
+        source: "/work/creators/" + reading[id].slug,
+        destination: creatorPath(id),
         permanent: true,
       })),
 

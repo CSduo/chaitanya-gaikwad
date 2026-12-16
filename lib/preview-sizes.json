@@ -1,0 +1,674 @@
+{
+  "/media/cad/cl-layout.png": {
+    "width": 7629,
+    "renditions": {
+      "240": "57cb3d4757ddcd03.webp",
+      "768": "7a0cf7ca05a99b97.webp",
+      "1536": "64627e4e24bbdda2.webp"
+    }
+  },
+  "/media/cad/mb-plan.png": {
+    "width": 7629,
+    "renditions": {
+      "240": "531449f3e75f03c5.webp",
+      "768": "0396f28e15f29b5a.webp",
+      "1536": "8a534b406a984802.webp"
+    }
+  },
+  "/media/cad/mbr-plan.png": {
+    "width": 8344,
+    "renditions": {
+      "240": "67322414844c72e8.webp",
+      "768": "402359115081e749.webp",
+      "1536": "7728341cc8576956.webp"
+    }
+  },
+  "/media/cad/sw-joinery-detail.png": {
+    "width": 5064,
+    "renditions": {
+      "240": "48118ec3a94e64f5.webp",
+      "768": "1068a949e19f6d62.webp",
+      "1536": "4083818ccb52aac7.webp"
+    }
+  },
+  "/media/cad/tw-plan.png": {
+    "width": 4764,
+    "renditions": {
+      "240": "82a23791fba0c723.webp",
+      "768": "478aed6ff0b382b2.webp",
+      "1536": "ac70321954a48bc2.webp"
+    }
+  },
+  "/media/cad/va-site-concept.png": {
+    "width": 2977,
+    "renditions": {
+      "240": "436d061a00d3a8e9.webp",
+      "768": "4e8e813bd2b678b2.webp",
+      "1536": "4d806764cc8317cc.webp"
+    }
+  },
+  "/media/visual/collection-01-kitchen-north.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "5ca9923b975e4103.webp",
+      "432": "9a0fa33ef794ba12.webp",
+      "768": "cf51eba725fc6b80.webp",
+      "1024": "57e170b91bfb1813.webp"
+    }
+  },
+  "/media/visual/collection-02-kitchen-east.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "2276f872e6ab61b0.webp",
+      "432": "7d78fdc1c3f3f578.webp",
+      "768": "0848283ac2f1d602.webp",
+      "1024": "bcc249c674fa1072.webp"
+    }
+  },
+  "/media/visual/collection-03-kitchen-south.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "bb6e7d28a4ecaec4.webp",
+      "432": "de8179554b5987fb.webp",
+      "768": "0639538889f2bb0d.webp",
+      "1024": "38acc550bb750edf.webp"
+    }
+  },
+  "/media/visual/collection-04-kitchen-west-corrected.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "ad4a24caeef3ee0f.webp",
+      "432": "d1b05cae64c1773e.webp",
+      "768": "0eb04b21261e2fa3.webp",
+      "1024": "4dd85a46884a265e.webp"
+    }
+  },
+  "/media/visual/collection-05-living-north-corrected.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "b0f86d7cc3e8afec.webp",
+      "432": "8e4b1a52716e22ce.webp",
+      "768": "6a50690323b7c10d.webp",
+      "1024": "aed96949d7c12772.webp"
+    }
+  },
+  "/media/visual/collection-06-living-east.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "e5d766424ebf9335.webp",
+      "432": "ad51c83c4add648c.webp",
+      "768": "258fac76ce84f52c.webp",
+      "1024": "55902b18320d461d.webp"
+    }
+  },
+  "/media/visual/collection-07-living-south.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "242b77aa857cf4c2.webp",
+      "432": "05c936c2091779bb.webp",
+      "768": "b39cf31bbd4cb3ee.webp",
+      "1024": "ff7e65aea4599c23.webp"
+    }
+  },
+  "/media/visual/collection-08-living-west.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "16324c1304123bba.webp",
+      "432": "943e7c641bf1454c.webp",
+      "768": "945a6d8d6fe72d6c.webp",
+      "1024": "c645170047486ca3.webp"
+    }
+  },
+  "/media/visual/collection-13-green-gallery-living.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "ab76a81cb1fa2b74.webp",
+      "432": "4430a71a1998cb76.webp",
+      "768": "5ed6f548f66dc629.webp",
+      "1024": "95d0383fcec088ed.webp"
+    }
+  },
+  "/media/visual/collection-14-compact-studio-apartment.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "040b27db2098396e.webp",
+      "432": "79928e94762baca8.webp",
+      "768": "8b7b62293fce2e83.webp",
+      "1024": "f89c67831d3ad311.webp"
+    }
+  },
+  "/media/visual/collection-15-coastal-bedroom.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "fa0af466b869d831.webp",
+      "432": "085557e3dc769216.webp",
+      "768": "4c38ccb699add842.webp",
+      "1024": "46eef272ded99257.webp"
+    }
+  },
+  "/media/visual/collection-16-brushed-steel-kitchen.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "a98962cba62ccdb4.webp",
+      "432": "2d0c6d79519558a6.webp",
+      "768": "b59bc22500b1dcf5.webp",
+      "1024": "3fea4cbbd438fd0e.webp"
+    }
+  },
+  "/media/visual/collection-17-stone-bathroom.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "cbb510de351869c4.webp",
+      "432": "c04b66dbb698e796.webp",
+      "768": "fe92f74df14c6fe5.webp",
+      "1024": "953a50f612cd26dd.webp"
+    }
+  },
+  "/media/visual/collection-18-library-lounge.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "2250e87c378f09ab.webp",
+      "432": "3356b4606a1fc072.webp",
+      "768": "9b22a1bdf23f3c4b.webp",
+      "1024": "45f6dbe60ff778dc.webp"
+    }
+  },
+  "/media/visual/collection-19-jewelry-showroom.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "decd19a8ec7103b6.webp",
+      "432": "cd5e9759dabdb9c6.webp",
+      "768": "2dd2ed60905470a5.webp",
+      "1024": "ce46e01fe2b96236.webp"
+    }
+  },
+  "/media/visual/collection-20-listening-bar.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "58533bed2e0c3b58.webp",
+      "432": "121d15c7dc21af2f.webp",
+      "768": "f96c0b7704b7d4eb.webp",
+      "1024": "2a7d7d2129c40fe2.webp"
+    }
+  },
+  "/media/visual/collection-21-creative-office.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "b2ad856dc3e16303.webp",
+      "432": "69f742632ec0ecd6.webp",
+      "768": "362dae580c7541de.webp",
+      "1024": "2500d54e651e9fa8.webp"
+    }
+  },
+  "/media/visual/collection-22-restaurant-dining.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "51072f597a6885fa.webp",
+      "432": "ead7585ae3c1b220.webp",
+      "768": "db95f1cf46d041eb.webp",
+      "1024": "f5b45b4de43421da.webp"
+    }
+  },
+  "/media/visual/collection-23-gallery-boutique.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "9541e6aed6a3dac3.webp",
+      "432": "a9560a0f8439eb24.webp",
+      "768": "a875cb61eed99e67.webp",
+      "1024": "ac7571ebb8e043da.webp"
+    }
+  },
+  "/media/visual/collection-24-spa-reception.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "ff8e9ea4b3a85534.webp",
+      "432": "27e3beccd8f475bd.webp",
+      "768": "0cea6b9f5b35df61.webp",
+      "1024": "7808c0c0259aa266.webp"
+    }
+  },
+  "/media/visual/collection-25-design-hotel-lobby.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "2ec6a0f58e2d471a.webp",
+      "432": "ca957822c8f994a0.webp",
+      "768": "04ca26246f01e905.webp",
+      "1024": "93df257ac04269ed.webp"
+    }
+  },
+  "/media/visual/collection-26-home-office-corner.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "74a11d701228969a.webp",
+      "432": "36f6f37e4cd51981.webp",
+      "768": "22fd3c01fb4bfe2c.webp",
+      "1024": "c9784b97d5d58bf0.webp"
+    }
+  },
+  "/media/visual/collection-27-rooftop-garden-room.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "6eb2c1ed9f9be074.webp",
+      "432": "bf9b2df5cffed41d.webp",
+      "768": "f03d1a3baa525c02.webp",
+      "1024": "11a8740e99247f07.webp"
+    }
+  },
+  "/media/visual/collection-28-gallery-staircase.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "5927835bc6ba50f7.webp",
+      "432": "634e6f5059e44ed4.webp",
+      "768": "3007ac41dcca2654.webp",
+      "1024": "019ce15b6f92880c.webp"
+    }
+  },
+  "/media/visual/collection-29-chrome-lounge-chair.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "3fe7b045dd8100c5.webp",
+      "432": "0b6565358f40b92f.webp",
+      "768": "3505cd8f52e4ad29.webp",
+      "1024": "061b8429f9bf8c84.webp"
+    }
+  },
+  "/media/visual/collection-30-folded-metal-lamp.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "aa056f1a100220f6.webp",
+      "432": "065866a59eb65bec.webp",
+      "768": "d79ec7b158a14f6c.webp",
+      "1024": "ab95baba17490305.webp"
+    }
+  },
+  "/media/visual/collection-31-ribbed-glass-vessels.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "db69d53a45e969d0.webp",
+      "432": "72289f8d1d83610e.webp",
+      "768": "468a567888553282.webp",
+      "1024": "0a0f0b9ecc2f8bd6.webp"
+    }
+  },
+  "/media/visual/collection-32-ceramic-pendant.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "a426b8aabcaafa94.webp",
+      "432": "853c5f80de1b69f7.webp",
+      "768": "df13dd273913e860.webp",
+      "1024": "8fbb3e465a19b180.webp"
+    }
+  },
+  "/media/visual/collection-33-modular-side-table.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "104f1e9757784988.webp",
+      "432": "d2accf96dbc38256.webp",
+      "768": "0031b46ae34566a0.webp",
+      "1024": "b0d82a5d119d5c27.webp"
+    }
+  },
+  "/media/visual/collection-34-perfume-object.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "c041afcff0e958ef.webp",
+      "432": "28f7304004149dcd.webp",
+      "768": "08f461ad851b85ba.webp",
+      "1024": "7c4671d96ca79cc9.webp"
+    }
+  },
+  "/media/visual/collection-35-ceramic-tea-set.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "7cc91f2b2b35365e.webp",
+      "432": "1f8b34f050c259ca.webp",
+      "768": "0ccb545ab145a074.webp",
+      "1024": "5f3812dcacb92862.webp"
+    }
+  },
+  "/media/visual/collection-36-portable-speaker.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "c9643d524ee6a7df.webp",
+      "432": "e93e5ec0e7911ff3.webp",
+      "768": "65a4ff47f12a3129.webp",
+      "1024": "47847d4c0d16dd58.webp"
+    }
+  },
+  "/media/visual/collection-37-sculptural-bookshelf.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "88b672b79045aeae.webp",
+      "432": "21b0d82991e09149.webp",
+      "768": "5da9898427416435.webp",
+      "1024": "8470fa61fa6d50f4.webp"
+    }
+  },
+  "/media/visual/collection-38-material-still-life.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "0221399155354702.webp",
+      "432": "f6772c928f403c0b.webp",
+      "768": "49e57feba18bd549.webp",
+      "1024": "90263429049a9c49.webp"
+    }
+  },
+  "/media/visual/collection-39-courtyard-axonometric.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "41eaa1315a4dfb3d.webp",
+      "432": "4a268a546e77c4b5.webp",
+      "768": "4cbf64580c31ac99.webp",
+      "1024": "923bb2ea266768b5.webp"
+    }
+  },
+  "/media/visual/collection-40-boutique-exploded.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "8c606324f048b79f.webp",
+      "432": "4e087e7f7b6402fa.webp",
+      "768": "a0fd65e90a3453f4.webp",
+      "1024": "3cb527e428750ecf.webp"
+    }
+  },
+  "/media/visual/collection-41-lounge-isometric.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "d217e60afb8137f4.webp",
+      "432": "5ef6e55ed0c0cd3d.webp",
+      "768": "af13f28e854edd11.webp",
+      "1024": "34c67d3ec51ba52a.webp"
+    }
+  },
+  "/media/visual/collection-42-stair-detail-study.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "a194fd7ff739d2a3.webp",
+      "432": "ad2132ed792e4f25.webp",
+      "768": "8457a2340a0b74b4.webp",
+      "1024": "c9f27a27dd6b4992.webp"
+    }
+  },
+  "/media/visual/collection-43-modular-workspace-model.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "7c749cf3c7385453.webp",
+      "432": "fb498923a3577383.webp",
+      "768": "56ee07a3ccbde29b.webp",
+      "1024": "ee275f51b735537a.webp"
+    }
+  },
+  "/media/visual/collection-44-pavilion-section.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "89f8302a358982de.webp",
+      "432": "8db428ac13186703.webp",
+      "768": "2afdb8e9a93d7f71.webp",
+      "1024": "f7835fb5cc116ba8.webp"
+    }
+  },
+  "/media/visual/collection-45-folded-silver-relief.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "345fe7eef86db607.webp",
+      "432": "816a336bc901f57b.webp",
+      "768": "cad86079bce8c222.webp",
+      "1024": "8c3bca5e035d3dd6.webp"
+    }
+  },
+  "/media/visual/collection-46-cobalt-paper-sculpture.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "6c9416514469ae63.webp",
+      "432": "27858d7ba0c5bd84.webp",
+      "768": "024f3a44c1e057b7.webp",
+      "1024": "de03082e6c488528.webp"
+    }
+  },
+  "/media/visual/collection-47-ink-and-mineral.webp": {
+    "width": 1536,
+    "renditions": {
+      "240": "eb7c60644d220cec.webp",
+      "432": "0f9bda73b568f52d.webp",
+      "768": "ee45c64041f0c1ef.webp",
+      "1024": "544b6e60bf4e7c40.webp"
+    }
+  },
+  "/media/web/anvikshiki-desktop.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "5ce9f27be6e85b01.webp",
+      "768": "1c561ac6a68e6d72.webp"
+    }
+  },
+  "/media/web/anvikshiki-mobile.webp": {
+    "width": 1600,
+    "renditions": {
+      "384": "64625a02463c5e9e.webp",
+      "768": "5d9bb85a5edc7b43.webp"
+    }
+  },
+  "/media/web/collection-04-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "5a3e64d3a197d59e.webp",
+      "768": "d7eae43703803af0.webp"
+    }
+  },
+  "/media/web/collection-04-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "b9e61c41143837d3.webp",
+      "768": "f28f95152128e8e4.webp"
+    }
+  },
+  "/media/web/collection-04.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "a3228981e966c3ff.webp",
+      "768": "0ea3e5d04dcae49f.webp"
+    }
+  },
+  "/media/web/courtyard-01-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "b66810553d188e07.webp",
+      "768": "b2771ff5881552ae.webp"
+    }
+  },
+  "/media/web/courtyard-01-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "0568d87f61cc6b4f.webp",
+      "768": "3ca2534d63df08b9.webp"
+    }
+  },
+  "/media/web/courtyard-01.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "1e2a2d1ea53e849e.webp",
+      "768": "e847aabe98a54100.webp"
+    }
+  },
+  "/media/web/edition-03-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "1f7f19eb17410257.webp",
+      "768": "86e5a5383d2d1402.webp"
+    }
+  },
+  "/media/web/edition-03-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "1c6fb0bbf016f406.webp",
+      "768": "2398e290de5928d3.webp"
+    }
+  },
+  "/media/web/edition-03.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "4fcdff7b4ea4ae1b.webp",
+      "768": "eb239aafa20d69f2.webp"
+    }
+  },
+  "/media/web/journal-08-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "b17257e9f7e53bb8.webp",
+      "768": "1350533f0a3724b9.webp"
+    }
+  },
+  "/media/web/journal-08-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "4669a12f496bf79f.webp",
+      "768": "806f5e354852fd37.webp"
+    }
+  },
+  "/media/web/journal-08.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "fa27c9f0f62c0991.webp",
+      "768": "499a7a1b21debe11.webp"
+    }
+  },
+  "/media/web/ledger-07-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "0b6c83d8d5ae524d.webp",
+      "768": "0acf70e6e952b29e.webp"
+    }
+  },
+  "/media/web/ledger-07-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "08dec5942a08f168.webp",
+      "768": "e7eaa2130f5b467f.webp"
+    }
+  },
+  "/media/web/ledger-07.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "bc8aa11ee6201d62.webp",
+      "768": "91bdb80c5ed34bbd.webp"
+    }
+  },
+  "/media/web/ritual-09-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "470e10a171b3830e.webp",
+      "768": "9937fef16f110f8d.webp"
+    }
+  },
+  "/media/web/ritual-09-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "48448a4138fc31a8.webp",
+      "768": "ef3da7c90a59ac1d.webp"
+    }
+  },
+  "/media/web/ritual-09.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "1f98ddecc0ce6103.webp",
+      "768": "3e5767b5af11e8b4.webp"
+    }
+  },
+  "/media/web/rooms-02-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "1fb023145697c1ba.webp",
+      "768": "1a25d09d06925a6f.webp"
+    }
+  },
+  "/media/web/rooms-02-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "f3cf78415ee9a963.webp",
+      "768": "2cd810c3aaf87b98.webp"
+    }
+  },
+  "/media/web/rooms-02.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "513850cbaf8d5ba1.webp",
+      "768": "e9fd24adfff1cfeb.webp"
+    }
+  },
+  "/media/web/sequence-10-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "74ea31b7fc9e3547.webp",
+      "768": "bed4d3aae9c286a5.webp"
+    }
+  },
+  "/media/web/sequence-10-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "7976ff43865cb518.webp",
+      "768": "8d760a088937216c.webp"
+    }
+  },
+  "/media/web/sequence-10.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "e3bd079699b1e5cf.webp",
+      "768": "71ddf0ebd5688990.webp"
+    }
+  },
+  "/media/web/specification-05-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "51ba4daf30754b8e.webp",
+      "768": "a29e189a0b95c2c7.webp"
+    }
+  },
+  "/media/web/specification-05-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "db47fca15c4db16a.webp",
+      "768": "c41d6ae0a2c6584e.webp"
+    }
+  },
+  "/media/web/specification-05.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "8a1364659fa19b42.webp",
+      "768": "12efc9913263f72f.webp"
+    }
+  },
+  "/media/web/stay-06-1.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "74abb9d2ed161c9a.webp",
+      "768": "62b2bdaa2728293e.webp"
+    }
+  },
+  "/media/web/stay-06-2.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "c2d6f58307f94255.webp",
+      "768": "5237647a00c6c6d7.webp"
+    }
+  },
+  "/media/web/stay-06.jpg": {
+    "width": 1088,
+    "renditions": {
+      "384": "06f57d555bead3f7.webp",
+      "768": "b04a49e70f44337c.webp"
+    }
+  },
+  "/media/web/studio-v1-desktop.jpg": {
+    "width": 1440,
+    "renditions": {
+      "384": "3b9d94215091be7e.webp",
+      "768": "f79393875fa44b86.webp"
+    }
+  },
+  "/media/web/studio-v1-mobile.jpg": {
+    "width": 390,
+    "renditions": {
+      "384": "2fda439745b6b1f0.webp"
+    }
+  }
+}

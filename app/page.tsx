@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PreviewImage } from "@/components/media/PreviewImage";
 import { conceptImage } from "@/lib/web-work";
 import { Report } from "@/components/services/Report";
 import type { Metadata } from "next";
@@ -167,11 +167,11 @@ export default function HomePage() {
                   className="group block border-t border-rule pt-4"
                 >
                   <div className="relative aspect-[5/4] overflow-hidden">
-                    <Image
+                    <PreviewImage
                       src={img.src}
                       alt={img.alt}
                       fill
-                      unoptimized
+                      sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
                       className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.03]"
                     />
                   </div>

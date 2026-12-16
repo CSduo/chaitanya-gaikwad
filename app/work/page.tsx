@@ -7,13 +7,10 @@ import { SectionNav } from "@/components/work/SectionNav";
 import { RoomLibrary, ArtLibrary } from "@/components/work/Collections";
 import { getServicePricing } from "@/lib/pricing";
 import { studies as reports } from "@/lib/studies";
-import {
-  creditIds,
-  reading,
-  creatorPath,
-  type CitationId,
-} from "@/lib/design-index";
+import { ProjectNotes } from "@/components/work/ProjectNotes";
+import type { CitationId } from "@/lib/design-index";
 import Image from "next/image";
+import { PreviewImage } from "@/components/media/PreviewImage";
 import Link from "next/link";
 import { Container, Breadcrumbs, JsonLd } from "@/components/ui/primitives";
 import { ReadingCard, projectImages } from "@/components/work/ReadingCard";
@@ -78,23 +75,23 @@ function Sample({ project }: { project: Prototype }) {
   return (
     <Link href={webPath(project.slug)} className="sample-card">
       <span className="sample-photo">
-        <Image
+        <PreviewImage
           src={"/media/web/" + project.slug + ".jpg"}
           alt={project.title + " website preview"}
           fill
-          unoptimized
+          sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
           className="object-contain"
         />
       </span>
       <span className="web-extras">
         {[1, 2].map((i) => (
-          <Image
+          <PreviewImage
             key={i}
             src={"/media/web/" + project.slug + "-" + i + ".jpg"}
             width={544}
             height={350}
             alt={project.tabs[i] + " page"}
-            unoptimized
+            sizes="(max-width: 700px) 35vw, (max-width: 1024px) 24vw, 232px"
           />
         ))}
       </span>
@@ -130,7 +127,7 @@ function WebsiteExamples() {
             <article key={s.slug}>
               <Link href={webPath(s.slug)} className="sample-card">
                 <span className="sample-photo">
-                  <Image
+                  <PreviewImage
                     src={
                       s.slug === "anvikshiki-journal"
                         ? "/media/web/anvikshiki-mobile.webp"
@@ -138,7 +135,7 @@ function WebsiteExamples() {
                     }
                     alt={s.title + " website"}
                     fill
-                    unoptimized
+                    sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
                     className="object-cover object-top"
                   />
                 </span>
@@ -147,13 +144,13 @@ function WebsiteExamples() {
                     ? ["anvikshiki-desktop.webp", "anvikshiki-mobile.webp"]
                     : ["studio-v1-desktop.jpg", "studio-v1-mobile.jpg"]
                   ).map((src, i) => (
-                    <Image
+                    <PreviewImage
                       key={src}
                       src={"/media/web/" + src}
                       alt={s.title + (i ? " mobile" : " desktop")}
                       width={544}
                       height={350}
-                      unoptimized
+                      sizes="(max-width: 700px) 35vw, (max-width: 1024px) 24vw, 232px"
                     />
                   ))}
                 </span>
@@ -220,7 +217,7 @@ export default function WorkPage() {
           <h1>Selected work</h1>
         </header>
         <SectionNav items={sections} />
-        <section id="visualisation" className="opening">
+        <section id="visualisation" data-service="visualisation-image-production" className="opening">
           <Heading
             title="Interiors"
             url="/work/interior-visualisation-studies"
@@ -232,16 +229,18 @@ export default function WorkPage() {
               <ReadingCard id="c12" />
             </div>
           )}
+          <ProjectNotes area="visualisation" />
         </section>
-        <section id="websites" className="chapter">
+        <section id="websites" data-service="website-design-development" className="chapter">
           <Heading
             title="Websites"
             url="/services/website-design-development#pricing"
             action="Website pricing"
           />
           <WebsiteExamples />
+          <ProjectNotes area="websites" />
         </section>
-        <section id="film" className="chapter">
+        <section id="film" data-service="ai-video-production" className="chapter">
           <Heading
             title="Films"
             url="/services/ai-video-production#films"
@@ -261,8 +260,9 @@ export default function WorkPage() {
               <GuestFilm key={item.clip.src} item={item} />
             ))}
           </Rail>
+          <ProjectNotes area="film" />
         </section>
-        <section id="cad" className="chapter">
+        <section id="cad" data-service="cad-technical-production" className="chapter">
           <Heading
             title="Drawing sets"
             url="/services/cad-technical-production#drawings"
@@ -295,7 +295,7 @@ export default function WorkPage() {
             </div>
           </div>
         </section>
-        <section id="design" className="chapter">
+        <section id="design" data-service="graphic-design" className="chapter">
           <Heading
             title="Graphics & shops"
             url="/services/graphic-design"
@@ -319,8 +319,9 @@ export default function WorkPage() {
           >
             Explore ecommerce
           </Link>
+          <ProjectNotes area="design" />
         </section>
-        <section id="data" className="chapter">
+        <section id="data" data-service="data-analytics" className="chapter">
           <Heading
             title="Data studies"
             url="/work/data-technology"
@@ -334,8 +335,9 @@ export default function WorkPage() {
               <StudyLink key={s.slug} slug={s.slug} />
             ))}
           </Rail>
+          <ProjectNotes area="data" />
         </section>
-        <section id="automation" className="chapter">
+        <section id="automation" data-service="automation-workflow-systems" className="chapter">
           <Heading
             title="Automation"
             url="/services/automation-workflow-systems"
@@ -343,7 +345,7 @@ export default function WorkPage() {
           />
           <AutomationShelf />
         </section>
-        <section id="research" className="chapter">
+        <section id="research" data-service="b2b-lead-generation" className="chapter">
           <Heading
             title="Research workbooks"
             url="/services/b2b-lead-generation"
@@ -372,14 +374,6 @@ export default function WorkPage() {
             ))}
           </Rail>
         </section>
-        <details className="references">
-          <summary>Independent designers &amp; project credits</summary>
-          {creditIds.map((id) => (
-            <Link href={creatorPath(id)} key={id}>
-              {reading[id].name} · {reading[id].author}
-            </Link>
-          ))}
-        </details>
         <section className="chapter">
           <Heading
             title="Start a project"

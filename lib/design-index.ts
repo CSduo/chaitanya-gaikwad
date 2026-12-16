@@ -1,4 +1,4 @@
-/** Independent credits. Profiles are separate from studio commissions. */
+/** Independent credits. References appear next to the relevant work with explicit author credit. */
 export const reading = {
   c0: {
     slug: "polina-kreneva",
@@ -148,4 +148,4 @@ export const reading = {
 export type CitationId = keyof typeof reading;
 export const creditIds = Object.keys(reading) as CitationId[];
 export const creatorPath = (id: CitationId) =>
-  "/work/creators/" + reading[id].slug;
+  "/work#project-" + reading[id].slug;

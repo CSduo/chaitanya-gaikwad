@@ -1,7 +1,7 @@
 import { ShopBoard,ShopCredits } from "@/components/work/ShopBoard";
 import {AutomationShelf} from "@/components/work/AutomationShelf";
 import Link from "next/link";
-import Image from "next/image";
+import { PreviewImage } from "@/components/media/PreviewImage";
 import { notFound } from "next/navigation";
 import { Container, Section, JsonLd } from "@/components/ui/primitives";
 import { Quote, Trail } from "@/components/services/Studio";
@@ -106,14 +106,14 @@ export default async function ServicePage({ params }: Props) {
             href={graphic || store ? webPath(service.evidence) : film ? "#films" : "#drawings"}
             className="block"
           >
-            <Image
+            <PreviewImage
               src={cover}
               alt={cad ? sheet.alt : film ? poster.title : visual.alt}
               width={cad ? sheet.width : film ? poster.posterWidth : visual.width}
               height={cad ? sheet.height : film ? poster.posterHeight : visual.height}
               loading="eager"
               fetchPriority="high"
-              unoptimized
+              sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
               className="w-full"
             />
             <span className="studio-link">
@@ -137,13 +137,13 @@ export default async function ServicePage({ params }: Props) {
       )}
       {render && (
         <figure className="my-9">
-          <Image
+          <PreviewImage
             src={visual.src}
             width={visual.width}
             height={visual.height}
             alt={visual.alt}
             loading="eager"
-            unoptimized
+            sizes="(max-width: 1450px) 92vw, 1400px"
             className="w-full"
           />
           <figcaption className="label mt-3">{visual.title}</figcaption>
@@ -176,12 +176,12 @@ export default async function ServicePage({ params }: Props) {
               return (
                 <Link key={id} href={webPath(service.evidence) + "?view=" + i}>
                   <div className="relative aspect-[4/5] overflow-hidden">
-                    <Image
+                    <PreviewImage
                       src={v.src}
                       alt={v.alt}
                       fill
                       className="object-cover"
-                      unoptimized
+                      sizes="(max-width: 700px) 32vw, 432px"
                     />
                     {graphic && (
                       <span className="absolute bottom-0 block w-full bg-[#102282] p-5 font-serif text-3xl text-white">

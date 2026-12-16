@@ -6,7 +6,7 @@ import nextConfig from "../next.config";
 import { SITE } from "../lib/site";
 
 /** Live but deliberately excluded from the index (and from the sitemap). */
-const NOINDEX_PREFIXES = ["/work/research/", "/work/creators/"];
+const NOINDEX_PREFIXES = ["/work/research/"];
 
 function builtHtmlFiles(dir = ".next/server/app"): string[] {
   return readdirSync(dir).flatMap((entry) => {

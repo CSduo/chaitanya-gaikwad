@@ -7,6 +7,12 @@ import { WORKBOOKS, VIDEOS } from "../lib/portfolio";
 import { studies } from "../lib/studies";
 import { concepts, webProjects, conceptImage } from "../lib/web-work";
 import sitemap from "../app/sitemap";
+import plates from "../lib/creator-images.json";
+
+if (process.env.XIYATO_LOCAL_REVIEW !== "yes" || process.env.VERCEL || process.env.CI) {
+  assert(!existsSync(resolve("public/media/creators")), "Private review files cannot ship");
+  assert.equal(Object.keys(plates).length, 0, "Private review manifest cannot ship");
+}
 
 const available = new Set([...studies, ...webProjects, ...allCaseStudies(), ...WORKBOOKS].map((d) => d.slug));
 for (const service of ALL_SERVICES)

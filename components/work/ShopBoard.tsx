@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PreviewImage } from "@/components/media/PreviewImage";
 import Link from "next/link";
 import { concepts, webPath } from "@/lib/web-work";
 import { projectImages, ReadingCard } from "./ReadingCard";
@@ -8,7 +8,7 @@ export function ShopBoard({ slug }: { slug: string }) {
   if (!d || !["collection-04", "ritual-09", "edition-03"].includes(slug))
     return null;
   return (
-    <article className="shop-board">
+    <article className="shop-board" data-service="ecommerce-development">
       <div className="shop-title">
         <h3>
           {d.title} <small>· XIYÀTO concept</small>
@@ -20,12 +20,12 @@ export function ShopBoard({ slug }: { slug: string }) {
       <div className="shop-views">
         {d.tabs.map((label, i) => (
           <Link key={label} href={webPath(slug) + "?view=" + i}>
-            <Image
+            <PreviewImage
               src={"/media/web/" + slug + (i ? "-" + i : "") + ".jpg"}
               width={1088}
               height={750}
               alt={d.title + " · " + label + " website layout"}
-              unoptimized
+              sizes={i === 0 ? "(max-width: 760px) 92vw, 52vw" : "(max-width: 760px) 46vw, 26vw"}
             />
             <span>{label}</span>
           </Link>

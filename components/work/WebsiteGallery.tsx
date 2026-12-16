@@ -1,6 +1,6 @@
 "use client";
 import { Rail } from "./Rail";
-import Image from "next/image";
+import { PreviewImage } from "@/components/media/PreviewImage";
 import Link from "next/link";
 import { useState } from "react";
 import { Lightbox } from "@/components/media/viewers";
@@ -67,11 +67,11 @@ export function WebViewer({ site = "anvikshiki-journal" }: { site?: string }) {
         className="relative block w-full aspect-[16/10] bg-neutral-950"
         aria-label="Inspect website preview"
       >
-        <Image
+        <PreviewImage
           src={item.src}
           alt={item.alt}
           fill
-          unoptimized
+          sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
           className={
             active === 1 ? "object-contain" : "object-cover object-top"
           }
@@ -144,12 +144,12 @@ export function WebsiteGallery({
               <Link key={d.slug} href={webPath(d.slug)}>
                 {d.slug === "xiyato-studio-site" ? (
                   <span className="mb-3 block overflow-hidden border border-rule">
-                    <Image
+                    <PreviewImage
                       width={1440}
                       height={900}
                       src="/media/web/studio-v1-desktop.jpg"
                       alt="Earlier XIYÀTO homepage with its architectural drawing backdrop"
-                      unoptimized
+                      sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
                     />
                   </span>
                 ) : (
@@ -221,11 +221,11 @@ export function WebsiteGallery({
               return (
                 <Link key={d.slug} href={webPath(d.slug)}>
                   <span className="sample-photo border border-rule">
-                    <Image
+                    <PreviewImage
                       src={"/media/web/" + d.slug + ".jpg"}
                       alt={d.title + " website preview"}
                       fill
-                      unoptimized
+                      sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
                       className="object-contain"
                     />
                   </span>

@@ -2,7 +2,7 @@
 import { useState } from "react";
 
 import { Lightbox, type LightboxItem } from "@/components/media/viewers";
-import Image from "next/image";
+import { PreviewImage } from "@/components/media/PreviewImage";
 import Link from "next/link";
 
 export function GalleryPlate({
@@ -35,13 +35,13 @@ export function GalleryPlate({
         onClick={() => select(active)}
         aria-label={"Enlarge " + image.alt}
       >
-        <Image
+        <PreviewImage
           src={image.src}
           alt={image.alt}
           fill
           loading={first ? "eager" : "lazy"}
           fetchPriority={first ? "high" : undefined}
-          unoptimized
+          sizes="(max-width: 760px) 94vw, (max-width: 1536px) 48vw, 740px"
           className={technical ? "object-contain" : "object-cover"}
         />
         <span className="plate-enlarge">Enlarge</span>
@@ -71,12 +71,12 @@ export function GalleryPlate({
                 aria-pressed={i === active}
                 aria-label={"Show " + im.alt}
               >
-                <Image
+                <PreviewImage
                   src={im.src}
                   alt=""
                   width={160}
                   height={112}
-                  unoptimized
+                  sizes="85px"
                   className={technical ? "object-contain" : "object-cover"}
                 />
               </button>

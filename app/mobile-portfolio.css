@@ -65,7 +65,6 @@ header a[href^="https://wa.me/"] {
   white-space: nowrap;
 }
 .site-end summary,
-.references summary,
 .art-library summary {
   display: flex;
   justify-content: space-between;
@@ -76,14 +75,14 @@ header a[href^="https://wa.me/"] {
   min-height: 42px;
   gap: 20px;
 }
-:is(.site-end, .references, .art-library) summary::-webkit-details-marker {
+:is(.site-end, .art-library) summary::-webkit-details-marker {
   display: none;
 }
-:is(.site-end, .references, .art-library) summary:after {
+:is(.site-end, .art-library) summary:after {
   content: "+";
   font: 400 1rem/1 var(--font-mono);
 }
-:is(.site-end, .references, .art-library)[open] > summary:after,
+:is(.site-end, .art-library)[open] > summary:after,
 :is(.site-end, .art-library) details[open] > summary:after {
   content: "−";
 }
@@ -313,18 +312,9 @@ header a[href^="https://wa.me/"] {
   font-size: 0.9rem;
   font-weight: 500;
 }
-.art-library details,
-.references {
+.art-library details {
   margin: 15px 0;
   border-block: 1px solid #ddd;
-}
-.references a {
-  display: flex;
-  font-size: 0.84rem;
-  width: fit-content;
-  min-height: 40px;
-  align-items: center;
-  text-decoration: underline;
 }
 .work-index .rail-nav {
   margin-bottom: 8px;
@@ -1039,4 +1029,52 @@ body .work-index .reading-card .reading-picture img {
 body .work-index .sample-actions .studio-link,
 body .work-index .open-label {
   color: #141414;
+}
+
+/* A native fragment link keeps the example shareable without another page. */
+.project-notes { margin:18px 0 4px; min-width:0; scroll-margin-top:96px; }
+.reference-list { display:flex; overflow-x:auto; gap:8px; padding:7px 0; scrollbar-width:thin; }
+.reference-list a { flex:none; display:grid; gap:2px; font-size:.85rem; border:1px solid #dedede; padding:8px 14px; }
+.reference-list a span { color:#525252; font-size:.78rem; }
+.reference-list a:is(:hover,:focus-visible) { border-color:#111; outline-offset:-3px; }
+.project-note { display:none; min-width:0; scroll-margin-top:92px; padding:16px 0; border-top:1px solid #111; }
+.project-note:target { display:block; }
+.project-note:focus-visible { outline:2px solid #333; outline-offset:4px; }
+.note-title,.note-links { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; }
+.note-title { justify-content:space-between; }
+body .work-index .note-title h3 { font:400 clamp(1.45rem,3vw,2.1rem)/1.15 var(--font-serif); margin:0; }
+body .work-index .project-note .note-byline { margin:6px 0 14px; font-size:.85rem; color:#353535; }
+.note-byline a { text-decoration:underline; text-underline-offset:3px; }
+body .work-index .project-note .note-copy { max-width:64ch; font-size:.95rem; margin:14px 0; }
+.note-links a { min-height:44px; align-content:center; }
+
+/* Keep reference images, the film controls and the contact sheet within reach. */
+.project-note .project-thumbs {
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+  padding:4px 0 10px;
+}
+.project-note .project-thumbs button {
+  flex:0 0 clamp(90px,24%,156px);
+  scroll-snap-align:start;
+}
+.project-note .project-thumbs button:focus-visible,
+.project-note .contact-print a:focus-visible {
+  outline:2px solid #111;
+  outline-offset:-2px;
+}
+.project-note .rail-items.contact-print figure > a { background:white; }
+.project-note .rail-items.contact-print figure img {
+  height:min(68cqw,58svh,660px);
+}
+.project-note .rail-items.contact-print figcaption {
+  font-size:.82rem;
+  line-height:1.45;
+}
+@media(max-width:650px) {
+  .project-note .note-byline { text-wrap:balance; }
+  .project-note .rail-items.contact-print figure img { height:min(70cqw,41svh); }
 }

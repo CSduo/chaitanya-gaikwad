@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import { PreviewImage } from "@/components/media/PreviewImage";
 import Link from "next/link";
 import { useState, useRef } from "react";
 import { VISUALS, visualsByGroup, type VisualItem } from "@/lib/visuals";
@@ -72,7 +72,7 @@ export function RoomLibrary({ expanded = false }: { expanded?: boolean }) {
     });
   }
   return (
-    <div className="room-library">
+    <div className="room-library" data-service="visualisation-image-production">
       {!expanded && (
         <Rail title="Interior collections" className="shelves rooms">
           {collections.map(({ name, photos }, i) => {
@@ -87,11 +87,11 @@ export function RoomLibrary({ expanded = false }: { expanded?: boolean }) {
                 onClick={(e) => open(i, e.currentTarget)}
               >
                 <span className="sample-photo">
-                  <Image
+                  <PreviewImage
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    unoptimized
+                    sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
                     loading={i === 0 ? "eager" : "lazy"}
                     fetchPriority={i === 0 ? "high" : undefined}
                     className="object-cover"
@@ -103,12 +103,12 @@ export function RoomLibrary({ expanded = false }: { expanded?: boolean }) {
                     .slice(0, 3)
                     .map((v) => (
                       <span key={v.src}>
-                        <Image
+                        <PreviewImage
                           alt=""
                           src={v.src}
                           fill
                           className="object-cover"
-                          unoptimized
+                          sizes="(max-width: 700px) 23vw, 160px"
                         />
                       </span>
                     ))}
@@ -191,11 +191,11 @@ export function ArtLibrary() {
             onClick={() => setActive(i)}
           >
             <span className="sample-photo">
-              <Image
+              <PreviewImage
                 src={v.src}
                 alt={v.alt}
                 fill
-                unoptimized
+                sizes="(max-width: 700px) 70vw, (max-width: 1024px) 47vw, (max-width: 1480px) 31vw, 472px"
                 className="object-cover"
               />
             </span>

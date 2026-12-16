@@ -196,3 +196,10 @@
   margin: 10px 0;
   font-size: 0.9rem;
 }
+
+/* Match the size of the hydrated controls before the first layout. */
+.folio-rail .rail-placeholder { visibility:hidden; }
+.folio-rail .rail-placeholder:not(:has(+ .rail-items > :nth-child(2))) { display:none; }
+@container (min-width:921px) {
+  .folio-rail:not(.single) .rail-placeholder:not(:has(+ .rail-items > :nth-child(3))) { display:none; }
+}

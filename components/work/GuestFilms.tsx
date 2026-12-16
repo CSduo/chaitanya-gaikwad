@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { creditIds, reading, creatorPath } from "@/lib/design-index";
 import { projectImages } from "./ReadingCard";
 export const guestFilms = creditIds.flatMap((id) =>
@@ -38,9 +37,9 @@ export function GuestFilm({ item }: { item: (typeof guestFilms)[number] }) {
       <figcaption className="mt-3 text-sm">
         {work.name} · {i + 1}
         <br />
-        <Link className="underline" href={creatorPath(id)}>
+        <a className="underline" href={creatorPath(id)}>
           {work.author}
-        </Link>
+        </a>
       </figcaption>
     </figure>
   );

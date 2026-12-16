@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { reading, creatorPath, type CitationId } from "@/lib/design-index";
 import plates from "@/lib/creator-images.json";
@@ -15,7 +14,7 @@ export function ReadingCard({ id }: { id: CitationId }) {
   if (!front) return null;
   return (
     <article className={"reading-card " + id}>
-      <Link href={creatorPath(id)} prefetch={false} className="reading-art">
+      <a href={creatorPath(id)} className="reading-art">
         <span className="reading-picture">
           <Image
             src={front.src}
@@ -45,12 +44,12 @@ export function ReadingCard({ id }: { id: CitationId }) {
         )}
         <h3>{item.name}</h3>
         <span className="open-label">Open project</span>
-      </Link>
+      </a>
       <p>
         By{" "}
-        <Link href={creatorPath(id)} prefetch={false}>
+        <a href={creatorPath(id)}>
           {item.author}
-        </Link>
+        </a>
       </p>
     </article>
   );

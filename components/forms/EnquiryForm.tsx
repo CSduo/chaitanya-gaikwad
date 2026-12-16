@@ -83,6 +83,7 @@ function Form() {
         if (name === "service") {
           attach(undefined);
           uploaded.current = undefined;
+          fail("");
         }
         update((d) => ({ ...d, [name]: value, ...(name === "service" ? { projectType: "", project: "" } : {}) }));
         validate((e) => ({ ...e, [name]: undefined }));
@@ -91,8 +92,16 @@ function Form() {
   }
   function invalid(issues: FieldErrors) {
     validate(issues);
-    const first = Object.keys(issues)[0];
-    document.getElementsByName(first)[0]?.focus();
+    // An error in collapsed optional fields must be visible before it can receive focus.
+    const first = Array.from(document.querySelectorAll<HTMLElement>("#project-enquiry [name]"))
+      .find((el) => Boolean(issues[el.getAttribute("name") as keyof FieldErrors]));
+    const panel = first?.closest("details");
+    if (panel) panel.open = true;
+    if (first) requestAnimationFrame(() => {
+      first.focus({ preventScroll: true });
+      first.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+    else fail("Please review the form and try again. Your brief is still here.");
     trackEvent("project_form_error", { reason: "validation", service_id: data.service });
   }
   function emailDraft() {
@@ -307,6 +316,7 @@ function Form() {
         <div className="text-sm">
           <label htmlFor="project-attachment">Supporting file (optional, up to 50 MB)</label>
           <input
+            key={data.service}
             id="project-attachment"
             type="file"
             className="block py-3 w-full file:border file:border-rule file:p-2 file:mr-2"
@@ -319,6 +329,8 @@ function Form() {
               className="underline"
               onClick={() => {
                 attach(undefined);
+                uploaded.current = undefined;
+                fail("");
                 (document.getElementById("project-attachment") as HTMLInputElement).value = "";
               }}
             >

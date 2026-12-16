@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import Image from "next/image";
+import { PreviewImage } from "./PreviewImage";
 import { Dialog, DialogBar, DialogNav } from "./Dialog";
 
 /* ================================================================== */
@@ -174,14 +175,13 @@ export function ImageGrid({
                 className="media-frame media-well relative block overflow-hidden"
                 style={{ aspectRatio: aspect }}
               >
-                <Image
+                <PreviewImage
                   src={item.src}
                   alt={item.alt}
                   fill
                   loading="lazy"
-                  unoptimized={item.src.startsWith("/media/visual/collection-") || item.src.startsWith("/media/cad/")}
                   quality={90}
-                  sizes={columns===1?"(min-width: 1024px) 1080px, 94vw":columns===2?"(min-width: 1024px) 760px, 62vw":"(min-width: 1024px) 512px, (min-width: 640px) 56vw, 55vw"}
+                  sizes={columns===1?"(min-width: 1024px) 1080px, 94vw":columns===2?"(min-width: 1024px) 760px, 62vw":columns===4?"(min-width: 1024px) 360px, (min-width: 640px) 33vw, 46vw":"(min-width: 1024px) 480px, 48vw"}
                   className={`media-clean ${fit === "contain" ? "object-contain p-2" : "object-cover"}`}
                 />
               </span>

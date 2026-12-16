@@ -109,7 +109,7 @@ export function TrackingScripts() {
       const href = target.getAttribute("href") || "";
 
       // A. WhatsApp Click Tracking
-      if (href.includes("wa.me") || href.includes("whatsapp.com")) {
+      if (/^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(href)) {
         const isIndia = href.includes("917028311226");
         const country = isIndia ? "india" : "uk";
         const serviceContext=target.closest("[data-service]")?.getAttribute("data-service")||location.pathname.split("/services/")[1]||"general";
@@ -154,7 +154,7 @@ export function TrackingScripts() {
       if (
         href.startsWith("http") &&
         !href.includes("xiyato.uk") &&
-        !href.includes("wa.me") &&
+        !href.includes("wa.me") && !href.includes("whatsapp.com") &&
         !href.includes("linkedin.com")
       ) {
         let destinationHost = "external";
@@ -177,7 +177,10 @@ export function TrackingScripts() {
         target.getAttribute("data-track") === "service_cta"
       ) {
         const ctaLabel = (target.textContent?.trim() || "contact_cta").slice(0, 100);
-        dispatchEvent("project_cta_click",{channel:"form",service_id:target.closest("[data-service]")?.getAttribute("data-service")||"general",locale:"en-GB"});
+        const requested = new URL(href, location.origin).searchParams.get("service");
+        const context = requested && /^[a-z-]{1,60}$/.test(requested)
+          ? requested : target.closest("[data-service]")?.getAttribute("data-service") || "general";
+        dispatchEvent("project_cta_click",{channel:"form",service_id:context,locale:"en-GB",page_path:location.pathname});
         dispatchEvent("service_cta_click", {
           cta_label: ctaLabel,
           page_path: window.location.pathname,
