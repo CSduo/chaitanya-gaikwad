@@ -136,12 +136,12 @@ function Chapter({
 }
 
 /* ------------------------------------------------------------------ */
-/* 04 — CAD & TECHNICAL PRODUCTION (Architectural Slate Blueprint)     */
+/* 04 — CAD & TECHNICAL PRODUCTION     */
 /* ------------------------------------------------------------------ */
 
 export function CadSection({ service }: { service: Service }) {
   return (
-    <Chapter service={service} tone="slate">
+    <Chapter service={service} tone="light">
       <CadDraftingRail />
     </Chapter>
   );

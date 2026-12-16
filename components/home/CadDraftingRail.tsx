@@ -21,25 +21,25 @@ export function CadDraftingRail() {
   return (
     <div className="w-full">
       {/* 01 — Stage Header with Technical Drawing Stamp */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-700/60 pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
         <div className="flex items-center gap-2">
-          <span className="inline-block h-2 w-2 rounded-full bg-zinc-300" />
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-200">
+          <span className="inline-block h-2 w-2 rounded-full bg-zinc-800" />
+          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-900">
             {`Sheet 0${selectedIndex + 1} / 0${outputDrawings.length}`}
           </span>
-          <span className="hidden font-mono text-xs text-zinc-400 sm:inline-block">
+          <span className="hidden font-mono text-xs text-zinc-600 sm:inline-block">
             — {current.title}
           </span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="rounded-xs bg-zinc-800 px-2 py-0.5 font-mono text-[0.625rem] text-zinc-300 border border-zinc-700">
+          <span className="rounded-xs bg-zinc-50 px-2 py-0.5 font-mono text-[0.625rem] text-zinc-800 border border-zinc-300">
             Produced drawing
           </span>
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
-            className={`inline-flex items-center gap-1 font-mono text-xs text-zinc-200 hover:text-white ${TACTILE_CLASSES.buttonSubtle}`}
+            className={`inline-flex items-center gap-1 font-mono text-xs text-zinc-900 hover:text-black ${TACTILE_CLASSES.buttonSubtle}`}
           >
             <span>Zoom</span>
 
@@ -50,7 +50,7 @@ export function CadDraftingRail() {
       {/* 02 — Main Interactive Drawing Stage */}
       <div
         onClick={() => setLightboxOpen(true)}
-        className="group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-md border border-zinc-700/80 bg-[#171717] shadow-inner"
+        className="group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-md border border-zinc-300 bg-white shadow-inner"
       >
         <Image
           src={current.src}
@@ -61,21 +61,21 @@ export function CadDraftingRail() {
         />
 
         {/* Overlay hover prompt */}
-        <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/0 transition-colors group-hover:bg-zinc-950/20">
-          <span className="rounded-full bg-zinc-900/90 px-3.5 py-1 font-mono text-xs text-zinc-100 opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 border border-zinc-700">
+        <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/0 transition-colors group-hover:bg-zinc-950/5">
+          <span className="rounded-full bg-white/95 px-3.5 py-1 font-mono text-xs text-zinc-900 opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 border border-zinc-300">
             Inspect drawing
           </span>
         </div>
 
         {/* Bottom Technical Tag */}
-        <div className="absolute bottom-3 left-3 rounded-xs bg-zinc-900/90 px-2.5 py-1 font-mono text-[0.625rem] text-zinc-300 backdrop-blur-xs border border-zinc-700/80">
+        <div className="absolute bottom-3 left-3 rounded-xs bg-white/95 px-2.5 py-1 font-mono text-[0.625rem] text-zinc-800 backdrop-blur-xs border border-zinc-300">
           {current.category} · {current.width} × {current.height} px
         </div>
       </div>
 
       {/* 03 — Horizontal Thumbnail Selector Rail */}
       <div className="mt-4">
-        <p className="mb-2 font-mono text-[0.5625rem] uppercase tracking-wider text-zinc-400">
+        <p className="mb-2 font-mono text-[0.5625rem] uppercase tracking-wider text-zinc-600">
           Drawing collection · scroll to select
         </p>
 
@@ -89,8 +89,8 @@ export function CadDraftingRail() {
                 onClick={() => handleSelect(idx)}
                 className={`group relative h-16 w-24 shrink-0 snap-center overflow-hidden rounded-xs border transition-all duration-150 ${
                   isSelected
-                    ? "border-zinc-200 ring-2 ring-zinc-200/30 bg-zinc-800"
-                    : "border-zinc-700/70 opacity-65 hover:opacity-100 bg-zinc-900"
+                    ? "border-zinc-900 ring-2 ring-zinc-900/20 bg-white"
+                    : "border-zinc-300 opacity-65 hover:opacity-100 bg-white"
                 } ${TACTILE_CLASSES.thumbnail}`}
               >
                 <Image
@@ -100,7 +100,7 @@ export function CadDraftingRail() {
                   sizes="100px"
                   className="object-cover p-1"
                 />
-                <span className="absolute bottom-1 right-1 rounded-xs bg-zinc-950/90 px-1 font-mono text-[0.5rem] text-zinc-300">
+                <span className="absolute bottom-1 right-1 rounded-xs bg-white/95 px-1 font-mono text-[0.5rem] text-zinc-800">
                   0{idx + 1}
                 </span>
               </button>
@@ -110,16 +110,16 @@ export function CadDraftingRail() {
       </div>
 
       {/* 04 — Footer Link */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 pt-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-3">
         <Link
           href="/services/cad-technical-production#drawings"
-          className="group inline-flex items-center gap-2 text-xs font-medium text-zinc-200 transition-colors hover:text-white font-mono"
+          className="group inline-flex items-center gap-2 text-xs font-medium text-zinc-900 transition-colors hover:text-black font-mono"
         >
           <span>Browse {CAD_DRAWINGS.filter(d=>d.role==="output").length} finished drawings</span>
 
         </Link>
 
-        <span className="font-mono text-[0.625rem] text-zinc-400">
+        <span className="font-mono text-[0.625rem] text-zinc-600">
           PDF samples · DWG by agreement
         </span>
       </div>

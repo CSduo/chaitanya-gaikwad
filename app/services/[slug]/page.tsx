@@ -21,6 +21,7 @@ import { SERVICE_SEO } from "@/lib/seo-copy";
 import { specialismsForService } from "@/lib/specialisms";
 import { CAD_PROJECTS, CAD_DRAWINGS, allVideos } from "@/lib/portfolio";
 import { conceptImage, webPath } from "@/lib/web-work";
+import { serviceAnswers } from "./details";
 import { CAD_HIRE_PATH } from "@/lib/hire";
 import { findStudy } from "@/lib/studies";
 export function generateStaticParams() {
@@ -40,6 +41,7 @@ export default async function ServicePage({ params }: Props) {
   const service = getService(slug);
   const d = offerDetails[slug];
   if (!service || !d) notFound();
+  const answers = serviceAnswers[slug] ?? d;
   const data = "study" in d;
   if (data && !findStudy(d.study)) notFound();
   const web = slug === "website-design-development",
@@ -274,10 +276,10 @@ export default async function ServicePage({ params }: Props) {
         </ol>
         <div className="mt-9">
           {[
-            ["What to send", d.input],
-            ["How we check the work", d.check],
-            [prices.length ? "Scope and costs" : "How we quote", d.limit],
-            [d.question, d.answer],
+            ["What to send", answers.input],
+            ["How we check the work", answers.check],
+            [prices.length ? "Scope and costs" : "How we quote", answers.limit],
+            [d.question, answers.answer],
           ].map(([q, a]) => (
             <details key={q}>
               <summary>{q}</summary>
