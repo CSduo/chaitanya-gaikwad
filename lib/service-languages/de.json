@@ -1,0 +1,86 @@
+{
+  "ui": {
+    "nav": "Leistungen",
+    "home": "Startseite auf Englisch",
+    "skip": "Zum Inhalt",
+    "language": "Sprache",
+    "brief": "Was brauchen wir von Ihnen?",
+    "scope": "Was erhalten Sie?",
+    "rate": "Kosten",
+    "examples": "Arbeitsbeispiele",
+    "more": "Alle Beispiele auf Englisch",
+    "contact": "Ihr Projekt",
+    "email": "E-Mail schreiben",
+    "wa": "WhatsApp",
+    "mailSubject": "Angebotsanfrage",
+    "message": "Hallo XIYÀTO, ich hätte gern ein Angebot für diese Leistung",
+    "intro": "Was soll bis wann fertig sein? Wir stimmen den Umfang und das Honorar mit Ihnen ab, bevor wir beginnen.",
+    "privacy": "Der Link öffnet einen Entwurf in Ihrer App. Prüfen Sie die Nachricht vor dem Versand und schicken Sie zunächst keine vertraulichen Dateien.",
+    "fallback": "Falls sich die App nicht öffnet, erreichen Sie uns unter",
+    "privacyLink": "Datenschutz auf Englisch",
+    "terms": "Bedingungen auf Englisch",
+    "studio": "Wir arbeiten von Indien aus mit Teams in Europa, im Nahen Osten und weltweit zusammen."
+  },
+  "services": {
+    "website-design-development": {
+      "title": "Webdesign und Entwicklung für Studios und Marken",
+      "heading": "Von der Produktseite zur konkreten Anfrage",
+      "description": "Wir gestalten mobile Websites für Studios und Exporteure. Ein Redesign beginnt bei 250 US-Dollar, eine neue Website bei 500 US-Dollar.",
+      "brief": "Schicken Sie uns Ihre Webadresse, zwei Arbeitsproben und die gewünschten Sprachen. Wir testen mit Ihnen eine Musterseite auf dem Smartphone. Bei einem Produktkatalog prüfen wir etwa, ob die Artikelnummer in die Angebotsanfrage übernommen wird. Hosting und Lizenzen kalkulieren wir separat.",
+      "cta": "Website anfragen",
+      "label": "Webdesign",
+      "scope": "Wir gestalten das Layout für Smartphone und Desktop, richten das Anfrageformular ein und zeigen Ihnen, wie Sie Inhalte aktualisieren. Bei einem Relaunch ordnen wir alte Adressen den passenden neuen Seiten zu und testen die Weiterleitungen.",
+      "price": "Redesign ab 250 US-Dollar, neue Website ab 500 US-Dollar. Hosting, Lizenzen und Shopfunktionen werden gesondert kalkuliert.",
+      "alts": [
+        "Startseite des Anvikshiki Journal",
+        "Produktkatalog des Exporteurs XIYORA",
+        "Desktopansicht der Website von XIYÀTO"
+      ]
+    },
+    "ai-video-production": {
+      "title": "KI-Videoproduktion für Produktwerbung und Reels",
+      "heading": "Ein kurzer Werbefilm aus Ihren Produktbildern",
+      "description": "Sehen Sie sich Möbelwerbung und Rundgänge an. Ein kurzer, vorab abgestimmter Clip kostet ab 25 US-Dollar.",
+      "brief": "Wir brauchen ein freigegebenes Bild, die gewünschte Laufzeit und das Zielformat. An einer Testszene prüfen wir Farbe und Form des Produkts. Vor dem Export sehen Sie auf dem Smartphone, ob auch die längste Überschrift lesbar bleibt. Zusätzliche Sprachfassungen und Musikrechte bieten wir separat an.",
+      "cta": "Video anfragen",
+      "label": "KI-Videos",
+      "scope": "Sie sehen zuerst eine kurze Bildfolge. Nach Ihrer Freigabe schneiden wir den Film und liefern ihn im vereinbarten Format für soziale Medien oder die Präsentation im Showroom. Für weitere Sprachen benötigen wir die freigegebenen Texte.",
+      "price": "Kurzer Clip ab 25 US-Dollar. Zusätzliche Formate, Sprachaufnahmen und Musikrechte werden vorab separat angeboten.",
+      "alts": [
+        "Kampagne zum Moon Chair für Sultanah & Co.",
+        "Möbelfilm für Kozena",
+        "Raumgestaltung im Vorher-Nachher-Vergleich"
+      ]
+    },
+    "cad-technical-production": {
+      "title": "CAD-Zeichnungen für Innenausbau und Möbelbau",
+      "heading": "Vom markierten Grundriss zum bearbeitbaren Plan",
+      "description": "Sehen Sie sich ein Projekt in Bahrain an. Sie erhalten bearbeitbare DWG-Dateien und PDF-Pläne zur Prüfung.",
+      "brief": "Senden Sie uns Maße, Einheiten, Korrekturen und ein Musterblatt. Zuerst gleichen wir für einen Raum Grundriss, Ansichten und Einbaudetails ab. Offene Maße kennzeichnen wir zur Klärung vor Ort. Die fachliche Freigabe bleibt bei Ihrem Planungsteam.",
+      "cta": "Zeichnungen anfragen",
+      "label": "CAD-Zeichnungen",
+      "scope": "Sie erhalten editierbare DWG-Dateien und PDF-Pläne mit Revisionsstand. Wir übernehmen Ihre Layerstruktur und dokumentieren offene Fragen. Das Innenausbauprojekt in Bahrain zeigt, wie die einzelnen Pläne zusammenhängen.",
+      "price": "Der Preis richtet sich nach Blattzahl, Maßstab, Detailgrad und Korrekturrunden. Ein Musterblatt genügt für die erste Einschätzung.",
+      "alts": [
+        "Grundriss des Hauptbads mit Sanitärobjekten",
+        "Wandansicht mit Badewanne und Fenster",
+        "Waschtisch mit Spiegel und Beleuchtung"
+      ]
+    },
+    "visualisation-image-production": {
+      "title": "3D-Visualisierung für Innenräume und Möbel",
+      "heading": "Materialvarianten aus demselben Blickwinkel",
+      "description": "Vergleichen Sie Stoffe, Hölzer und Oberflächen für die Entwurfsfreigabe oder Ihren Katalog. Eine einfache Ansicht kostet ab 10 US-Dollar.",
+      "brief": "Senden Sie einen bemaßten Plan oder ein Modell, Materialmuster und die gewünschten Perspektiven. Wir stimmen zuerst den Blickwinkel ab. Für Varianten bleiben Licht und Kamera gleich. Zusätzliche Modellierung und Druckauflösung klären wir vor dem Angebot.",
+      "cta": "Rendering anfragen",
+      "label": "3D-Rendering",
+      "scope": "Sie prüfen einen Entwurf mit den vorgesehenen Materialien und Lichtverhältnissen. Nach der Freigabe liefern wir die Bilder in der vereinbarten Größe für den Shop oder Ihre Kundenpräsentation. Für Möbelserien stimmen wir alle Perspektiven aufeinander ab.",
+      "price": "Eine einfache Ansicht ab 10 US-Dollar. Zusätzliche Modellierung, Materialvarianten und weitere Perspektiven kalkulieren wir vorab.",
+      "alts": [
+        "Wohnbereich mit grünem Sofa und Marmortisch",
+        "Küche mit roten Schränken und Edelstahlinsel",
+        "Loungesessel mit Chromgestell"
+      ]
+    }
+  }
+}

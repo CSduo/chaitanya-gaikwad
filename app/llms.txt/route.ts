@@ -1,3 +1,4 @@
+import { editions, localeNames } from "@/lib/localization";
 import { SITE, WHATSAPP } from "@/lib/site";
 import { ALL_SERVICES } from "@/lib/services";
 import { getServicePricing } from "@/lib/pricing";
@@ -26,6 +27,9 @@ export function GET() {
         ...(prices.length ? prices : ["Quoted by scope."]),
       ].join(" ");
     }),
+    "",
+    "## Service pages by language",
+    ...editions.map(({locale, path, text}) => localeNames[locale] + " · " + link(text.title, path)),
     "",
     "## Website work",
     ...builtSites.map(

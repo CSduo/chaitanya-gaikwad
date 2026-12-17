@@ -8,7 +8,8 @@ import { SITE } from "../lib/site";
 /** Live but deliberately excluded from the index (and from the sitemap). */
 const NOINDEX_PREFIXES = ["/work/research/"];
 
-function builtHtmlFiles(dir = ".next/server/app"): string[] {
+function builtHtmlFiles(dir: string): string[] {
+  if (!existsSync(dir)) return [];
   return readdirSync(dir).flatMap((entry) => {
     const full = join(dir, entry);
     return statSync(full).isDirectory() ? builtHtmlFiles(full) : full.endsWith(".html") ? [full] : [];
@@ -147,7 +148,7 @@ export async function audit(live = false) {
     }
     const pathname = parsed.pathname;
     try {
-      const page = live ? await fetchText(url) : { text: readFileSync(join(".next/server/app", pathname === "/" ? "index.html" : `${pathname.slice(1)}.html`), "utf8"), robots: "" };
+      const page = live ? await fetchText(url) : { text: readFileSync(join(/^\/(ar|fr|de)\/services\//.test(pathname) ? ".next/server/pages" : ".next/server/app", pathname === "/" ? "index.html" : `${pathname.slice(1)}.html`), "utf8"), robots: "" };
       const result = inspectPage(page.text, url, page.robots);
       errors.push(...result.errors.map((error) => `${pathname}: ${error}`));
       for (const [label, value, seen] of [["title", result.title, titles], ["description", result.description, descriptions]] as const) {
@@ -171,8 +172,8 @@ export async function audit(live = false) {
 async function auditBuiltHtml(): Promise<string[]> {
   const errors: string[] = [];
   const rules = nextConfig.redirects ? await nextConfig.redirects() : [];
-  for (const file of builtHtmlFiles()) {
-    const route = `/${relative(".next/server/app", file).replaceAll("\\", "/").replace(/\.html$/, "").replace(/^index$/, "")}`;
+  for (const file of [...builtHtmlFiles(".next/server/app"), ...builtHtmlFiles(".next/server/pages")]) {
+    const route = `/${relative(file.includes("pages") ? ".next/server/pages" : ".next/server/app", file).replaceAll("\\", "/").replace(/\.html$/, "").replace(/^index$/, "")}`;
     const html = readFileSync(file, "utf8");
     if (/behance\.|\/(?:work|media)\/creators\//i.test(html)) errors.push(route + ": private design link in generated page");
     for (const href of linksToRedirects(html, rules)) errors.push(`${route}: links to redirecting URL ${href}`);

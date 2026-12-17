@@ -8,7 +8,7 @@
     "prebuild": "tsx scripts/check-publication.ts",
     "build": "next build && npm run seo:audit",
     "start": "next start",
-    "lint": "eslint app components lib scripts tests next.config.ts",
+    "lint": "eslint app pages components lib scripts tests next.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx tests/attachments.test.ts && tsx tests/receipt-contract.test.ts && tsx tests/e2e/test-runner.mjs && tsx tests/backend-production.test.mjs && tsx scripts/test-file-upload-security.ts && tsx tests/bing-search-infrastructure.test.mjs && tsx tests/career-and-enquiry-flows.test.mjs && tsx tests/service-catalog-pricing.test.mjs && tsx tests/media-references.test.mjs && tsx tests/analytics-consent.test.mjs && npm run test:seo",
     "test:e2e": "tsx tests/e2e/test-runner.mjs",

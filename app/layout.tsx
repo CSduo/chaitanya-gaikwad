@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     No canonical or hreflang here. Next.js merges metadata shallowly, so a root
     canonical leaked onto pages without their own (notably the 404 page) while
     every real route already sets a self-referencing canonical through
-    pageMetadata(). There are no translated pages, so no hreflang is declared.
+    pageMetadata(). Only pages with translated editions declare their own language links.
   */
   icons: {
     icon: [

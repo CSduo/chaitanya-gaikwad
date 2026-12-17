@@ -1,5 +1,5 @@
 import {flows,flowPath} from "@/lib/automations";
-import { languageLinks } from "@/lib/localization";
+import { editions, languageLinks } from "@/lib/localization";
 import type { MetadataRoute } from "next";
 import { studies, studyUrl } from "@/lib/studies";
 import { siteScreen, builtSites } from "@/lib/web-work";
@@ -136,7 +136,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: lastModified("/legal/[slug]"),
   }));
 
-  return [...core, ...services, ...subServices, ...work, ...films, ...legal].map((entry) => {
+  const localized = editions.map(({path, locale}) => ({
+    url: url(path), lastModified: lastModified("/" + locale + "/services"),
+  }));
+  return [...core, ...services, ...subServices, ...work, ...films, ...legal, ...localized].map((entry) => {
     const languages = languageLinks(SITE.url, new URL(entry.url).pathname);
     return languages ? { ...entry, alternates: { languages } } : entry;
   });

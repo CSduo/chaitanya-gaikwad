@@ -80,8 +80,21 @@ test("No draft locale in production. Complete reciprocal alternate sets require 
   assert.equal(links.ar, SITE.url + valid.path);
   assert.equal(links["en-GB"], links["x-default"]);
   assert.equal(links["x-default"], SITE.url + page);
-  assert(!sitemap().some((s) => s.alternates || /uk\/(ar|de|fr)\//.test(s.url)));
-  assert.equal(pageMetadata({ path: page, title: "CAD", description: "CAD" }).alternates?.languages, undefined);
+  const listed = sitemap();
+  const translated = listed.filter((s) => /uk\/(ar|de|fr)\//.test(s.url));
+  assert.equal(translated.length, 12);
+  assert.equal(listed.filter((s) => s.alternates).length, 16);
+  for (const entry of translated) {
+    const set = entry.alternates?.languages;
+    assert(set);
+    assert.deepEqual(Object.keys(set).sort(), ["ar","de","en-GB","fr","x-default"]);
+    for (const href of Object.values(set)) {
+      assert.deepEqual(listed.find((item) => item.url === href)?.alternates?.languages, set);
+    }
+    assert.deepEqual(languageLinks(SITE.url, new URL(entry.url).pathname), set);
+  }
+  assert.deepEqual(pageMetadata({ path: page, title: "CAD", description: "CAD" }).alternates?.languages, languageLinks(SITE.url,page));
+  assert.equal(languageLinks(SITE.url, "/work"), undefined);
 });
 
 test("Dispatch requires a reviewed list, permits a local full preview and deduplicates", () => {

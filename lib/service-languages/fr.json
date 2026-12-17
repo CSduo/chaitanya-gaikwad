@@ -1,0 +1,86 @@
+{
+  "ui": {
+    "nav": "Services",
+    "home": "Accueil en anglais",
+    "skip": "Aller au contenu",
+    "language": "Langue",
+    "brief": "Que faut-il nous envoyer ?",
+    "scope": "Que recevez-vous ?",
+    "rate": "Tarifs",
+    "examples": "Exemples de réalisations",
+    "more": "Voir tous les exemples en anglais",
+    "contact": "Votre projet",
+    "email": "Envoyer un e-mail",
+    "wa": "WhatsApp",
+    "mailSubject": "Demande de devis",
+    "message": "Bonjour XIYÀTO, je souhaite obtenir un devis pour cette prestation",
+    "intro": "Indiquez le résultat attendu et votre échéance. Nous convenons ensemble du périmètre et du tarif avant de commencer.",
+    "privacy": "Le lien ouvre un brouillon dans votre application. Relisez le message avant de l’envoyer et évitez de joindre des documents confidentiels au premier contact.",
+    "fallback": "Si votre application ne s’ouvre pas, écrivez-nous à",
+    "privacyLink": "Confidentialité en anglais",
+    "terms": "Conditions en anglais",
+    "studio": "Notre équipe de production travaille depuis l’Inde avec des clients en Europe, au Moyen-Orient et dans le monde entier."
+  },
+  "services": {
+    "website-design-development": {
+      "title": "Création et refonte de sites web pour les marques",
+      "heading": "Du catalogue en ligne à la demande de devis",
+      "description": "Nous réalisons des sites adaptés au mobile. Comptez à partir de 250 dollars US pour une refonte et de 500 dollars US pour un nouveau site.",
+      "brief": "Envoyez votre adresse web, deux exemples de contenu et les langues souhaitées. Sur une page pilote, nous vérifions avec vous le parcours sur mobile. Dans un catalogue, la référence du produit peut suivre le visiteur jusque dans sa demande de devis. Les licences et l’hébergement sont chiffrés séparément.",
+      "cta": "Demander un devis pour mon site",
+      "label": "Sites web",
+      "scope": "Nous adaptons la mise en page au mobile et à l’ordinateur, configurons le formulaire de demande de devis et vous montrons comment mettre le contenu à jour. En cas de refonte, nous testons les redirections des anciennes adresses vers les nouvelles pages.",
+      "price": "Refonte à partir de 250 dollars US et création à partir de 500 dollars US. L’hébergement, les licences et les fonctions de vente en ligne sont chiffrés séparément.",
+      "alts": [
+        "Page d’accueil de la revue Anvikshiki Journal",
+        "Catalogue de produits de la marque exportatrice XIYORA",
+        "Site de XIYÀTO sur ordinateur"
+      ]
+    },
+    "ai-video-production": {
+      "title": "Vidéos par IA pour publicités et réseaux sociaux",
+      "heading": "Une vidéo courte à partir de vos photos de produits",
+      "description": "Découvrez nos films de mobilier et nos visites d’intérieur. Le tarif d’un format court démarre à 25 dollars US selon le nombre de plans convenu.",
+      "brief": "Envoyez une image que vous avez le droit d’utiliser, la durée prévue et le canal de diffusion. Un premier plan permet de vérifier la forme et les couleurs du produit. Nous contrôlons le cadrage et la lisibilité des textes sur mobile. Les voix off et les versions supplémentaires font l’objet d’un devis distinct.",
+      "cta": "Parler de mon film",
+      "label": "Vidéos par IA",
+      "scope": "Vous validez le découpage et un premier extrait. Nous montons ensuite le film au format convenu pour les réseaux sociaux ou la diffusion en magasin. Pour chaque langue, vous nous fournissez les textes validés.",
+      "price": "À partir de 25 dollars US pour un format court. Les déclinaisons, les voix off et les droits musicaux sont chiffrés séparément.",
+      "alts": [
+        "Campagne Moon Chair pour Sultanah & Co.",
+        "Film de présentation du mobilier Kozena",
+        "Transformation d’une pièce avant et après aménagement"
+      ]
+    },
+    "cad-technical-production": {
+      "title": "Dessin CAO pour agencement et menuiserie intérieure",
+      "heading": "Des plans modifiables à partir de vos annotations",
+      "description": "Consultez un exemple de projet à Bahreïn. Nous préparons des fichiers DWG modifiables et des plans PDF pour la relecture.",
+      "brief": "Envoyez le dernier plan annoté, les cotes, les unités et une feuille type. Nous commençons par une pièce et vérifions la cohérence entre plans, élévations et détails de menuiserie. Nous signalons les cotes à confirmer sur place. La validation technique revient au professionnel que vous mandatez.",
+      "cta": "Faire chiffrer mes plans",
+      "label": "Dessin CAO",
+      "scope": "Vous recevez des fichiers DWG modifiables et des plans PDF avec leur indice de révision. Nous respectons vos calques et signalons les points à trancher. Le dossier d’aménagement à Bahreïn illustre le niveau de détail des plans.",
+      "price": "Le devis tient compte du nombre de feuilles, de l’échelle, des détails et des corrections prévues. Une feuille type suffit pour une première estimation.",
+      "alts": [
+        "Plan de la salle de bains principale et des équipements",
+        "Élévation avec baignoire et fenêtre",
+        "Meuble vasque, miroir et éclairage"
+      ]
+    },
+    "visualisation-image-production": {
+      "title": "Rendus 3D pour architecture intérieure et mobilier",
+      "heading": "Comparez les finitions sous le même éclairage",
+      "description": "Des visuels pour valider un aménagement ou illustrer votre catalogue. Une vue simple démarre à 10 dollars US, selon le périmètre convenu.",
+      "brief": "Envoyez un plan coté ou une maquette, les matières et les angles souhaités. Nous validons le cadrage avec vous avant de décliner les tissus ou les bois à lumière constante. La modélisation supplémentaire et la résolution pour l’impression sont chiffrées en amont.",
+      "cta": "Demander un devis pour mes rendus",
+      "label": "Rendus 3D",
+      "scope": "Vous examinez un aperçu des matières et de l’éclairage. Après validation, nous livrons les images aux dimensions prévues pour la boutique ou la présentation au client. Pour une série de meubles, nous conservons un cadrage cohérent.",
+      "price": "À partir de 10 dollars US pour une vue simple. Les variantes de matière, les angles supplémentaires et la modélisation font l’objet d’un chiffrage préalable.",
+      "alts": [
+        "Salon avec canapé vert et table en marbre",
+        "Cuisine aux façades rouges avec îlot en inox",
+        "Fauteuil de détente à structure chromée"
+      ]
+    }
+  }
+}

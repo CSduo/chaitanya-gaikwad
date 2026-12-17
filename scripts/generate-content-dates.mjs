@@ -34,7 +34,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = join(ROOT, "data", "content-dates.json");
 
 /** Route group (as used by app/sitemap.ts) -> main-content source paths. */
+const languageSources = (locale) => [
+  "pages/[locale]/services/[slug].tsx", "lib/service-languages/" + locale + ".json", "lib/localization.ts",
+];
 export const CONTENT_SOURCES = {
+  "/ar/services": languageSources("ar"),
+  "/de/services": languageSources("de"),
+  "/fr/services": languageSources("fr"),
   "/data-technology": ["app/data-technology","lib/offers.ts","lib/studies.ts","components/services/Report.tsx"],
   "/work/data-technology": ["app/work/data-technology","data/proof","lib/studies.ts","components/services/Report.tsx"],
   "/work/automation": ["app/work/automation","lib/automations.ts","components/work/AutomationShelf.tsx","components/work/FlowDemo.tsx"],
@@ -184,6 +190,8 @@ export function computeContentDates() {
   assertCompleteHistory();
   const copy = entryDates(SEO_COPY);
   const answers = entryDates(ANSWERS);
+  const languageChange = lastCommitDate(["app/services/[slug]/layout.tsx", "lib/localization.ts"]);
+  const localizedSlugs = Object.keys(JSON.parse(readFileSync(join(ROOT, "lib/service-languages/ar.json"), "utf8")).services);
   const groups = {};
   const serviceLastModified = {};
   for (const [group, sources] of Object.entries(CONTENT_SOURCES)) {
@@ -192,7 +200,8 @@ export function computeContentDates() {
     if (sources.includes(ANSWERS)) {
       for (const [slug, date] of answers) {
         serviceLastModified[slug] = new Date(
-          Math.max(Date.parse(lastModified), date, copy.get(slug) ?? 0),
+          Math.max(Date.parse(lastModified), date, copy.get(slug) ?? 0,
+            localizedSlugs.includes(slug) ? Date.parse(languageChange) : 0),
         ).toISOString();
       }
       lastModified = Object.values(serviceLastModified).sort().at(-1);
