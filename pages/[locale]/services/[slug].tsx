@@ -1,6 +1,7 @@
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import Head from "next/head";
+import { searchSummaries } from "@/lib/search-summaries";
 import Image from "next/image";
 import { useState } from "react";
 import { LanguageLinks } from "@/components/languages/LanguageLinks";
@@ -72,6 +73,7 @@ function buildProps(lang: Locale, slug: TranslatedSlug) {
     + "&body=" + encodeURIComponent(message);
   return {
     lang, ui, s, url, image, original, alternates, gallery, email, mail,
+    summary:searchSummaries[path] ?? s.description,
     title:s.title + " | " + SITE.name,
     ogLocale:({ar:"ar_AE",de:"de_DE",fr:"fr_FR"})[lang],
     json: JSON.stringify(graph).replace(/</g,"\\u003c"),
@@ -96,7 +98,7 @@ export default function TranslatedService(props: Props) {
     <div className={styles.page}>
       <Head>
         <title>{title}</title>
-        <meta name="description" content={s.description} />
+        <meta name="description" content={props.summary} />
         <meta name="robots" content="index,follow,max-image-preview:large" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/brand/emblem-32.png" />
@@ -111,10 +113,10 @@ export default function TranslatedService(props: Props) {
         <meta property="og:image" content={image} />
         <meta property="og:image:alt" content={gallery[0].alt} />
         <meta property="og:title" content={title} />
-        <meta property="og:description" content={s.description} />
+        <meta property="og:description" content={props.summary} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={s.description} />
+        <meta name="twitter:description" content={props.summary} />
         <meta name="twitter:image" content={image} />
       </Head>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:props.json}} />

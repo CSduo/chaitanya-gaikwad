@@ -1,4 +1,5 @@
 import { languageLinks } from "./localization";
+import { searchSummaries } from "./search-summaries";
 import { getServicePricing } from "./pricing";
 import type { Metadata } from "next";
 import { SITE } from "./site";
@@ -31,12 +32,13 @@ export function absoluteUrl(path: string): string {
  */
 export function pageMetadata({
   title,
-  description,
+  description: introduction,
   path,
   image,
   type = "website",
   noIndex = false,
 }: PageMetaInput): Metadata {
+  const description = searchSummaries[path] ?? introduction;
   const url = absoluteUrl(path);
   const ogImage = image ? absoluteUrl(image) : absoluteUrl("/opengraph-image.png");
   /*
