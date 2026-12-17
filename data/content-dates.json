@@ -43,7 +43,7 @@
       ]
     },
     "/": {
-      "lastModified": "2026-12-16T14:00:03.000Z",
+      "lastModified": "2026-12-17T07:34:47.000Z",
       "sources": [
         "app/page.tsx",
         "components/home",
@@ -63,7 +63,7 @@
       ]
     },
     "/services": {
-      "lastModified": "2026-12-16T13:54:45.000Z",
+      "lastModified": "2026-12-17T07:34:47.000Z",
       "sources": [
         "app/services/page.tsx",
         "components/home/ServicePreview.tsx",
@@ -77,9 +77,10 @@
       ]
     },
     "/services/[slug]": {
-      "lastModified": "2026-12-16T14:00:03.000Z",
+      "lastModified": "2026-12-17T07:34:47.000Z",
       "sources": [
-        "app/services/[slug]",
+        "app/services/[slug]/page.tsx",
+        "app/services/[slug]/details.ts",
         "lib/game-models.ts",
         "public/media/game-models",
         "lib/automations.ts",
@@ -193,7 +194,7 @@
       ]
     },
     "/company": {
-      "lastModified": "2026-12-16T13:54:45.000Z",
+      "lastModified": "2026-12-16T06:32:00.000Z",
       "sources": [
         "app/company/page.tsx",
         "components/company",
@@ -203,7 +204,7 @@
       ]
     },
     "/company/people": {
-      "lastModified": "2026-12-16T13:54:45.000Z",
+      "lastModified": "2026-12-16T06:32:00.000Z",
       "sources": [
         "app/company/people",
         "lib/company.ts",
@@ -218,7 +219,7 @@
       ]
     },
     "/careers": {
-      "lastModified": "2026-12-16T13:54:45.000Z",
+      "lastModified": "2026-12-16T06:32:00.000Z",
       "sources": [
         "app/careers",
         "components/forms/TalentForm.tsx",
@@ -242,5 +243,23 @@
         "app/legal"
       ]
     }
+  },
+  "serviceLastModified": {
+    "website-design-development": "2026-12-17T07:34:47.000Z",
+    "3d-modeling-for-games": "2026-12-16T14:00:03.000Z",
+    "graphic-design": "2026-12-16T14:00:03.000Z",
+    "ecommerce-development": "2026-12-16T14:00:03.000Z",
+    "cad-technical-production": "2026-12-17T07:34:47.000Z",
+    "visualisation-image-production": "2026-12-17T07:34:47.000Z",
+    "ai-video-production": "2026-12-17T07:34:47.000Z",
+    "b2b-lead-generation": "2026-12-16T14:00:03.000Z",
+    "data-analytics": "2026-12-16T14:00:03.000Z",
+    "data-processing": "2026-12-16T14:00:03.000Z",
+    "data-engineering": "2026-12-16T14:00:03.000Z",
+    "automation-workflow-systems": "2026-12-16T14:00:03.000Z",
+    "financial-data": "2026-12-16T14:00:03.000Z",
+    "reporting-automation": "2026-12-16T14:00:03.000Z",
+    "software-testing": "2026-12-16T14:00:03.000Z",
+    "supply-chain-analytics": "2026-12-16T14:00:03.000Z"
   }
 }
