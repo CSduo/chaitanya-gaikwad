@@ -9,7 +9,7 @@
 .header,.caption,.footer nav,.actions,.thumbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .header,.caption{justify-content:space-between}
 .header{border-bottom:1px solid #ddd;padding-block:10px}
-.logo{font:24px Georgia,serif;letter-spacing:.13em;text-decoration:none}
+.logo{display:inline-flex;align-items:center;min-height:44px;font:24px Georgia,serif;letter-spacing:.13em;text-decoration:none}
 .intro{display:grid;grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr);gap:clamp(25px,5vw,84px);padding-block:clamp(24px,4vw,64px);align-items:center}
 .page h1,.page h2{font:normal clamp(38px,4.1vw,58px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:12px 0 20px;text-wrap:balance}
 .page h2{font-size:clamp(25px,2.3vw,34px);margin:0 0 14px}

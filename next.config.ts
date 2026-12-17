@@ -71,6 +71,18 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // These historical www links have both a new path and a new host.
+      // Take visitors straight to the retained material, in one hop.
+      ...[
+        ["/work/saudi-market-entry-lead-intelligence", "/services/b2b-lead-generation"],
+        ["/work/research/automotive-showroom-lead-intelligence", "/work#sample-automotive-showroom-lead-intelligence"],
+        ["/work/films/bingxi-factory-video", "/work#film"],
+      ].map(([source, target]) => ({
+        source,
+        has: [{ type: "host" as const, value: hostPattern("www.xiyato.uk") }],
+        destination: "https://xiyato.uk" + target,
+        permanent: true as const,
+      })),
       // ---- Host canonicalisation (www and production *.vercel.app -> apex) ----
       // /api/* is excluded so platform callers that use a deployment alias
       // (for example the scheduled cleanup cron) are never answered with a 308.
@@ -136,6 +148,9 @@ const nextConfig: NextConfig = {
       { source: "/work/technical-production", destination: "/services/cad-technical-production", permanent: true },
       { source: "/work/growth-b2b", destination: "/services/b2b-lead-generation", permanent: true },
       { source: "/work/automation", destination: "/services/automation-workflow-systems", permanent: true },
+      // The retired factory film is no longer published. Its old bookmark
+      // opens the consolidated film gallery, without reinstating the video.
+      { source: "/work/films/bingxi-factory-video", destination: "/work#film", permanent: true },
       { source: "/work/video", destination: "/services/ai-video-production", permanent: true },
       { source: "/work/visualisation", destination: "/services/visualisation-image-production", permanent: true },
       { source: "/work/research", destination: "/work", permanent: true },

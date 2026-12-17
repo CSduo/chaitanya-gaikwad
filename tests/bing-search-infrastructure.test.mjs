@@ -203,7 +203,7 @@ test('IndexNow keyLocation used by scripts resolves to a static public file', ()
 await testAsync('Production aliases 308 to the apex domain (pages only, never /api or previews)', async () => {
   const rules = await nextConfig.redirects();
   for (const host of NON_CANONICAL_PRODUCTION_HOSTS) {
-    const rule = rules.find((r) => r.has?.some((h) => h.type === 'host' && new RegExp(`^${h.value}$`).test(host)));
+    const rule = rules.find((r) => r.source.includes(':path') && r.has?.some((h) => h.type === 'host' && new RegExp(`^${h.value}$`).test(host)));
     assert.ok(rule, `Missing host redirect for ${host}`);
     assert.equal(rule.permanent, true);
     assert.equal(rule.destination, 'https://xiyato.uk/:path');
@@ -212,6 +212,20 @@ await testAsync('Production aliases 308 to the apex domain (pages only, never /a
   const hostRules = rules.filter((r) => r.has?.some((h) => h.type === 'host'));
   for (const preview of ['chaitanya-gaikwad-git-main-xiyatosaanvi-2995s-projects.vercel.app', 'chaitanya-gaikwad-abc123def-xiyatosaanvi-2995s-projects.vercel.app', 'xiyato.uk']) {
     assert.ok(!hostRules.some((r) => r.has.some((h) => new RegExp(`^${h.value}$`).test(preview))), `${preview} must not be redirected`);
+  }
+});
+
+await testAsync('The two Google 404 examples have durable destinations on both public hosts', async () => {
+  const rules = await nextConfig.redirects();
+  for (const [source, target] of [
+    ['/work/films/bingxi-factory-video', '/work#film'],
+    ['/work/saudi-market-entry-lead-intelligence', '/services/b2b-lead-generation'],
+  ]) {
+    const alias = rules.find((rule) => rule.source === source && rule.has?.some((h) => h.type === 'host'));
+    const direct = rules.find((rule) => rule.source === source && !rule.has);
+    assert.equal(alias?.destination, 'https://xiyato.uk' + target);
+    assert.equal(direct?.destination, target);
+    assert.ok(direct.permanent && alias.permanent && rules.indexOf(alias) < rules.indexOf(direct));
   }
 });
 

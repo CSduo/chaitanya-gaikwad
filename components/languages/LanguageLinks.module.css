@@ -1,5 +1,5 @@
 .languages{display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap;font:500 14px/1.25 var(--font-plex-sans,Arial),sans-serif;color:#191919}
-.languages a,.languages span{display:inline-flex;min-height:42px;align-items:center;white-space:nowrap;text-decoration:none;color:inherit}
+.languages a,.languages span{display:inline-flex;min-height:44px;align-items:center;white-space:nowrap;text-decoration:none;color:inherit}
 .languages span{font-weight:600;text-decoration:underline;text-underline-offset:5px}
 .languages a:hover{color:#a41217;text-decoration:underline;text-underline-offset:5px}
 .languages :lang(ar){font:16px/1.45 Arial,sans-serif}
