@@ -25,8 +25,8 @@ export const SERVICE_SEO: Record<string, RouteSeo> = {
     secondaryKeywords: ["game prop modeling", "vehicle modeling", "low poly modeling"],
   },
   "cad-technical-production": {
-    metaTitle: "CAD Drafting Services for Architecture & Interiors | XIYÀTO",
-    metaDescription: "CAD drafting for architects and fit-out teams. Send marked PDFs or sketches and receive editable DWG files and plotted sheets for approval.",
+    metaTitle: "Outsourced CAD Drafting for Interiors & Fit-Out | XIYÀTO",
+    metaDescription: "Explore a Bahrain interior drawing set. Send marked plans for a quote on joinery details, elevations and editable DWG files with review PDFs.",
     searchIntent: "Can I hire an outsourced CAD drafting partner to turn our sketches and marked-up PDFs into coordinated, editable AutoCAD DWG drawing sets our team can issue?",
     primaryKeywords: ["CAD drafting services", "outsourced CAD drafting", "interior CAD drafting", "AutoCAD drafting services", "architectural drafting services", "CAD drafting company"],
     secondaryKeywords: ["interior technical drawings", "joinery shop drawings", "reflected ceiling plans", "millwork drafting services", "floor plan drafting", "editable DWG drawings", "PDF to CAD conversion", "fit-out drawing packages"],
@@ -46,24 +46,22 @@ export const SERVICE_SEO: Record<string, RouteSeo> = {
     secondaryKeywords: ["buyer research services", "distributor identification services", "industry intelligence services", "trade intelligence services", "Middle East market intelligence", "territory research services", "competitor landscape analysis", "wholesale market mapping"],
   },
   "visualisation-image-production": {
-    metaTitle: "3D Visualisation for Interiors & Furniture | XIYÀTO",
-    metaDescription: "See interior renders, furniture CGI and original studies. Share plans and finishes for a quote. Simple 3D views start at USD $10 per image.",
+    metaTitle: "3D Rendering for Interiors & Furniture Brands | XIYÀTO",
+    metaDescription: "Compare interior renders and furniture CGI for design approvals, catalogues and online shops. Send your plans for a quote. Simple views start at USD 10.",
     searchIntent: "Who can turn my architectural plans, interior layouts, or furniture specifications into photorealistic 3D rendering and CGI for client presentations and marketing?",
     primaryKeywords: ["3D rendering services", "architectural visualization services", "3D visualisation services", "interior rendering services", "photorealistic 3D rendering", "product visualization services"],
     secondaryKeywords: ["furniture rendering services", "property CGI services", "interior design rendering", "luxury interior rendering", "exterior visualization services", "architectural CGI studio", "3D architectural rendering", "commercial interior rendering", "graphic design for brochures and presentations"],
   },
   "ai-video-production": {
-    // "ai video production agency" is the site's top search impression; the
-    // page never said "agency" before.
-    metaTitle: "AI Video Production for Furniture & Interiors | XIYÀTO",
-    metaDescription: "Watch seven product films and interior walkthroughs. Send stills and a brief for an edited reel from USD $25. Confirm the length and aspect ratio first.",
+    metaTitle: "AI Video Production for Product Ads & Reels | XIYÀTO",
+    metaDescription: "See furniture ads and interior walkthroughs made from stills and renders. Send a product image and a brief for a short reel from USD 25.",
     searchIntent: "Who can produce and edit cinematic commercial AI video for our brand, product launch, showroom, or architectural campaign across social and web formats?",
     primaryKeywords: ["AI video production services", "AI video production agency", "commercial video production", "generative AI video production", "AI product video production", "cinematic video production"],
     secondaryKeywords: ["AI video editing services", "brand film production", "showroom walkthrough video", "AI commercial video production", "social media video production", "short form video production", "AI campaign video production", "product launch video"],
   },
   "website-design-development": {
-    metaTitle: "Website Redesign & Development for Studios | XIYÀTO",
-    metaDescription: "Responsive websites for studios, brands and B2B companies. Redesigns from USD $250 and full design and development from USD $500. See our work.",
+    metaTitle: "Web Design & Development for Studios and Brands | XIYÀTO",
+    metaDescription: "Websites for studios and exporters across India, the Middle East and Europe. See mobile examples. Redesigns from USD 250 and new sites from USD 500.",
     searchIntent: "Who can design and build a bespoke, responsive Next.js portfolio or business website for our architecture studio, interior practice, or B2B brand?",
     primaryKeywords: ["website design and development services", "B2B website design", "custom website development", "website design for architects", "portfolio website design", "responsive website development"],
     secondaryKeywords: ["architecture firm website design", "interior design website development", "technical SEO website development", "Next.js website development", "high converting website development", "website development company", "design studio website", "performance optimized website"],
@@ -78,10 +76,8 @@ export const SERVICE_SEO: Record<string, RouteSeo> = {
     secondaryKeywords: ["decision maker research", "ICP research services", "verified B2B leads"],
   },
   "video-ai-film-editing": {
-    // "ai video production agency" is the site's top search impression; the
-    // page never said "agency" before.
     metaTitle: "AI Video Production for Furniture & Interiors | XIYÀTO",
-    metaDescription: "Watch seven product films and interior walkthroughs. Send stills and a brief for an edited reel from USD $25. Confirm the length and aspect ratio first.",
+    metaDescription: "See furniture ads and interior walkthroughs made from stills and renders. Send a product image and a brief for a short reel from USD 25.",
     searchIntent: "Who can produce and edit cinematic commercial AI video for our brand, product launch, showroom, or architectural campaign across social and web formats?",
     primaryKeywords: ["AI video production services", "AI video production agency", "commercial video production"],
     secondaryKeywords: ["AI video editing services", "brand film production", "showroom walkthrough video"],
@@ -100,19 +96,16 @@ for(const [slug,d] of Object.entries(offerDetails)){
 }
 export const ROUTE_SEO = {
   home: {
-    // Leads with the core discipline and carries the plain spelling: people
-    // type "xiyato" without the accent, and Google corrected that to other
-    // words while the plain form barely appeared on the site.
-    metaTitle: "3D Visualisation & Film Studio (Xiyato), UK & India | XIYÀTO",
-    metaDescription: "Xiyato (XIYÀTO) is a founder-led 3D visualisation and film studio for interior designers, architects and furniture brands. UK-facing, production in India.",
+    metaTitle: "3D Visualisation & Film Studio for Design Teams | XIYÀTO",
+    metaDescription: "Xiyato creates interior renders, furniture CGI and product films for design teams across the Middle East, Europe and beyond. Send a brief for a quote.",
   },
   work: {
     metaTitle: "Website, CAD, Film & Data Portfolio",
     metaDescription: "Explore website builds, store designs, CAD drawings, 3D interiors, films and data studies. Inspect the work and request a quote for a similar project.",
   },
   services: {
-    metaTitle: "Creative, Engineering & Data Services",
-    metaDescription: "Choose a website, CAD set, render, film or technical data project. Compare deliverables, starting prices and independent demonstrations.",
+    metaTitle: "3D Rendering, CAD, Video & Web Design Services",
+    metaDescription: "Compare remote design and production services, from CAD drawings and product films to websites and data projects. See examples, prices and how to start.",
   },
   company: {
     metaTitle: "Independent Design & Data Studio",

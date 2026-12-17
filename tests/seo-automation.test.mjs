@@ -76,6 +76,18 @@ test("every sitemap URL has a Git-derived lastmod that is not in the future", ()
   }
 });
 
+test("a service uses its own committed date, not another service's last edit", () => {
+  const entries = sitemap().filter(({ url }) => /^\/services\/[^/]+$/.test(new URL(url).pathname));
+  assert.deepEqual(
+    entries.map(({ url }) => new URL(url).pathname.split("/").pop()).sort(),
+    Object.keys(contentDates.serviceLastModified).sort(),
+  );
+  for (const { url, lastModified } of entries) {
+    const slug = new URL(url).pathname.split("/").pop();
+    assert.equal(lastModified.toISOString(), contentDates.serviceLastModified[slug]);
+  }
+});
+
 test("data/content-dates.json covers every content group and every source exists", () => {
   assert.deepEqual(Object.keys(contentDates.groups).sort(), Object.keys(CONTENT_SOURCES).sort());
   for (const [group, sources] of Object.entries(CONTENT_SOURCES)) {

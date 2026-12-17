@@ -5,7 +5,7 @@ type Answers = { input: string; check: string; limit: string; answer: string };
 export const serviceAnswers: Partial<Record<OfferSlug, Answers>> = {
   "website-design-development": {
     input: "Tell us what a good enquiry looks like for your business. A design studio may need a portfolio that leads to a project brief. An exporter may need buyers to find a product sheet and ask for a quote. Send your current URL, two examples of your content and the markets you want to reach.",
-    check: "We plan a visitor’s route from the first page to a useful conversation. For a website serving India, the Middle East or Europe, we agree on languages, currencies and contact options before designing a sample page. You can try it on your phone, review the copy and test the enquiry form before we build out the rest.",
+    check: "We build one sample page around a task your buyers need to complete. For a Gulf catalogue, that might mean testing an Arabic product name and a right-to-left enquiry form. For an Indian exporter selling in Europe, it might mean carrying the product code from a specification sheet into a quote request. You can try the whole route on your phone.",
     limit: "Redesigns start at USD 250 and new websites at USD 500. The quote lists the pages, functionality, review rounds and launch support. Tell us if you need a store, a migration or ongoing maintenance. Hosting, domain registration, subscriptions and paid plugins are separate.",
     answer: "Yes. We list the pages people already visit, match each to its new address and test the redirects on a preview. Together we check important links, forms and downloads. Before switching over, we agree how to restore the previous version if a launch check fails.",
   },
@@ -29,19 +29,19 @@ export const serviceAnswers: Partial<Record<OfferSlug, Answers>> = {
   },
   "cad-technical-production": {
     input: "Send the latest marked-up plan, key dimensions, units and a sample sheet from your drawing set. Include the title block, layer standard and issue date. For joinery, flag any hardware, clearances or site dimensions that still need confirmation.",
-    check: "Your team reviews a sample sheet before we draft the rest. We compare dimensions, references and details across plans and elevations. If a markup conflicts with a measurement, we flag it for a decision and track the correction through the next issue.",
+    check: "For a fit-out package, we start with one room. We match your layer names, title block and revision codes, then cross-check the plan against the elevations and joinery details. Your team marks up a review PDF. We carry approved corrections into the DWG and flag any site dimensions that still need confirmation.",
     limit: "Sheet count, drawing scale, detail density and the condition of the source files determine the quote. We agree the editable DWG and PDF deliverables and revision rounds in advance. Your appointed professional verifies site measurements, compliance and suitability before construction.",
     answer: "Yes. A PDF or measured sketch can be enough if it includes a reliable scale or known dimensions. Point out any areas that have changed since the sketch was made. If you need DXF, tell us which software and version your team uses so we can check compatibility.",
   },
   "visualisation-image-production": {
     input: "Send a measured plan or model, the finishes you are considering and a short list of views. Tell us what the image should help someone decide. Choosing stone for a kitchen calls for a closer view than presenting the room layout to a client.",
-    check: "You approve the camera position and framing first. We then show a lighting and material preview so you can check proportions, colours and reflections against the references. Once those decisions are settled, we prepare the final image at the agreed size.",
+    check: "You approve the camera position first. For a showroom, we check how the finishes look in the proposed lighting. For a furniture catalogue, we keep the angle and scale consistent across the collection so buyers can compare pieces. You review a preview before we export the agreed sizes.",
     limit: "The USD 10 starting rate covers one simple agreed view. We review the source model before quoting any additional modelling, alternative finishes, extra angles or high-resolution print work. For recurring batches, send a typical room list so we can agree the review schedule.",
     answer: "Yes. We hold the camera, lighting and surrounding materials steady and change only the selected finish. You can compare two woods or fabrics in the same setting. We label the options with your sample names so feedback goes back to the right version.",
   },
   "ai-video-production": {
     input: "Send the product images, renders or footage you have permission to use, along with the key message and intended audience. For a social ad, tell us the placement, length and action you want viewers to take. For a walkthrough, mark the route and spaces that matter.",
-    check: "We agree a shot list and test a short sequence before editing the full film. For AI-assisted advertising, we compare shape, labels, colours and motion with the approved references. You can review the pacing, captions and crops on a phone before we export the agreed versions.",
+    check: "We test one shot against your product photos before editing the full ad. For a Gulf launch, send approved Arabic and English captions so we can check reading order and timing in each cut. For a European campaign, we test the longest translated headline on a phone and keep the product and price in view.",
     limit: "The starting price covers a short reel with an agreed number of shots. We quote extra scenes, alternate openings, voiceover, music rights and additional language versions separately. Tell us if you need a vertical ad, a square feed cut and a widescreen presentation from the same material.",
     answer: "Yes, if you have the rights to use it. We check resolution and decide which details must remain exact. A still can support a gentle camera move. A larger change of viewpoint may need the original model or another render to keep the product accurate.",
   },
