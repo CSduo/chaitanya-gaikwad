@@ -31,9 +31,15 @@ test("One canonical gallery retains individual project bookmarks and every scree
   assert(website[0].images?.includes("https://xiyato.uk/media/web/anvikshiki-home.webp"));
   assert(website[0].images?.includes("https://xiyato.uk/media/web/anvikshiki-archive.webp"));
   for (const item of WORKBOOKS) {
-    const rule = redirects.find(r => r.source === "/work/research/" + item.slug);
+    const matching = redirects.filter(r => r.source === "/work/research/" + item.slug);
+    const rule = matching.find(r => !r.has);
     assert.equal(rule?.destination, "/work#sample-" + item.slug);
     assert.equal(rule?.permanent, true);
+    for (const alias of matching.filter(r => r.has)) {
+      assert.equal(alias.destination, "https://xiyato.uk/work#sample-" + item.slug);
+      assert.equal(alias.permanent, true);
+      assert.ok(alias.has?.some(h => h.type === "host" && new RegExp("^" + h.value + "$").test("www.xiyato.uk")));
+    }
   }
   assert(!entries.some(item => /creators|#/.test(item.url)));
   assert(!readdirSync("public/media").includes("creators"));
