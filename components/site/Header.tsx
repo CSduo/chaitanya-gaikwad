@@ -32,7 +32,7 @@ function NavDropdown({
 }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   // Close on route change by adjusting state during render rather than in an
   // effect, which avoids a cascading re-render.
@@ -136,7 +136,7 @@ function NavDropdown({
 }
 
 export function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   function isActive(href: string) {
     if (href === "/") return pathname === "/";

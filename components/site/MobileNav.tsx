@@ -13,7 +13,7 @@ export function MobileNav() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   // Close on route change. Adjusting state during render (rather than in an
   // effect) avoids a cascading re-render — the pattern React recommends for

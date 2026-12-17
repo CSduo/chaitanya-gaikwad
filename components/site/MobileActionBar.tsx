@@ -6,7 +6,7 @@ import { WHATSAPP, getServiceWhatsAppHref } from "@/lib/site";
 
 export function MobileActionBar() {
   const [territory, setTerritory] = useState<"uk" | "india">("uk");
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   if(pathname==="/careers"||pathname==="/contact"||pathname==="/work/websites")return null;
   // Extract service slug if currently viewing a service page

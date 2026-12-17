@@ -13,7 +13,7 @@ import { trackEvent, type AnalyticsEventName, type AnalyticsParams } from "@/lib
  * See lib/analytics.ts and the privacy policy.
  */
 export function TrackingScripts() {
-  const path=usePathname();
+  const path=usePathname() ?? "";
   useEffect(()=>{
     const [,area,id]=path.split("/");
     if(id && (area==="services"||area==="work"))trackEvent(area==="services"?"service_view":"case_view",{locale:"en-GB",page_path:path,[area==="services"?"service_id":"case_id"]:path.split("/").pop()},{page:path});

@@ -40,9 +40,9 @@ type Outcome = {
 };
 function Form() {
   const q = useSearchParams();
-  const param = q.get("service") || "";
+  const param = q?.get("service") || "";
   const slug = aliases[param] || param;
-  const example = q.get("project") || "";
+  const example = q?.get("project") || "";
   const [data, update] = useState(() => ({
     name: "",
     email: "",
@@ -56,7 +56,7 @@ function Form() {
     brief: "",
     website: "",
     service: services.some((o) => o.value === slug) ? slug : "",
-    projectType: options(slug).find((o) => o.value === q.get("type"))?.value || "",
+    projectType: options(slug).find((o) => o.value === q?.get("type"))?.value || "",
     project: /^[a-z0-9-]{1,82}$/.test(example) ? example : "",
   }));
   const [consent, agree] = useState(false);

@@ -1,4 +1,5 @@
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
+import Link from "next/link";
 import Head from "next/head";
 import Image from "next/image";
 import { useState } from "react";
@@ -119,7 +120,7 @@ export default function TranslatedService(props: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:props.json}} />
       <a href="#main" className={styles.skip}>{ui.skip}</a>
       <header className={styles.header}>
-        <a href="/" aria-label={"XIYÀTO · "+ui.home} className={styles.logo} dir="ltr">XIYÀTO</a>
+        <Link prefetch={false} href="/" aria-label={"XIYÀTO · "+ui.home} className={styles.logo} dir="ltr">XIYÀTO</Link>
         <LanguageLinks current={lang} label={ui.language} links={links} />
       </header>
       <main id="main">
@@ -183,8 +184,8 @@ export default function TranslatedService(props: Props) {
           <a key={href} href={href}>{label}</a>)}</nav>
         <p>{ui.studio}</p>
         <nav>
-          <a href="/legal/privacy" hrefLang="en-GB">{ui.privacyLink}</a>
-          <a href="/legal/terms" hrefLang="en-GB">{ui.terms}</a>
+          <Link prefetch={false} href="/legal/privacy" hrefLang="en-GB">{ui.privacyLink}</Link>
+          <Link prefetch={false} href="/legal/terms" hrefLang="en-GB">{ui.terms}</Link>
         </nav>
       </footer>
     </div>
