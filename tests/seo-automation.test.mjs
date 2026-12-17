@@ -4,17 +4,6 @@ import { generateKeyPairSync } from "node:crypto";
 import { inspectPage, sitemapUrls } from "../scripts/seo-audit.ts";
 import { submitGoogleSitemap } from "../scripts/submit-google-sitemap.ts";
 import { searchSummaries } from "../lib/search-summaries.ts";
-import sitemap from "../app/sitemap.ts";
-
-test("custom search summaries are distinct and belong to public canonical pages", () => {
-  const paths = new Set(sitemap().map(({ url }) => new URL(url).pathname));
-  const copy = Object.values(searchSummaries);
-  assert.equal(new Set(copy).size, copy.length);
-  for (const [path, summary] of Object.entries(searchSummaries)) {
-    assert.ok(paths.has(path), path);
-    assert.ok(summary === summary.trim() && summary.length >= 120 && summary.length <= 155, path);
-  }
-});
 
 // The fixture title carries the site's single separator and brand suffix, which the audit now requires.
 const html = '<html lang="en-GB"><head><title>Interior renders | XIYÀTO</title><meta name="description" content="Interior and furniture rendering services."><meta name="viewport" content="width=device-width"><meta name="robots" content="index,follow"><link rel="canonical" href="https://xiyato.uk/"></head><body><h1>Interior renders</h1><script type="application/ld+json">{"@type":"Organization"}</script></body></html>';
@@ -152,4 +141,14 @@ test("no page copy claims Anvikshiki (or anything else) is peer-reviewed", () =>
   };
   for (const dir of ["app", "components", "lib"]) walk(new URL(`../${dir}`, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
   assert.deepEqual(offenders, []);
+});
+
+test("custom search summaries are distinct and belong to public canonical pages", () => {
+  const paths = new Set(sitemap().map(({ url }) => new URL(url).pathname));
+  const copy = Object.values(searchSummaries);
+  assert.equal(new Set(copy).size, copy.length);
+  for (const [path, summary] of Object.entries(searchSummaries)) {
+    assert.ok(paths.has(path), path);
+    assert.ok(summary === summary.trim() && summary.length >= 120 && summary.length <= 155, path);
+  }
 });
