@@ -278,6 +278,7 @@ export function VideoGallery({
             >
               <button
                 type="button"
+                aria-haspopup="dialog"
                 onClick={() => setIndex(i)}
                 className="group block w-full text-left"
               >
@@ -288,7 +289,7 @@ export function VideoGallery({
                 >
                   <Image
                     src={v.poster}
-                    alt=""
+                    alt="Play film"
                     fill
                     loading="lazy"
                     sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 92vw"

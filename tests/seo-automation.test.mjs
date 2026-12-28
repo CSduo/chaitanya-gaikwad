@@ -10,6 +10,11 @@ const html = '<html lang="en-GB"><head><title>Interior renders | XIYÀTO</title>
 
 test("audit catches crawl-blocking directives, incorrect canonicals and malformed structured data", () => {
   assert.deepEqual(inspectPage(html, "https://xiyato.uk/").errors, []);
+  const imageErrors = tag => inspectPage(html + tag, "https://xiyato.uk/").errors;
+  assert.match(imageErrors('<img src="/photo.webp">').join(), /alt attribute/);
+  assert.deepEqual(imageErrors('<img src="/brand/mark.png" alt="">'), []);
+  assert.match(imageErrors('<img alt="" src="/_next/image?url=%2Fmedia%2Fposters%2Fchair.webp">').join(), /action label/);
+  assert.deepEqual(imageErrors('<img alt="Play film" src="/media/posters/room.webp">'), []);
   assert.match(inspectPage(html + '<a href="/work/creators/retired">Old</a>', "https://xiyato.uk/").errors.join(), /Retired external project/);
   assert.match(inspectPage(html, "https://xiyato.uk/contact").errors.join(), /canonical/);
   assert.match(inspectPage(html, "https://xiyato.uk/", "googlebot: noindex").errors.join(), /noindex/);

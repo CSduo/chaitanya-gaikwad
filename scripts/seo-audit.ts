@@ -120,6 +120,14 @@ export function inspectPage(html: string, canonical: string, robotsHeader = "") 
   if ([...html.matchAll(/<h1(?:\s|>)/gi)].length !== 1) errors.push("Expected one primary heading");
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) errors.push("Missing document language");
   if (!meta("viewport")) errors.push("Missing mobile viewport");
+  // Decorative images may have an empty alternative. Film poster buttons
+  // must also convey the play action, which is otherwise just an icon.
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
+    const { alt, src } = attributes(tag);
+    if (alt === undefined) errors.push("Image lacks an alt attribute");
+    else if (canonical === SITE.url + "/" && /\/media\/posters\//i.test(src?.replace(/%2f/gi, "/") ?? "") && !alt.trim())
+      errors.push("Homepage film poster lacks an action label");
+  }
   for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try { JSON.parse(match[1]); } catch { errors.push("Malformed JSON-LD structured data"); }
   }
