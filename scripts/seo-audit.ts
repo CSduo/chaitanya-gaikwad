@@ -69,6 +69,13 @@ export function discoveryErrors(html: string, canonical: string): string[] {
     if (!service || page?.inLanguage !== language || main !== canonical + "#service" || main !== service["@id"])
       errors.push("Service and page entities disagree");
     if (service?.offers?.length && !html.includes('id="pricing"')) errors.push("Missing pricing target");
+    const channel = locale ? canonical + "#contact" : SITE.url + "/contact?service=" + path.split("/").at(-1);
+    if (service?.availableChannel?.serviceUrl !== channel || (locale && !html.includes('id="contact"')))
+      errors.push("Service lacks the correct project enquiry channel");
+    if (path === "/services/website-design-development" &&
+        (!service?.areaServed?.some((c: { identifier?: string }) => c.identifier === "IN") ||
+         !service?.audience?.audienceType?.includes("India") || !html.includes('id="website-brief"')))
+      errors.push("Website offer lacks its India audience or quote selector");
     if (locale && page?.translationOfWork?.["@id"] !== expected["en-GB"] + "#webpage")
       errors.push("Wrong source page for translation");
   }

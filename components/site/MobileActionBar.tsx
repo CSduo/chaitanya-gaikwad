@@ -2,32 +2,19 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { WHATSAPP, getServiceWhatsAppHref } from "@/lib/site";
+import { WHATSAPP } from "@/lib/site";
+import { useProjectWhatsApp } from "./ProjectContact";
 
 export function MobileActionBar() {
   const [territory, setTerritory] = useState<"uk" | "india">("uk");
   const pathname = usePathname() ?? "";
+  const currentWhatsAppHref = useProjectWhatsApp(pathname, territory);
 
   if(pathname==="/careers"||pathname==="/contact"||pathname==="/work/websites")return null;
-  // Extract service slug if currently viewing a service page
-  let serviceSlug: string | undefined;
-  if (pathname.startsWith("/services/")) {
-    const parts = pathname.replace("/services/", "").split("/");
-    if (parts[0] === "cad" && parts[1]) {
-      serviceSlug = "cad-technical-production";
-    } else if (parts[0] === "growth" && parts[1]) {
-      serviceSlug = "growth-marketing-b2b";
-    } else if (parts[0] === "visualisation" && parts[1]) {
-      serviceSlug = "visualisation-image-production";
-    } else {
-      serviceSlug = parts[0];
-    }
-  }
 
   const isUk = territory === "uk";
   const currentTel = isUk ? WHATSAPP.uk.tel : WHATSAPP.india.tel;
   const currentDisplayNumber = isUk ? WHATSAPP.uk.number : WHATSAPP.india.number;
-  const currentWhatsAppHref = getServiceWhatsAppHref(serviceSlug, territory);
 
   return (
     <aside

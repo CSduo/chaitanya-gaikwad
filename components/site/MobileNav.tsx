@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PRIMARY_NAV, PRIMARY_CTA, SITE, DIRECT_CHANNELS, publishedChannels, WHATSAPP } from "@/lib/site";
+import { useProjectWhatsApp } from "./ProjectContact";
+import { PRIMARY_NAV, SITE, DIRECT_CHANNELS, publishedChannels, WHATSAPP } from "@/lib/site";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])';
@@ -14,6 +15,8 @@ export function MobileNav() {
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname() ?? "";
+  const projectHref = useProjectWhatsApp(pathname);
+  const indiaHref = useProjectWhatsApp(pathname, "india");
 
   // Close on route change. Adjusting state during render (rather than in an
   // effect) avoids a cascading re-render — the pattern React recommends for
@@ -79,7 +82,7 @@ export function MobileNav() {
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
-  const emailChannels = publishedChannels();
+  const emailChannels = publishedChannels().filter(c => c.id !== "careers");
 
   return (
     <div className="lg:hidden">
@@ -93,7 +96,7 @@ export function MobileNav() {
         {/* Compact CTA — hidden on the narrowest screens to avoid crowding.
             The panel always carries the primary CTA. */}
         <a
-          href={PRIMARY_CTA.href}
+          href={projectHref}
           target="_blank"
           rel="noopener noreferrer"
           className="hidden min-h-[44px] items-center rounded-xs bg-ink px-4 text-xs font-medium tracking-tight text-paper transition-colors hover:bg-accent min-[400px]:inline-flex"
@@ -222,7 +225,7 @@ export function MobileNav() {
                   <span>Call UK</span>
                 </a>
                 <a
-                  href={PRIMARY_CTA.href}
+                  href={projectHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex min-h-[50px] w-full items-center justify-center gap-1.5 rounded-xs bg-ink px-3 text-xs font-semibold tracking-tight text-paper transition-colors hover:bg-accent"
@@ -257,7 +260,7 @@ export function MobileNav() {
                   {DIRECT_CHANNELS.map((c) => (
                     <a
                       key={c.id}
-                      href={c.href}
+                      href={c.id === "whatsapp-in" ? indiaHref : projectHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex min-h-[44px] items-center text-sm text-ink-soft hover:text-accent"

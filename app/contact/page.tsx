@@ -18,7 +18,7 @@ export default function Contact() {
         <div>
           <h1>Start a project.</h1>
           <p className="intro">
-            Tell us what you need and when. We’ll reply with any questions, a proposed scope and a quote.
+            Request a quote for your business. Tell us what you need, where you’re based and when you need it.
           </p>
           <div className="hidden lg:block mt-8">
             <Direct />
@@ -32,9 +32,9 @@ export default function Contact() {
         </div>
       </div>
       <div className="mt-10 border-t border-rule pt-4 text-sm">
-        Independent specialist?{" "}
+        This form is for client projects. For portfolios, use the{" "}
         <Link href="/careers" className="underline">
-          Share a portfolio for future collaborations
+          separate talent form
         </Link>
       </div>
     </Container>

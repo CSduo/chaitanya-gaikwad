@@ -15,7 +15,8 @@ import {
 import { WHATSAPP } from "@/lib/site";
 import { offerDetails, type OfferSlug } from "@/lib/offers";
 import { getServicePricing } from "@/lib/pricing";
-import { trackEvent } from "@/lib/analytics";
+import { projectSource, trackEvent } from "@/lib/analytics";
+import { webGoals, type WebGoal } from "@/lib/website-brief";
 
 const extra = ["UI design", "Migration", "Maintenance"];
 const web = "website-design-development";
@@ -71,6 +72,8 @@ function Form() {
   const offer = offerDetails[data.service as OfferSlug];
   const restricted = offer && "study" in offer;
   const types = options(data.service);
+  const webGoal = data.service === web && Object.hasOwn(webGoals, data.project)
+    ? webGoals[data.project as WebGoal] : undefined;
   useEffect(() => {
     if (failure || result) feedback.current?.focus();
   }, [failure, result]);
@@ -160,12 +163,13 @@ function Form() {
       const stored = reply.stored === true,
         sent = reply.delivered === true;
       if (!reply.duplicate && (stored || sent)) {
+        const source = projectSource();
         trackEvent(
           "project_form_success",
-          { ...info, outcome: sent ? "provider" : "stored" },
-          { service: data.service },
+          { ...info, source, outcome: sent ? "provider" : "stored" },
+          { service: data.service, source },
         );
-        trackEvent("inbound_enquiry", info, { service: data.service });
+        trackEvent("inbound_enquiry", { ...info, source }, { service: data.service, source });
       } else if (!reply.duplicate) trackEvent("project_form_error", { ...info, reason: "handoff" });
       const body = formatEnquiry(payload);
       const subject = encodeURIComponent("Project enquiry — " + (offer?.title || "Multiple services"));
@@ -178,14 +182,14 @@ function Form() {
         mail: "mailto:hello@xiyato.uk?subject=" + subject + "&body=" + message,
         gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=hello@xiyato.uk&su=" + subject + "&body=" + message,
         wa:
-          WHATSAPP.uk.plain +
+          (/^(india|in|भारत)$/i.test(data.country.trim()) ? WHATSAPP.india : WHATSAPP.uk).plain +
           "?text=" +
           encodeURIComponent(
             "Hello XIYÀTO, please quote for " +
               (offer?.title || "a project") +
               ". " +
-              data.projectType +
-              " " +
+              (types.find(t => t.value === data.projectType)?.label ?? "") +
+              (webGoal ? "\n" + webGoal.request : "") + "\n" +
               data.brief.slice(0, 1100),
           ),
       });
@@ -278,7 +282,7 @@ function Form() {
       )}
       {data.project && (
         <p className="text-sm">
-          Reference · {data.project.replaceAll("-", " ")}{" "}
+          {webGoal ? "Website goal · " + webGoal.label : "Reference · " + data.project.replaceAll("-", " ")}{" "}
           <button type="button" className="underline" onClick={() => field("project").onChange("")}>
             Remove
           </button>

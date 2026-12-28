@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   Container,
   Section,
@@ -17,15 +18,15 @@ export const metadata: Metadata = pageMetadata({
   // Carries the plain spelling with "India": Google corrected "xiyato india"
   // to "xiaomi india" while no page paired the two. No address is published
   // until the owner verifies one.
-  title: "Xiyato in India and the UK: Studio Locations",
+  title: "Xiyato in India and the UK",
   description:
-    "Xiyato (XIYÀTO) runs production in India with a UK-facing client presence, delivering 3D visualisation, film and CAD work to clients worldwide.",
+    "Contact XIYÀTO in India or the UK for business websites, 3D rendering, film and CAD drafting. Send a brief from any country for a remote project quote.",
   path: "/company/locations",
 });
 
 export default function LocationsPage() {
   const locations = publishedLocations();
-  const channels = publishedChannels();
+  const channels = publishedChannels().filter(c => c.id !== "careers");
 
   return (
     <>
@@ -76,6 +77,11 @@ export default function LocationsPage() {
                 </div>
 
                 <p className="mt-5 text-base leading-relaxed text-ink-soft">{loc.summary}</p>
+                {loc.country === "IN" && (
+                  <Link href="/services/website-design-development" className="studio-link mt-2">
+                    Business website design in India
+                  </Link>
+                )}
 
                 <dl className="mt-8 border-t border-rule">
                   {/* Address renders only when a verified address exists. */}
@@ -178,7 +184,7 @@ export default function LocationsPage() {
           />
 
           {channels.length > 0 ? (
-            <dl className="mt-12 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="mt-12 grid gap-px border border-rule bg-rule sm:grid-cols-2">
               {channels.map((c) => (
                 <div key={c.id} className="bg-paper p-6">
                   <dt className="label">{c.label}</dt>

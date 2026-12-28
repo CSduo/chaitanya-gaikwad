@@ -34,6 +34,7 @@ test("trackEvent forwards conversions to gtag only when gtag exists", async () =
 
 test("reported URLs keep utm_* parameters only", async () => {
   const { redactUrl } = await import("../lib/analytics.ts");
+  assert.equal(redactUrl("https://xiyato.uk/?utm_source=trade&utm_source=buyer%40example.org&utm_medium=web"), "https://xiyato.uk/?utm_medium=web");
   assert.equal(
     redactUrl("https://xiyato.uk/contact?service=cad&email=a%40b.c&utm_source=linkedin#form"),
     "https://xiyato.uk/contact?utm_source=linkedin",

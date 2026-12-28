@@ -2,9 +2,9 @@
 export const offerDetails = {
   "website-design-development": {
     title: "Website design & development",
-    heading: "Websites for studios and growing brands.",
+    heading: "Web design for your business.",
     summary:
-      "Show your work clearly on every screen. We design and engineer responsive websites, editorial platforms and ecommerce storefronts for clients across Europe and the Middle East.",
+      "We build mobile websites for businesses across India and worldwide, from local services to export catalogues.",
     scope: [
       "A page plan and interface designs",
       "Responsive development and form testing",
@@ -20,7 +20,7 @@ export const offerDetails = {
     answer:
       "Yes. We inventory URLs, match pages, test redirects on a preview and agree a rollback point before the switch.",
     action: "Get a website quote",
-    prompt: "Which pages, domain, CMS or store features do you need?",
+    prompt: "What does your business do, where do you serve customers and what should they do on your site? Include your current link if you have one.",
   },
   "3d-modeling-for-games": {
     title: "3D Modeling for Games",
@@ -109,7 +109,7 @@ export const offerDetails = {
   },
   "visualisation-image-production": {
     title: "3D rendering & visualisation",
-    heading: "See the space before it’s built.",
+    heading: "3D rendering for interiors and products.",
     summary:
       "Interior, exterior and product renders for design reviews, furniture catalogues and property launches. Choose the view, materials and light.",
     scope: [
@@ -129,7 +129,7 @@ export const offerDetails = {
   },
   "ai-video-production": {
     title: "AI film & video production",
-    heading: "Product films and spatial walkthroughs.",
+    heading: "AI video production for products and interiors.",
     summary:
       "Turn stills and product references into short films for launches, social feeds and presentations. Review the storyboard before production.",
     scope: [

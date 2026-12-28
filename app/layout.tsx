@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/ui/primitives";
 import { siteGraphSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { TrackingScripts } from "@/components/analytics/TrackingScripts";
+import { ProjectContact } from "@/components/site/ProjectContact";
 import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import "./globals.css";
 import "./studio.css";
@@ -139,14 +140,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
 
-        <Header />
-
-        <main id="main" className="flex-1 pb-16 lg:pb-0">
-          {children}
-        </main>
-
-        <Footer />
-        <MobileActionBar />
+        <ProjectContact>
+          <Header />
+          <main id="main" className="flex-1 pb-16 lg:pb-0">
+            {children}
+          </main>
+          <Footer />
+          <MobileActionBar />
+        </ProjectContact>
         <SiteAnalytics />
       </body>
     </html>

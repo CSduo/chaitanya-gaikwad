@@ -60,9 +60,9 @@ export const SERVICE_SEO: Record<string, RouteSeo> = {
     secondaryKeywords: ["AI video editing services", "brand film production", "showroom walkthrough video", "AI commercial video production", "social media video production", "short form video production", "AI campaign video production", "product launch video"],
   },
   "website-design-development": {
-    metaTitle: "Web Design & Development for Studios and Brands | XIYÀTO",
-    metaDescription: "Websites for studios and exporters across India, the Middle East and Europe. See mobile examples. Redesigns from USD 250 and new sites from USD 500.",
-    searchIntent: "Who can design and build a bespoke, responsive Next.js portfolio or business website for our architecture studio, interior practice, or B2B brand?",
+    metaTitle: "Website Design & Development in India | XIYÀTO",
+    metaDescription: "Get a business website with WhatsApp enquiries, a product catalogue or a portfolio. Redesigns from USD 250, new sites from USD 500. Ask for a quote.",
+    searchIntent: "Who can build or redesign a mobile-friendly business website in India and connect my catalogue or services to WhatsApp enquiries?",
     primaryKeywords: ["website design and development services", "B2B website design", "custom website development", "website design for architects", "portfolio website design", "responsive website development"],
     secondaryKeywords: ["architecture firm website design", "interior design website development", "technical SEO website development", "Next.js website development", "high converting website development", "website development company", "design studio website", "performance optimized website"],
   },

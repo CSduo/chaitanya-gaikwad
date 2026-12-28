@@ -4,6 +4,9 @@ import Head from "next/head";
 import { searchSummaries } from "@/lib/search-summaries";
 import Image from "next/image";
 import { useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
+import { TrackingScripts } from "@/components/analytics/TrackingScripts";
+import { redactUrl } from "@/lib/analytics";
 import { LanguageLinks } from "@/components/languages/LanguageLinks";
 import { copy, editions, languageLinks, languageMenu, localizedPath, translatedSlugs,
   type Locale, type TranslatedSlug } from "@/lib/localization";
@@ -12,6 +15,12 @@ import { ORGANIZATION_ID, serviceSchema } from "@/lib/seo";
 import { getServicePricing } from "@/lib/pricing";
 import { VIDEOS, filmPath } from "@/lib/portfolio";
 import styles from "@/components/languages/Service.module.css";
+
+const websiteNames = {
+  ar: { "web-redesign": "تحديث موقع", "web-build": "إنشاء موقع جديد" },
+  de: { "web-redesign": "Redesign", "web-build": "Neue Website" },
+  fr: { "web-redesign": "Refonte de site", "web-build": "Création de site" },
+};
 
 const media = {
   "website-design-development": [
@@ -64,8 +73,11 @@ function buildProps(lang: Locale, slug: TranslatedSlug) {
         translationOfWork:{"@type":"WebPage","@id":SITE.url+original+"#webpage",url:SITE.url+original,inLanguage:"en-GB"} },
       { "@type":"Service", "@id":url+"#service", name:s.title, serviceType:s.label,
         description:s.description, url, image, provider:{"@id":ORGANIZATION_ID}, areaServed:scope.areaServed,
+        availableChannel:{"@type":"ServiceChannel",serviceUrl:url+"#contact"},
         ...(prices.length ? {offers:prices.map((price)=>({
-          "@type":"Offer",url:url+"#pricing",description:s.price,
+          "@type":"Offer",url:url+"#pricing",
+          ...(price.id === "web-build" || price.id === "web-redesign"
+            ? { name: websiteNames[lang][price.id] } : { name:s.label, description:s.price }),
           priceSpecification:{"@type":"PriceSpecification", minPrice:price.amount, priceCurrency:price.currency},
         }))} : {}) },
     ],
@@ -99,6 +111,8 @@ export default function TranslatedService(props: Props) {
   const active = gallery[selection];
   return (
     <div className={styles.page}>
+      <Analytics beforeSend={event => ({ ...event, url: redactUrl(event.url) })} />
+      <TrackingScripts />
       <Head>
         <title>{title}</title>
         <meta name="description" content={props.summary} />

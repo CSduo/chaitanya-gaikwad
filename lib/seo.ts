@@ -2,7 +2,7 @@ import { languageLinks } from "./localization";
 import { searchSummaries } from "./search-summaries";
 import { getServicePricing } from "./pricing";
 import type { Metadata } from "next";
-import { SITE } from "./site";
+import { SITE, WHATSAPP } from "./site";
 import { ALL_SERVICES } from "./services";
 import { founder } from "./company";
 
@@ -177,16 +177,16 @@ function organizationNode() {
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: "+44 7882 746212",
+        telephone: WHATSAPP.uk.number,
         email: "hello@xiyato.uk",
         // Both published numbers are WhatsApp lines for new project enquiries.
         contactType: "sales",
-        areaServed: ["GB", "US", "AE", "SA", "QA"],
+        areaServed: SERVED_COUNTRIES.filter(c => c.code !== "IN").map(c => c.code),
         availableLanguage: ["English"],
       },
       {
         "@type": "ContactPoint",
-        telephone: "+91 70283 11226",
+        telephone: WHATSAPP.india.number,
         email: "hello@xiyato.uk",
         contactType: "sales",
         areaServed: ["IN", "AE", "SA"],
@@ -220,7 +220,7 @@ function organizationNode() {
       "Outsourced CAD drafting and shop drawings",
       "AI video production and editing",
       "Brand film and commercial video production",
-      "Website design and development for European and Middle Eastern clients",
+      "Business website design and development for clients in India and worldwide",
       "Responsive Next.js and React engineering",
       "Ecommerce store UI/UX and storefront systems",
       "Technical SEO architecture and Schema.org structured data",
@@ -288,6 +288,16 @@ export function personSchema(input: {
   };
 }
 
+const buyerAudiences = new Map([
+  ["website-design-development", "Small businesses, studios, manufacturers, exporters and publishers in India and worldwide"],
+  ["3d-modeling-for-games", "Game studios, independent developers and art teams"],
+  ["b2b-lead-generation", "Exporters, manufacturers and B2B sales teams"],
+  ["ecommerce-development", "Retailers, online shops and ecommerce teams"],
+  ["graphic-design", "Brands, agencies, publishers and marketing teams"],
+  ["ai-video-production", "Brands, agencies, retailers and marketing teams"],
+  ["visualisation-image-production", "Architectural practices, interior studios, developers and furniture brands"],
+]);
+
 export function serviceSchema(input: {
   name: string;
   description: string;
@@ -323,16 +333,18 @@ export function serviceSchema(input: {
     description: input.description,
     url: absoluteUrl(input.path),
     provider: organizationRef(),
+    ...(service ? {
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: absoluteUrl("/contact?service=" + service.slug),
+      },
+    } : {}),
     audience: {
       "@type": "Audience",
-      audienceType:
-        service?.division === "data"
+      audienceType: buyerAudiences.get(service?.slug ?? "") ??
+        (service?.division === "data"
           ? "Operations, finance, reporting and software teams"
-          : service?.slug === "website-design-development"
-            ? "International studios, publishers and B2B companies across Europe and the Middle East"
-            : service?.slug === "3d-modeling-for-games"
-              ? "Game studios, independent developers and art teams"
-              : "Architectural practices, interior studios, developers, luxury brands",
+          : "Architectural practices, interior studios, developers, luxury brands"),
     },
     areaServed: countries(input.areaServed),
   };

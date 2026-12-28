@@ -27,7 +27,7 @@ export const SITE = {
 /* Primary conversion channel                                          */
 /* ------------------------------------------------------------------ */
 
-const PROJECT_MESSAGE = "Hello XIYÀTO, I would like to discuss a project.";
+const PROJECT_MESSAGE = "Hello XIYÀTO, I’d like a quote for a project. What details do you need to get started?";
 
 export const SERVICE_WHATSAPP_MESSAGES: Record<string, string> = {
   "cad-technical-production":
@@ -41,7 +41,7 @@ export const SERVICE_WHATSAPP_MESSAGES: Record<string, string> = {
   "ai-video-production":
     "Hello XIYÀTO, I would like to discuss an AI video production campaign.",
   "website-design-development":
-    "Hello XIYÀTO, I would like to discuss a custom website design and development project.",
+    "Hello XIYÀTO, I need a business website. Could you help me compare a redesign with a new build and quote for the work?",
   "automation-workflow-systems":
     "Hello XIYÀTO, I would like to discuss a custom automation or workflow integration.",
 
@@ -76,11 +76,12 @@ export function getServiceWhatsAppHref(
   serviceSlug?: string,
   territory: "uk" | "india" = "uk",
 ): string {
-  const baseNumber =
-    territory === "uk" ? "447882746212" : "917028311226";
-  const message =
-    (serviceSlug && SERVICE_WHATSAPP_MESSAGES[serviceSlug]) || (serviceSlug && Object.hasOwn(offerDetails,serviceSlug) ? "Hello XIYÀTO, please quote for "+offerDetails[serviceSlug as keyof typeof offerDetails].title+". My project is in [country]." : PROJECT_MESSAGE);
-  return `https://wa.me/${baseNumber}?text=${encodeURIComponent(message)}`;
+  const message = serviceSlug && Object.hasOwn(SERVICE_WHATSAPP_MESSAGES, serviceSlug)
+    ? SERVICE_WHATSAPP_MESSAGES[serviceSlug]
+    : serviceSlug && Object.hasOwn(offerDetails, serviceSlug)
+      ? "Hello XIYÀTO, please quote for " + offerDetails[serviceSlug as keyof typeof offerDetails].title + ". What should I send for an estimate?"
+      : PROJECT_MESSAGE;
+  return WHATSAPP[territory].plain + "?text=" + encodeURIComponent(message);
 }
 
 

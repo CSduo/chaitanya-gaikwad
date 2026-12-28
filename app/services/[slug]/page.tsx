@@ -27,6 +27,7 @@ import { conceptImage, webPath } from "@/lib/web-work";
 import { serviceAnswers } from "./details";
 import { CAD_HIRE_PATH } from "@/lib/hire";
 import { findStudy } from "@/lib/studies";
+import { WebsiteQuote, WebsiteActions } from "@/components/services/WebsiteQuote";
 export function generateStaticParams() {
   return ALL_SERVICES.map(({ slug }) => ({ slug }));
 }
@@ -104,10 +105,10 @@ export default async function ServicePage({ params }: Props) {
       ) : (
       <header className={render ? "flex flex-wrap items-end justify-between gap-x-12 gap-y-4" : "studio-split"}>
         <div>
-          <p className="label">{data ? "Data & Technology" : "Creative & Engineering"}</p>
+          {!web && <p className="label">{data ? "Data & Technology" : "Creative & Engineering"}</p>}
           <h1>{d.heading}</h1>
           <p className="intro">{d.summary}</p>
-          <Quote slug={slug} />
+          {web ? <WebsiteQuote /> : <Quote slug={slug} />}
           {web && (
             <div className="mt-2 flex flex-wrap gap-x-5">
               <a className="studio-link" href="#builds">Selected work</a>
@@ -294,14 +295,16 @@ export default async function ServicePage({ params }: Props) {
                   </small>
                 </p>
                 <p className="mb-5 text-sm text-ink-muted">{p.note}</p>
-                <div className="mt-auto flex flex-wrap gap-x-6">
+                {p.id === "web-build" || p.id === "web-redesign" ? (
+                  <div className="mt-auto"><WebsiteActions tier={p.id} /></div>
+                ) : <div className="mt-auto flex flex-wrap gap-x-6">
                   <Link className="studio-link" href={"/contact?service=" + slug + "&type=" + p.id}>
                     {p.cta}
                   </Link>
                   <a data-service={slug} className="studio-button wa-prime" href={p.href} target="_blank" rel="noreferrer">
                     WhatsApp
                   </a>
-                </div>
+                </div>}
               </article>
             ))}
           </div>
@@ -323,6 +326,10 @@ export default async function ServicePage({ params }: Props) {
             ["How we check the work", answers.check],
             [prices.length ? "Scope and costs" : "How we quote", answers.limit],
             [d.question, answers.answer],
+            ...(web ? [
+              ["Can I start with just WhatsApp and a few photos?", "Yes. A repair business, for example, can start with the areas it covers, common repairs and a few job photos. Each service can open a WhatsApp message with the repair already named. You can send your first brief in English, Hindi or Marathi on our India line."],
+              ["Do I need an online shop to sell products?", "If you quote by quantity, size or delivery location, a catalogue with an enquiry button may be enough. If customers need to pay online, send the number of products, delivery regions and payment requirements for a separate store quote."],
+            ] : []),
           ].map(([q, a]) => (
             <details key={q}>
               <summary>{q}</summary>
@@ -382,7 +389,7 @@ export default async function ServicePage({ params }: Props) {
       <section className="studio-section">
         <h2>Tell us what you need.</h2>
         <p className="intro">{d.prompt}</p>
-        <Quote slug={slug} />
+        {web ? <WebsiteActions /> : <Quote slug={slug} />}
       </section>
     </Container>
   );

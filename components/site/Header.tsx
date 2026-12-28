@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRIMARY_NAV, PRIMARY_CTA, SITE, WHATSAPP } from "@/lib/site";
 import { MobileNav } from "./MobileNav";
+import { useProjectWhatsApp } from "./ProjectContact";
 
 function Wordmark() {
   return (
@@ -137,6 +138,7 @@ function NavDropdown({
 
 export function Header() {
   const pathname = usePathname() ?? "";
+  const projectHref = useProjectWhatsApp(pathname);
 
   function isActive(href: string) {
     if (href === "/") return pathname === "/";
@@ -203,7 +205,7 @@ export function Header() {
 
           {/* Opens WhatsApp with a prefilled note */}
           <a
-            href={PRIMARY_CTA.href}
+            href={projectHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-xs bg-ink px-5 text-sm font-medium tracking-tight text-paper transition-colors hover:bg-accent"

@@ -15,7 +15,13 @@ export function GET() {
   const lines = [
     "# " + SITE.name + " (Xiyato)",
     "",
-    "Founder-led remote production studio serving clients across Europe, the Middle East, UK, and international markets, with production in India. Project scope, revisions, usage and delivery are agreed in writing.",
+    "XIYÀTO provides remote services to businesses across India, the Middle East, Europe and worldwide. Production is based in India. Project scope, revisions, usage and delivery are agreed in writing.",
+    "",
+    "## Website projects",
+    link("Business website design and development", "/services/website-design-development") + " Choose a new website or a redesign, then select the customer action you need. The India line accepts briefs in English, Hindi or Marathi.",
+    link("Website examples", "/work/websites"),
+    link("Storefronts and product listings", "/services/ecommerce-development") + " Store development and integrations are quoted separately.",
+    "Project enquiries by WhatsApp or phone. India " + WHATSAPP.india.number + " · International " + WHATSAPP.uk.number + " · hello@xiyato.uk",
     "",
     "## Services",
     ...ALL_SERVICES.map((s) => {
@@ -26,6 +32,7 @@ export function GET() {
         link(s.name, "/services/" + s.slug),
         s.summary,
         ...(prices.length ? prices : ["Quoted by scope."]),
+        link("Request a quote", "/contact?service=" + s.slug),
       ].join(" ");
     }),
     "",

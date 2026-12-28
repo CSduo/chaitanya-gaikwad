@@ -12,6 +12,60 @@ import { getServicePricing } from "../lib/pricing";
 import { SITE } from "../lib/site";
 import { languageLinks, direction, type Translation } from "../lib/localization";
 import { flows, flowPath } from "../lib/automations";
+import { webGoals, webService, websiteBrief, type WebGoal } from "../lib/website-brief";
+import { buyerService } from "../lib/buyer-route";
+import { validateEnquiry } from "../lib/enquiry";
+import { referralChannel, pageLocale } from "../lib/analytics";
+
+test("Website goals keep the correct price, phone line and project form selections", () => {
+  for (const goal of Object.keys(webGoals) as WebGoal[]) {
+    for (const type of ["web-build", "web-redesign"] as const) {
+      const quote = websiteBrief(type, goal);
+      const amount = type === "web-build" ? 500 : 250;
+      const params = new URL(quote.contact, SITE.url).searchParams;
+      assert.equal(params.get("service"), webService);
+      assert.equal(params.get("type"), type);
+      assert.equal(params.get("project"), goal);
+      assert.deepEqual(validateEnquiry({name:"Example", email:"test@example.org", kind:"project", brief:webGoals[goal].request,
+        service:webService, projectType:type, project:goal, consent:true}), {});
+      for (const line of ["uk","india"] as const) {
+        const link = new URL(quote.whatsapp(line));
+        assert.equal(link.origin, "https://wa.me");
+        assert.equal(link.pathname, line === "uk" ? "/447882746212" : "/917028311226");
+        const message = link.searchParams.get("text")!;
+        assert(message.includes(webGoals[goal].request));
+        assert(message.includes("USD " + amount));
+      }
+    }
+  }
+});
+
+test("Service, language and referral attribution stay categorical", async () => {
+  const guide = await GET().text();
+  for (const s of ALL_SERVICES) {
+    const path = "/services/" + s.slug;
+    assert.equal(buyerService(path), s.slug);
+    const schema = serviceSchema({name:s.name, path, description:s.summary});
+    assert.equal(schema.availableChannel?.serviceUrl, SITE.url + "/contact?service=" + s.slug);
+    assert(guide.includes(schema.availableChannel.serviceUrl));
+  }
+  assert.equal(buyerService("/careers"), undefined);
+  assert.equal(buyerService("/services/growth/middle-east-market-intelligence"), "b2b-lead-generation");
+  assert.equal(buyerService("/hire-a-cad-drafter"), "cad-technical-production");
+  assert.equal(buyerService("/work/films/the-bar-edit-cinematic"), "ai-video-production");
+  for (const lang of ["ar", "de", "fr"]) {
+    const path = "/" + lang + "/services/" + webService;
+    assert.equal(pageLocale(path), lang);
+    assert.equal(buyerService(path), webService);
+  }
+  for (const host of ["chatgpt.com","www.perplexity.ai","claude.ai","gemini.google.com","copilot.microsoft.com"]) {
+    assert.equal(referralChannel("https://" + host + "/private?q=example", SITE.url), "ai");
+  }
+  assert.equal(referralChannel("", SITE.url, "chatgpt.com"), "ai");
+  assert.equal(referralChannel("https://chatgpt.com.example.org/", SITE.url), "external");
+  assert.equal(referralChannel("https://google.co.in/", SITE.url), "search");
+  assert.equal(referralChannel("", SITE.url), "direct");
+});
 
 test("Every public rate and evidence route matches the offer and sitemap", async () => {
   const text = await GET().text();

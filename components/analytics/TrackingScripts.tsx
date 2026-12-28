@@ -2,7 +2,8 @@
 
 import {usePathname} from "next/navigation";
 import { useEffect } from "react";
-import { trackEvent, type AnalyticsEventName, type AnalyticsParams } from "@/lib/analytics";
+import { trackEvent, pageLocale, referralChannel, type AnalyticsEventName, type AnalyticsParams } from "@/lib/analytics";
+import { buyerService } from "@/lib/buyer-route";
 
 /**
  * Universal Inbound Lead Attribution and Telemetry Component.
@@ -15,8 +16,13 @@ import { trackEvent, type AnalyticsEventName, type AnalyticsParams } from "@/lib
 export function TrackingScripts() {
   const path=usePathname() ?? "";
   useEffect(()=>{
-    const [,area,id]=path.split("/");
-    if(id && (area==="services"||area==="work"))trackEvent(area==="services"?"service_view":"case_view",{locale:"en-GB",page_path:path,[area==="services"?"service_id":"case_id"]:path.split("/").pop()},{page:path});
+    const service = buyerService(path);
+    const locale = pageLocale(path);
+    if (service && !path.startsWith("/work/")) {
+      trackEvent("service_view", {locale, page_path:path, service_id:service}, {page:path});
+    } else if (path.startsWith("/work/")) {
+      trackEvent("case_view", {locale, page_path:path, service_id:service, case_id:path.split("/").pop()}, {page:path});
+    }
   },[path]);
   useEffect(() => {
     // Sanitisation helper for URL parameters and referrers to prevent PII leakage and injection
@@ -33,16 +39,8 @@ export function TrackingScripts() {
       return trimmed;
     };
 
-    const sanitizeReferrer = (ref: string | null): string => {
-      if (!ref) return "direct";
-      try {
-        const parsed = new URL(ref);
-        // Retain only origin and clean pathname, strip all query parameters and hash
-        return parsed.origin===location.origin?"internal":/google|bing/.test(parsed.hostname)?"search":/perplexity|chatgpt/.test(parsed.hostname)?"ai":"external";
-      } catch {
-        return "external";
-      }
-    };
+    const source = new URLSearchParams(window.location.search).get("utm_source") ?? "";
+    const channel = referralChannel(document.referrer, location.origin, source);
 
     // 1. Capture and preserve sanitised inbound UTM parameters and landing page in sessionStorage
     try {
@@ -50,8 +48,8 @@ export function TrackingScripts() {
         if (!sessionStorage.getItem("xiyato_initial_landing")) {
           sessionStorage.setItem("xiyato_initial_landing", window.location.pathname.slice(0, 100));
         }
-        if (!sessionStorage.getItem("xiyato_initial_referrer") && document.referrer) {
-          sessionStorage.setItem("xiyato_initial_referrer", sanitizeReferrer(document.referrer));
+        if (!sessionStorage.getItem("xiyato_initial_referrer") || (channel === "ai" && source)) {
+          sessionStorage.setItem("xiyato_initial_referrer", channel);
         }
 
         const urlParams = new URLSearchParams(window.location.search);
@@ -60,7 +58,7 @@ export function TrackingScripts() {
 
         utmKeys.forEach((key) => {
           const val = sanitizeParam(urlParams.get(key));
-          if (val) capturedUtm[key] = val;
+          if (val && urlParams.getAll(key).length === 1) capturedUtm[key] = val;
         });
 
         if (Object.keys(capturedUtm).length > 0) {
@@ -77,13 +75,13 @@ export function TrackingScripts() {
         const utm = storedUtm ? JSON.parse(storedUtm) : {};
         return {
           landing_page: sessionStorage.getItem("xiyato_initial_landing") || window.location.pathname,
-          referrer: sessionStorage.getItem("xiyato_initial_referrer") || sanitizeReferrer(document.referrer),
+          referrer: sessionStorage.getItem("xiyato_initial_referrer") || channel,
           ...utm,
         };
       } catch {
         return {
           landing_page: window.location.pathname,
-          referrer: sanitizeReferrer(document.referrer),
+          referrer: channel,
         };
       }
     };
@@ -104,7 +102,7 @@ export function TrackingScripts() {
     // 2. Global event delegation for conversion links
     const handleGlobalClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement)?.closest("a, button");
-      if (!target) return;
+      if (!target || location.pathname === "/careers") return;
 
       const href = target.getAttribute("href") || "";
 
@@ -112,9 +110,11 @@ export function TrackingScripts() {
       if (/^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(href)) {
         const isIndia = href.includes("917028311226");
         const country = isIndia ? "india" : "uk";
-        const serviceContext=target.closest("[data-service]")?.getAttribute("data-service")||location.pathname.split("/services/")[1]||"general";
-        if(location.pathname==="/careers")return;
-        dispatchEvent("whatsapp_click",{channel:"whatsapp",service_id:serviceContext,locale:"en-GB"},country);
+        const serviceContext=target.closest("[data-service]")?.getAttribute("data-service")||buyerService(location.pathname)||"general";
+        const scope=target.closest("[data-scope]")?.getAttribute("data-scope");
+        const goal=target.closest("[data-goal]")?.getAttribute("data-goal");
+        dispatchEvent("whatsapp_click",{channel:"whatsapp",service_id:serviceContext,project_type:scope,website_goal:goal},
+          [country,scope,goal].filter(Boolean).join("/"));
         dispatchEvent("inbound_whatsapp_click", {
           country_target: country,
           service_context: serviceContext,
@@ -178,9 +178,9 @@ export function TrackingScripts() {
       ) {
         const ctaLabel = (target.textContent?.trim() || "contact_cta").slice(0, 100);
         const requested = new URL(href, location.origin).searchParams.get("service");
-        const context = requested && /^[a-z-]{1,60}$/.test(requested)
+        const context = requested && /^[a-z0-9-]{1,60}$/.test(requested)
           ? requested : target.closest("[data-service]")?.getAttribute("data-service") || "general";
-        dispatchEvent("project_cta_click",{channel:"form",service_id:context,locale:"en-GB",page_path:location.pathname});
+        dispatchEvent("project_cta_click",{channel:"form",service_id:context,page_path:location.pathname});
         dispatchEvent("service_cta_click", {
           cta_label: ctaLabel,
           page_path: window.location.pathname,

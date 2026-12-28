@@ -4,7 +4,7 @@ import type { OfferSlug } from "@/lib/offers";
 type Answers = { input: string; check: string; limit: string; answer: string };
 export const serviceAnswers: Partial<Record<OfferSlug, Answers>> = {
   "website-design-development": {
-    input: "Tell us what a good enquiry looks like for your business. A design studio may need a portfolio that leads to a project brief. An exporter may need buyers to find a product sheet and ask for a quote. Send your current URL, two examples of your content and the markets you want to reach.",
+    input: "A business name, the towns or regions you serve and two examples of your work are enough to start. If customers find you on Instagram or WhatsApp, send that link. For a redesign, share the current site and tell us where customers get stuck.",
     check: "We build one sample page around a task your buyers need to complete. For a Gulf catalogue, that might mean testing an Arabic product name and a right-to-left enquiry form. For an Indian exporter selling in Europe, it might mean carrying the product code from a specification sheet into a quote request. You can try the whole route on your phone.",
     limit: "Redesigns start at USD 250 and new websites at USD 500. The quote lists the pages, functionality, review rounds and launch support. Tell us if you need a store, a migration or ongoing maintenance. Hosting, domain registration, subscriptions and paid plugins are separate.",
     answer: "Yes. We list the pages people already visit, match each to its new address and test the redirects on a preview. Together we check important links, forms and downloads. Before switching over, we agree how to restore the previous version if a launch check fails.",

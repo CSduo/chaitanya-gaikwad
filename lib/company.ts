@@ -117,7 +117,7 @@ export const LOCATIONS: Location[] = [
     type: null,
     addressLines: [],
     summary:
-      "Production runs from India, where drawing work, data projects and visual output are scheduled and delivered.",
+      "We work remotely with businesses in cities, towns and rural districts across India. Send a website brief, drawing set or product reference to our India team.",
     phone: ["+91 70283 11226"],
     email: null,
     timezone: "IST",
