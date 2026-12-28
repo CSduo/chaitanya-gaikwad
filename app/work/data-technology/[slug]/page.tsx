@@ -4,7 +4,7 @@ import { Container, JsonLd } from "@/components/ui/primitives";
 import { Trail, Quote } from "@/components/services/Studio";
 import { Report } from "@/components/services/Report";
 import { studies, findStudy, studyUrl } from "@/lib/studies";
-import { pageMetadata, absoluteUrl } from "@/lib/seo";
+import { pageMetadata, absoluteUrl, organizationRef, webPageSchema } from "@/lib/seo";
 import { SERVICES } from "@/lib/services";
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function Study({ params }: Props) {
   const s = findStudy((await params).slug);
   if (!s) notFound();
+  const path = studyUrl(s.slug);
+  const id = absoluteUrl(path) + "#study";
   const related = SERVICES.filter(
     (d) => d.evidence === s.slug || (s.slug === "steel-faults" && d.slug === "data-processing"),
   );
@@ -36,15 +38,19 @@ export default async function Study({ params }: Props) {
           [s.title, studyUrl(s.slug)],
         ]}
       />
+      <JsonLd data={webPageSchema({
+        name: s.title, description: s.question, path, mainEntityId: id,
+      })} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "CreativeWork",
+          "@id": id,
           name: s.title,
           description: s.question,
           url: absoluteUrl(studyUrl(s.slug)),
           genre: s.type,
-          author: { "@type": "Organization", name: "XIYÀTO" },
+          author: organizationRef(),
           ...(s.url ? { citation: s.url } : {}),
         }}
       />

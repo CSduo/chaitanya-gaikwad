@@ -7,7 +7,8 @@ import { ProjectCTA } from "@/components/site/ProjectCTA";
 import { FilmPlayer, filmMeta } from "@/components/work/FilmPlayer";
 import { VIDEOS, getFilm, filmPath, filmLength, type VideoProject } from "@/lib/portfolio";
 import { allCaseStudies } from "@/lib/case-studies";
-import { pageMetadata, breadcrumbSchema, webPageSchema, serviceId } from "@/lib/seo";
+import { absoluteUrl, pageMetadata, breadcrumbSchema, webPageSchema } from "@/lib/seo";
+import { searchSummaries } from "@/lib/search-summaries";
 
 /*
  * One watch page per portfolio film. Google indexes a video only on a page
@@ -17,7 +18,6 @@ import { pageMetadata, breadcrumbSchema, webPageSchema, serviceId } from "@/lib/
  */
 
 const SERVICE_PATH = "/services/ai-video-production";
-const DESCRIPTION_MAX = 155;
 
 export function generateStaticParams() {
   return VIDEOS.map((film) => ({ slug: film.slug }));
@@ -26,11 +26,7 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 function filmDescription(film: VideoProject): string {
-  const tail = ` A ${filmLength(film.duration)} film by XIYÀTO, a film and AI video production agency.`;
-  const full = `${film.description}${tail}`;
-  if (full.length <= DESCRIPTION_MAX) return full;
-  if (film.description.length <= DESCRIPTION_MAX) return film.description;
-  return `${film.description.slice(0, DESCRIPTION_MAX - 1).replace(/\s+\S*$/, "")}…`;
+  return searchSummaries[filmPath(film.slug)] ?? film.description;
 }
 
 function caseStudyFor(film: VideoProject) {
@@ -41,7 +37,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const film = getFilm(slug);
   if (!film) return {};
-  return pageMetadata({ title: film.title, description: filmDescription(film), path: filmPath(film.slug), image: film.poster });
+  return pageMetadata({
+    title: film.title, description: filmDescription(film), path: filmPath(film.slug),
+    image: film.poster, video: film.src,
+  });
 }
 
 export default async function FilmPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -67,10 +66,13 @@ export default async function FilmPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <JsonLd data={webPageSchema({ name: film.title, description: filmDescription(film), path, aboutId: serviceId(SERVICE_PATH), image: film.poster })} />
+      <JsonLd data={webPageSchema({
+        name: film.title, description: filmDescription(film), path,
+        mainEntityId: `${absoluteUrl(path)}#video`, image: film.poster,
+      })} />
       <JsonLd data={breadcrumbSchema(trail)} />
 
-      <header className="border-b border-rule">
+      <article aria-labelledby="film-title" className="border-b border-rule">
         <Container width="page" className="pb-12 pt-10 sm:pb-16">
           <Breadcrumbs trail={trail} />
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
@@ -79,7 +81,7 @@ export default async function FilmPage({ params }: { params: Promise<{ slug: str
             </div>
             <div className="min-w-0 lg:col-span-5">
               <Eyebrow>Film · {filmMeta(film)}</Eyebrow>
-              <h1 className="display mt-6 text-4xl leading-[1.1] sm:text-5xl">{film.title}</h1>
+              <h1 id="film-title" className="display mt-6 text-4xl leading-[1.1] sm:text-5xl">{film.title}</h1>
               <p className="mt-6 text-lg leading-relaxed text-ink-soft">{film.description}</p>
               <dl className="mt-8 grid grid-cols-2 gap-px border border-rule bg-rule">
                 {facts.map((f) => (
@@ -115,7 +117,7 @@ export default async function FilmPage({ params }: { params: Promise<{ slug: str
             </div>
           </div>
         </Container>
-      </header>
+      </article>
 
       <Section tone="surface">
         <Container width="page">

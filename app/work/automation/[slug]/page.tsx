@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Container } from "@/components/ui/primitives";
+import { Container, JsonLd } from "@/components/ui/primitives";
 import { Quote, Trail } from "@/components/services/Studio";
 import { flows, flowPath } from "@/lib/automations";
 import { FlowArt } from "@/components/work/AutomationShelf";
 import { FlowDemo } from "@/components/work/FlowDemo";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageSchema, serviceId } from "@/lib/seo";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,6 +30,12 @@ export default async function Demo(props: Props) {
   const next = flows[(flows.indexOf(f) + 1) % flows.length];
   return (
     <Container className="studio-page">
+      <JsonLd data={webPageSchema({
+        name: f.title,
+        description: f.summary,
+        path: flowPath(f.slug),
+        aboutId: serviceId("/services/automation-workflow-systems"),
+      })} />
       <Trail
         items={[
           ["Work", "/work"],

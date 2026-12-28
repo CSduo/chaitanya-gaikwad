@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/ui/primitives";
-import { videoObjectSchema } from "@/lib/seo";
+import { absoluteUrl, videoObjectSchema } from "@/lib/seo";
 import { filmPath, type VideoProject } from "@/lib/portfolio";
 
 /**
  * A portfolio film as a real, server-rendered <video> element.
  *
  * The MP4 source and poster are in the HTML, so crawlers can find the film and
- * pair it with the structured data. preload="none" keeps the cost of the old
- * click-to-load player: until the visitor presses play, only the poster image
- * is fetched.
+ * pair it with the structured data. Only the single watch-page player requests
+ * metadata up front. Galleries still fetch just the posters until playback.
  *
  * VideoObject markup is rendered by this component, so it only ever appears
  * where the film is visibly playable. It is emitted on the film's own watch
@@ -64,6 +63,7 @@ export function FilmPlayer({
             thumbnailUrl: poster,
             uploadDate: film.uploadDate,
             contentUrl: film.src,
+            watchPath: filmPath(film.slug),
             duration: film.duration,
           })}
         />
@@ -75,14 +75,16 @@ export function FilmPlayer({
         <video
           controls
           playsInline
-          preload="none"
-          poster={poster}
+          id={structuredData ? "video" : undefined}
+          src={structuredData ? absoluteUrl(film.src) : undefined}
+          preload={structuredData ? "metadata" : "none"}
+          poster={structuredData ? absoluteUrl(poster) : poster}
           width={film.posterWidth}
           height={film.posterHeight}
           aria-label={title}
           className="h-full w-full object-contain"
         >
-          <source src={film.src} type="video/mp4" />
+          {!structuredData && <source src={film.src} type="video/mp4" />}
           <track kind="captions" src={film.src.replace(/\.mp4$/, ".en.vtt")} srcLang="en" label="English" />
           <a href={film.src}>Open the film: {title} (MP4)</a>
         </video>

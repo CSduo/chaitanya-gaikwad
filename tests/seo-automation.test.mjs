@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { generateKeyPairSync } from "node:crypto";
-import { inspectPage, sitemapUrls } from "../scripts/seo-audit.ts";
+import { discoveryErrors, inspectPage, sitemapUrls } from "../scripts/seo-audit.ts";
 import { submitGoogleSitemap } from "../scripts/submit-google-sitemap.ts";
 import { searchSummaries } from "../lib/search-summaries.ts";
 
@@ -15,6 +15,16 @@ test("audit catches crawl-blocking directives, incorrect canonicals and malforme
   assert.match(inspectPage(html, "https://xiyato.uk/", "googlebot: noindex").errors.join(), /noindex/);
   assert.match(inspectPage(html.replace('"index,follow"', '"none"'), "https://xiyato.uk/").errors.join(), /noindex/);
   assert.match(inspectPage(html.replace('{"@type":"Organization"}', "{broken}"), "https://xiyato.uk/").errors.join(), /JSON-LD/);
+});
+
+test("discovery guards reject mismatched films, services, translations and demos", () => {
+  const issues = (path) => discoveryErrors(html, "https://xiyato.uk" + path).join();
+  assert.match(issues("/work/films/horizon-mobile-reel"), /primary film player/);
+  assert.match(issues("/work/films/horizon-mobile-reel"), /identify its film/);
+  assert.match(issues("/ar/services/cad-technical-production"), /locale mismatch.*language alternates.*Service and page/);
+  assert.match(issues("/work/automation/lead-cleanup"), /Workflow/);
+  assert.match(issues("/work/data-technology/monthly-report"), /Study/);
+  assert.match(discoveryErrors(html.replace("Organization", "VideoObject"), "https://xiyato.uk/").join(), /outside/);
 });
 
 test("audit enforces title and description length and the single title separator", () => {

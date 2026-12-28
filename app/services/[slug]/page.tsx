@@ -19,7 +19,7 @@ import { caseStudiesForService } from "@/lib/case-studies";
 import { offerDetails, type OfferSlug } from "@/lib/offers";
 import { ALL_SERVICES, getService } from "@/lib/services";
 import { getServicePricing } from "@/lib/pricing";
-import { pageMetadata, serviceSchema } from "@/lib/seo";
+import { pageMetadata, serviceId, serviceSchema, webPageSchema } from "@/lib/seo";
 import { SERVICE_SEO } from "@/lib/seo-copy";
 import { specialismsForService } from "@/lib/specialisms";
 import { CAD_PROJECTS, CAD_DRAWINGS, allVideos } from "@/lib/portfolio";
@@ -67,6 +67,9 @@ export default async function ServicePage({ params }: Props) {
   const cover = web ? "/media/web/anvikshiki-mobile.webp" : cad ? sheet.src : film ? poster.poster : visual.src;
   return (
     <Container width="page" className="studio-page">
+      <JsonLd data={webPageSchema({
+        name: d.title, description: d.summary, path, mainEntityId: serviceId(path),
+      })} />
       <JsonLd data={serviceSchema({ name: d.title, path, description: d.summary })} />
       <Trail
         items={

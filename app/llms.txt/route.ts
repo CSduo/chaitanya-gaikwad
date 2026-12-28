@@ -4,6 +4,7 @@ import { ALL_SERVICES } from "@/lib/services";
 import { getServicePricing } from "@/lib/pricing";
 import { studies, studyUrl } from "@/lib/studies";
 import { VIDEOS, filmPath } from "@/lib/portfolio";
+import { flows, flowPath } from "@/lib/automations";
 import { builtSites, webPath } from "@/lib/web-work";
 import { WEB_SHOWCASES } from "@/lib/web-showcases";
 import { DESIGN_COLLECTIONS } from "@/lib/design-work";
@@ -39,6 +40,9 @@ export function GET() {
     ...WEB_SHOWCASES.map(
       (s) => link(s.title, "/work/websites#" + s.slug) + " " + s.sector + ". " + s.summary,
     ),
+    "",
+    "## Workflow demonstrations",
+    ...flows.map((f) => link(f.title, flowPath(f.slug)) + " " + f.summary + " " + f.limit),
     "",
     "## Independent data studies",
     "These examples are technical demonstrations. Results describe the sample only.",

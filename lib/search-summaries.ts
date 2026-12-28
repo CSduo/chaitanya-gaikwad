@@ -31,6 +31,26 @@ export const searchSummaries: Readonly<Record<string, string>> = {
     "Explore six workflow demos for sales and finance teams. See how XIYÀTO routes enquiries, checks invoices and flags missing data for review.",
   "/services/graphic-design":
     "Plan a product launch with XIYÀTO. See how artist sheets, digital catalogues, ecommerce banners and social posts can share one visual identity.",
+  "/work/films/sultanah-co-moon-chair-cinematic-campaign":
+    "Watch the Moon Chair take shape in a 28-second furniture campaign for Sultanah & Co. Interiors, from the workshop to the showroom.",
+  "/work/films/kozena-luxury-furniture-campaign":
+    "Watch Kozena’s 21-second furniture film. A vertical edit brings the sofa and the wider collection into focus for viewers on a phone.",
+  "/work/films/room-transformation-interior-walkthrough":
+    "Watch a room change in 14 seconds. This before-and-after interior walkthrough shows how different materials affect the same space.",
+  "/work/films/great-design-holds-attention-walkthrough":
+    "Watch Spatial Rhythm, a 34-second interior walkthrough. Follow the camera through the rooms and see how texture and spacing guide the eye.",
+  "/work/films/edifier-desert-reveal":
+    "Watch a pair of headphones emerge from windblown sand in this 10-second CGI product film. The reveal draws attention to the acoustic details.",
+  "/work/films/edifier-headband-study":
+    "Watch a five-second 3D animation of a headphone hinge. Close views show how the joint moves and how the matte finish contrasts with the cushion.",
+  "/work/films/edifier-ridge-reveal":
+    "Watch a six-second CGI headphones film move from an overhead view of desert dunes to a studio shot that puts the product in focus.",
+  "/work/films/horizon-architecture-motion":
+    "Watch the Horizon Studio architecture portfolio adapt to desktop and tablet screens in a 20-second recording of its project grid.",
+  "/work/films/horizon-directory-walkthrough":
+    "Watch a 30-second tour of the Horizon Studio project directory. See how visitors filter interiors and explore architectural plans on screen.",
+  "/work/films/horizon-mobile-reel":
+    "Watch a 16-second tour of Horizon Studio’s mobile portfolio. Follow the navigation from room photographs to floor plans on a phone screen.",
   "/work/films/the-bar-edit-cinematic":
     "Watch The Bar Edit, a 24-second vertical film for mobile and social viewing. See how the camera picks out finishes and sets the mood of the bar.",
   "/work/films/premium-bar-red-restaurant-concept":

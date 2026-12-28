@@ -108,9 +108,10 @@ test("every portfolio film has an MP4 and poster on disk, an ISO upload date and
   }
 });
 
-test("films are real <video preload=\"none\"> elements whose VideoObject carries the required properties", () => {
+test("only the main watch player requests metadata and galleries defer loading", () => {
   const player = source("components/work/FilmPlayer.tsx");
-  assert.match(player, /<video[\s\S]*preload="none"[\s\S]*poster=\{poster\}/);
+  assert.match(player, /<video[\s\S]*preload=\{structuredData \? "metadata" : "none"\}/);
+  assert.match(player, /src=\{structuredData \? absoluteUrl\(film.src\) : undefined\}/);
   assert.match(player, /<source src=\{film\.src\} type="video\/mp4" \/>/);
   assert.match(player, /videoObjectSchema\(/, "markup is emitted by the player, so only where the film plays");
   const film = VIDEOS[0];

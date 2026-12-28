@@ -10,7 +10,7 @@ import { copy, editions, languageLinks, languageMenu, localizedPath, translatedS
 import { SITE, WHATSAPP } from "@/lib/site";
 import { ORGANIZATION_ID, serviceSchema } from "@/lib/seo";
 import { getServicePricing } from "@/lib/pricing";
-import { VIDEOS } from "@/lib/portfolio";
+import { VIDEOS, filmPath } from "@/lib/portfolio";
 import styles from "@/components/languages/Service.module.css";
 
 const media = {
@@ -47,7 +47,10 @@ function buildProps(lang: Locale, slug: TranslatedSlug) {
   const gallery = media[slug].map((src, i) => {
     const video = slug === "ai-video-production" ? VIDEOS.find((v) => v.slug === src) : null;
     if (slug === "ai-video-production" && !video) throw new Error("Missing film " + src);
-    return { image: video?.poster ?? src, alt: s.alts[i], video: video?.src ?? null };
+    return {
+      image: video?.poster ?? src, alt: s.alts[i], video: video?.src ?? null,
+      watch: video ? filmPath(video.slug) : null,
+    };
   });
   const image = SITE.url + gallery[0].image;
   const prices = getServicePricing(slug);
@@ -56,9 +59,9 @@ function buildProps(lang: Locale, slug: TranslatedSlug) {
     "@context":"https://schema.org",
     "@graph":[
       { "@type":"Organization", "@id":ORGANIZATION_ID, name:SITE.name, url:SITE.url, email:"hello@xiyato.uk" },
-      { "@type":"WebPage", "@id":url+"#page", url, name:s.title, inLanguage:lang,
+      { "@type":"WebPage", "@id":url+"#webpage", url, name:s.title, inLanguage:lang,
         description:s.description, mainEntity:{"@id":url+"#service"},
-        translationOfWork:{"@type":"WebPage",url:SITE.url+original,inLanguage:"en-GB"} },
+        translationOfWork:{"@type":"WebPage","@id":SITE.url+original+"#webpage",url:SITE.url+original,inLanguage:"en-GB"} },
       { "@type":"Service", "@id":url+"#service", name:s.title, serviceType:s.label,
         description:s.description, url, image, provider:{"@id":ORGANIZATION_ID}, areaServed:scope.areaServed,
         ...(prices.length ? {offers:prices.map((price)=>({
@@ -140,7 +143,9 @@ export default function TranslatedService(props: Props) {
             <div className={styles.stage}>
               {active.video ? (
                 <video key={active.video} aria-label={active.alt} src={active.video}
-                  preload="none" poster={active.image} controls playsInline />
+                  preload="none" poster={active.image} controls playsInline>
+                  <track kind="captions" src={active.video.replace(/\.mp4$/, ".en.vtt")} srcLang="en" label="English" />
+                </video>
               ) : (
                 <a href={active.image}>
                   <Image src={active.image} alt={active.alt} fill
@@ -153,7 +158,7 @@ export default function TranslatedService(props: Props) {
             </div>
             <div className={styles.thumbs}>
               {gallery.map((item,i) => (
-                <a key={item.image} href={item.video ?? item.image}
+                <a key={item.image} href={item.watch ?? item.image}
                   aria-current={selection===i ? "true":undefined}
                   onClick={(ev)=>{
                     if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;

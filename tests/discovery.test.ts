@@ -11,10 +11,15 @@ import { serviceSchema, pageMetadata } from "../lib/seo";
 import { getServicePricing } from "../lib/pricing";
 import { SITE } from "../lib/site";
 import { languageLinks, direction, type Translation } from "../lib/localization";
+import { flows, flowPath } from "../lib/automations";
 
 test("Every public rate and evidence route matches the offer and sitemap", async () => {
   const text = await GET().text();
   const canonicals = new Set(sitemap().map((s) => s.url));
+  for (const f of flows) {
+    assert(canonicals.has(SITE.url + flowPath(f.slug)));
+    assert(text.includes(SITE.url + flowPath(f.slug)));
+  }
   assert.match(text, /Website redesign from USD \$250/);
   assert.match(text, /Website design & development from USD \$500/);
   for (const item of ALL_SERVICES) {

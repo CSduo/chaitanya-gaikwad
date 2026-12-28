@@ -12,6 +12,8 @@ type PageMetaInput = {
   path: string;
   image?: string;
   type?: "website" | "article";
+  /** Direct file for the single film on its dedicated watch page. */
+  video?: string;
   /**
    * Keep the page live and its links crawlable, but out of the index
    * (robots "noindex, follow"). Such routes must also stay out of the sitemap.
@@ -36,6 +38,7 @@ export function pageMetadata({
   path,
   image,
   type = "website",
+  video,
   noIndex = false,
 }: PageMetaInput): Metadata {
   const description = searchSummaries[path] ?? introduction;
@@ -65,7 +68,8 @@ export function pageMetadata({
       ? { index: false, follow: true }
       : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
-      type,
+      type: video ? "video.other" : type,
+      ...(video ? { videos: [{ url: absoluteUrl(video), type: "video/mp4" }] } : {}),
       url,
       siteName: SITE.name,
       title,
@@ -344,12 +348,21 @@ export function videoObjectSchema(input: {
   thumbnailUrl: string;
   uploadDate: string;
   contentUrl: string;
+  watchPath?: string;
   /** ISO 8601, e.g. "PT28S". */
   duration?: string;
 }) {
+  const watchUrl = input.watchPath && absoluteUrl(input.watchPath);
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
+    ...(watchUrl ? {
+      "@id": `${watchUrl}#video`,
+      url: watchUrl,
+      mainEntityOfPage: { "@id": `${watchUrl}#webpage` },
+      publisher: organizationRef(),
+      encodingFormat: "video/mp4",
+    } : {}),
     name: input.name,
     description: input.description,
     thumbnailUrl: absoluteUrl(input.thumbnailUrl),
@@ -369,6 +382,7 @@ export function webPageSchema(input: {
   path: string;
   /** @id of the entity the page is about. */
   aboutId?: string;
+  mainEntityId?: string;
   image?: string;
 }) {
   const url = absoluteUrl(input.path);
@@ -383,6 +397,7 @@ export function webPageSchema(input: {
     isPartOf: { "@id": WEBSITE_ID },
     publisher: organizationRef(),
     ...(input.aboutId ? { about: { "@id": input.aboutId } } : {}),
+    ...(input.mainEntityId ? { mainEntity: { "@id": input.mainEntityId } } : {}),
     ...(input.image ? { primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(input.image) } } : {}),
   };
 }

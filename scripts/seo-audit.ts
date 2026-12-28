@@ -4,6 +4,9 @@ import { pathToFileURL } from "node:url";
 import sitemap from "../app/sitemap";
 import nextConfig from "../next.config";
 import { SITE } from "../lib/site";
+import { languageLinks } from "../lib/localization";
+import { getFilm } from "../lib/portfolio";
+import { ALL_SERVICES } from "../lib/services";
 
 /** Live but deliberately excluded from the index (and from the sitemap). */
 const NOINDEX_PREFIXES = ["/work/research/"];
@@ -35,6 +38,65 @@ export function decodeEntities(value: string): string {
 
 function attributes(tag: string): Record<string, string> {
   return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map((m) => [m[1].toLowerCase(), m[2]]));
+}
+
+/** Validate what is emitted, including the Pages Router translations. */
+export function discoveryErrors(html: string, canonical: string): string[] {
+  const errors: string[] = [];
+  const path = new URL(canonical).pathname;
+  const tags = (pattern: RegExp) => Array.from(html.matchAll(pattern), (m) => attributes(m[0]));
+  const nodes = Array.from(html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi))
+    .flatMap((match) => {
+      try {
+        const schema = JSON.parse(match[1]);
+        return schema?.["@graph"] ?? schema;
+      } catch { return []; } // inspectPage reports malformed JSON.
+    });
+  const page = nodes.find(n => n?.["@type"] === "WebPage" && n.url === canonical);
+  const main = page?.mainEntity?.["@id"];
+  const locale = path.match(/^\/(ar|de|fr)\/services\//)?.[1];
+  const language = locale ?? SITE.language;
+  const doc = tags(/<html\b[^>]*>/gi)[0];
+  if (doc?.lang !== language || (language === "ar" && doc.dir !== "rtl")) errors.push("Document locale mismatch");
+  const alternatives = tags(/<link\b[^>]*>/gi).filter(t => t.rel === "alternate" && t.hreflang);
+  const expected = languageLinks(SITE.url, path) ?? {};
+  if (alternatives.length !== Object.keys(expected).length ||
+      Object.entries(expected).some(([code, href]) => !alternatives.some(t => t.hreflang === code && t.href === href))) {
+    errors.push("Incorrect or incomplete language alternates");
+  }
+  if (locale || ALL_SERVICES.some(s => path === "/services/" + s.slug)) {
+    const service = nodes.find(n => n?.["@type"] === "Service" && n.url === canonical);
+    if (!service || page?.inLanguage !== language || main !== canonical + "#service" || main !== service["@id"])
+      errors.push("Service and page entities disagree");
+    if (service?.offers?.length && !html.includes('id="pricing"')) errors.push("Missing pricing target");
+    if (locale && page?.translationOfWork?.["@id"] !== expected["en-GB"] + "#webpage")
+      errors.push("Wrong source page for translation");
+  }
+  if (path.startsWith("/work/automation/") && page?.about?.["@id"] !== SITE.url + "/services/automation-workflow-systems#service")
+    errors.push("Workflow lacks its service reference");
+  if (path.startsWith("/work/data-technology/") && (!main || !nodes.some(n => n?.["@type"] === "CreativeWork" && n["@id"] === main && n.url === canonical)))
+    errors.push("Study lacks a matching work entity");
+  const videos = nodes.filter(n => n?.["@type"] === "VideoObject");
+  const film = path.startsWith("/work/films/") ? getFilm(path.split("/").pop()!) : undefined;
+  if (!film && videos.length) errors.push("Video markup outside a dedicated watch page");
+  if (film) {
+    const video = videos[0];
+    const players = tags(/<video\b[^>]*>/gi);
+    const src = SITE.url + film.src;
+    const poster = SITE.url + film.poster;
+    if (players.length !== 1 || players[0].id !== "video" || players[0].src !== src ||
+        players[0].poster !== poster || players[0].preload !== "metadata" || !/<video\b[^>]*\scontrols\b/i.test(html))
+      errors.push("Missing or mismatched primary film player");
+    if (videos.length !== 1 || main !== canonical + "#video" || video["@id"] !== main ||
+        video.mainEntityOfPage?.["@id"] !== canonical + "#webpage" || page?.["@id"] !== canonical + "#webpage" ||
+        video.contentUrl !== src || video.thumbnailUrl !== poster || video.name !== film.title ||
+        video.duration !== film.duration || video.uploadDate !== film.uploadDate)
+      errors.push("Watch page does not identify its film and thumbnail consistently");
+    const meta = tags(/<meta\b[^>]*>/gi);
+    for (const [key,value] of [["og:type","video.other"],["og:video",src],["og:image",poster]])
+      if (!meta.some(t => t.property === key && t.content === value)) errors.push("Incorrect film " + key);
+  }
+  return errors;
 }
 
 export function inspectPage(html: string, canonical: string, robotsHeader = "") {
@@ -150,6 +212,7 @@ export async function audit(live = false) {
     try {
       const page = live ? await fetchText(url) : { text: readFileSync(join(/^\/(ar|fr|de)\/services\//.test(pathname) ? ".next/server/pages" : ".next/server/app", pathname === "/" ? "index.html" : `${pathname.slice(1)}.html`), "utf8"), robots: "" };
       const result = inspectPage(page.text, url, page.robots);
+      result.errors.push(...discoveryErrors(page.text, url));
       errors.push(...result.errors.map((error) => `${pathname}: ${error}`));
       for (const [label, value, seen] of [["title", result.title, titles], ["description", result.description, descriptions]] as const) {
         if (value && seen.has(value)) errors.push(`${pathname}: duplicate ${label} shared with ${seen.get(value)}`);
