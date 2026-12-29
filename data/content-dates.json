@@ -236,7 +236,7 @@
       ]
     },
     "/company/locations": {
-      "lastModified": "2026-12-28T15:22:32.000Z",
+      "lastModified": "2026-12-29T08:37:02.000Z",
       "sources": [
         "app/company/locations",
         "lib/company.ts"
