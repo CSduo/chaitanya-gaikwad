@@ -23,6 +23,7 @@ def canonical_url(value):
     return ORIGIN + "/" if value == ORIGIN else value
 LINES = {"/447882746212", "/917028311226"}
 LOCALES = {"en-GB", "de", "ar", "fr", "x-default"}
+REMOTE_MARKETS = {"IN", "GB", "AE", "SA", "QA", "BH", "OM", "DE", "FR", "IT", "NL", "US", "CA", "SG", "AU"}
 
 
 class Document(HTMLParser):
@@ -247,6 +248,9 @@ def audit(root):
             check("Service ID matches page", service.get("@id")==url+"#service",path)
             check("Service identifies provider",service.get("provider",{}).get("@id")==ORIGIN+"/#organization",path)
             check("Service includes India",any(c.get("identifier")=="IN" for c in service.get("areaServed",[])),path)
+            served = [c.get("identifier") for c in service.get("areaServed", [])]
+            check("All priority remote markets are served", REMOTE_MARKETS.issubset(served), path)
+            check("Service countries are unique", len(set(served)) == len(served), path)
             check("Offer has a buyer channel",service.get("availableChannel",{}).get("serviceUrl")== (url+"#contact" if match else ORIGIN+"/contact?service="+path.split("/")[-1]),path)
             check("Service description is populated",bool(service.get("description")),path)
             offers = service.get("offers", [])

@@ -151,9 +151,19 @@ export default function LocationsPage() {
             <div className="lg:col-span-8">
               <div className="prose-body max-w-2xl">
                 <p>
-                  All work is delivered digitally. Engagements have run with clients in the
-                  United Kingdom, across the Middle East, in China and in India, and the
-                  process is the same regardless of where the client sits.
+                  We take remote projects worldwide. Our India team can review website briefs
+                  with businesses in India, Singapore and Australia. Send your current site or
+                  a list of services and tell us how customers should reach you.
+                </p>
+                <p>
+                  For fit-out projects in the United Arab Emirates, Saudi Arabia, Qatar,
+                  Bahrain or Oman, send the latest plan and the date of your next site review.
+                  We’ll agree which drawings or renders you need first.
+                </p>
+                <p>
+                  We can schedule reviews on UK time for clients in the United Kingdom, France,
+                  Germany, Italy and the Netherlands. For teams in Canada and the United States,
+                  we can send marked-up files for review at the start of your working day.
                 </p>
               </div>
               <CapabilityList

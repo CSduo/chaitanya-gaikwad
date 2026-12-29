@@ -111,17 +111,23 @@ export const ORGANIZATION_SAME_AS: string[] = ["https://www.instagram.com/xiyato
 /** Founder's own external profiles. Empty until supplied by the owner. */
 export const FOUNDER_SAME_AS: string[] = [];
 
-/** One place for the countries the studio states it serves. */
+/** Priority markets for remote services. Office locations are separate. */
 const SERVED_COUNTRIES = [
   { name: "United Kingdom", code: "GB" },
   { name: "United Arab Emirates", code: "AE" },
   { name: "Saudi Arabia", code: "SA" },
   { name: "Qatar", code: "QA" },
   { name: "Bahrain", code: "BH" },
+  { name: "Oman", code: "OM" },
   { name: "Germany", code: "DE" },
   { name: "France", code: "FR" },
+  { name: "Italy", code: "IT" },
+  { name: "Netherlands", code: "NL" },
   { name: "United States", code: "US" },
+  { name: "Canada", code: "CA" },
   { name: "India", code: "IN" },
+  { name: "Singapore", code: "SG" },
+  { name: "Australia", code: "AU" },
 ] as const;
 
 type CountryCode = (typeof SERVED_COUNTRIES)[number]["code"];
